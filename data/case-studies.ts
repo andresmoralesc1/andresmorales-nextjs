@@ -57,8 +57,8 @@ export interface CaseStudy {
   slug: string;
   /** Matches a key in FEATURED_PROJECTS or MORE_PROJECTS (portfolio/page.tsx). */
   projectKey: string;
-  /** Live URL of the project (external). */
-  liveUrl: string;
+  /** Live URL of the project (external or internal demo). Omitted for archived/private projects. */
+  liveUrl?: string;
   /** Hero screenshot used at the top of the case study (under /sites/ or /work/...). */
   heroImage: string;
   /** When the engagement ran (free-form, e.g. "Q1 2026", "since 2024"). */
@@ -1451,7 +1451,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'mecca',
     projectKey: 'proj11',
-    liveUrl: 'https://shop.andresmorales.com.co/',
+    liveUrl: undefined,
     heroImage: '/sites/mecca_home.png',
     timeline: '2024 — 2026',
     industry: {
@@ -1706,7 +1706,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'embryoglass',
     projectKey: 'proj15',
-    liveUrl: 'https://github.com/andresmoralesc1/embryo-glass-dashboard',
+    liveUrl: undefined,
     heroImage: '/work/embryoglass/hero.png',
     timeline: '2026',
     industry: {

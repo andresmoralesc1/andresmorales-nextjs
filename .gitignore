@@ -45,3 +45,6 @@ pnpm-lock.yaml
 google-service-account.json
 *service-account*.json
 *.json.key
+
+# Runtime pipeline & cron logs
+logs/*.log

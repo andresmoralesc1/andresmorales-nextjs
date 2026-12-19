@@ -229,16 +229,18 @@ export default async function CaseStudyPage({
             {summary}
           </p>
           <div className="flex flex-wrap gap-3 mb-10">
-            <a
-              href={cs.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-theme-1 hover:bg-theme-2 text-secondary font-secondary font-bold rounded-lg"
-            >
-              {ctaVisit} <Icon name="ArrowUpRight" size={16} />
-            </a>
+            {cs.liveUrl && (
+              <a
+                href={cs.liveUrl}
+                target={cs.liveUrl.startsWith('http') ? '_blank' : undefined}
+                rel={cs.liveUrl.startsWith('http') ? 'noreferrer' : undefined}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-theme-1 hover:bg-theme-2 text-secondary font-secondary font-bold rounded-lg"
+              >
+                {ctaVisit} <Icon name="ArrowUpRight" size={16} />
+              </a>
+            )}
             <Link
-              href={`/${safeLang === 'en' ? '' : safeLang}/brief`}
+              href={safeLang === 'en' ? '/brief-web' : `/${safeLang}/brief-web`}
               className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-secondary text-secondary hover:bg-secondary hover:text-primary font-secondary font-bold rounded-lg transition-all"
             >
               {ctaHire} <Icon name="ArrowRight" size={16} />
@@ -438,22 +440,24 @@ export default async function CaseStudyPage({
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
             <Link
-              href={`/${safeLang === 'en' ? '' : safeLang}/brief`}
+              href={safeLang === 'en' ? '/brief-web' : `/${safeLang}/brief-web`}
               className="inline-flex items-center gap-2 px-6 py-3 bg-theme-1 hover:bg-theme-2 text-secondary font-secondary font-bold rounded-lg"
             >
               {ctaHire} <Icon name="ArrowRight" size={16} />
             </Link>
-            <a
-              href={cs.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-secondary text-secondary hover:bg-secondary hover:text-primary font-secondary font-bold rounded-lg transition-all"
-            >
-              {ctaVisit} <Icon name="ArrowUpRight" size={16} />
-            </a>
+            {cs.liveUrl && (
+              <a
+                href={cs.liveUrl}
+                target={cs.liveUrl.startsWith('http') ? '_blank' : undefined}
+                rel={cs.liveUrl.startsWith('http') ? 'noreferrer' : undefined}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-secondary text-secondary hover:bg-secondary hover:text-primary font-secondary font-bold rounded-lg transition-all"
+              >
+                {ctaVisit} <Icon name="ArrowUpRight" size={16} />
+              </a>
+            )}
           </div>
           <Link
-            href={`/${safeLang === 'en' ? '' : safeLang}/portfolio`}
+            href={safeLang === 'en' ? '/portfolio' : `/${safeLang}/portfolio`}
             className="text-sm text-text hover:text-accent font-secondary uppercase tracking-wider transition-colors"
           >
             {ctaBack}

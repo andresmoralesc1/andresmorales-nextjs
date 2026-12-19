@@ -1,46 +1,50 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback, HTMLAttributes } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, RotateCcw, ExternalLink, Lock } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  ExternalLink,
+  Lock,
+  Smartphone,
+  Monitor,
+  Globe,
+} from 'lucide-react';
 
 const cn = (...classes: (string | undefined | null | false)[]) => {
   return classes.filter(Boolean).join(' ');
 };
 
-// Define the type for a single gallery item
 export interface GalleryItem {
   common: string;
   binomial?: string;
   category?: string;
   tags?: string[];
   href?: string;
+  caseStudyHref?: string;
+  liveUrl?: string;
   photo: {
-    url: string; 
+    url: string;
+    mobileUrl?: string;
     text: string;
     pos?: string;
     by?: string;
   };
 }
 
-// Define the props for the CircularGallery component
 export interface CircularGalleryProps extends HTMLAttributes<HTMLDivElement> {
   items: GalleryItem[];
-  /** Speed of auto-advance (0 = disabled, user-driven) */
+  lang?: string;
   autoRotateSpeed?: number;
-  /** Allow mouse drag or touch swipe to navigate 3D stage */
   interactiveDrag?: boolean;
-  /** Show bottom navigation arrows and indicators */
   showControls?: boolean;
-  /** Custom label for byline / metric */
   byLabel?: string;
-  /** Custom label for "View case" */
   viewCaseLabel?: string;
-  /** Tooltip for previous button */
   rotateLeftTitle?: string;
-  /** Tooltip for next button */
   rotateRightTitle?: string;
-  /** Tooltip for reset button */
   resetRotationTitle?: string;
 }
 
@@ -48,6 +52,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
   (
     {
       items,
+      lang = 'es',
       className,
       autoRotateSpeed = 0,
       interactiveDrag = true,
@@ -64,10 +69,11 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const [activeIndex, setActiveIndex] = useState(0);
     const [dragOffset, setDragOffset] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
+    const [viewportIsMobile, setViewportIsMobile] = useState(false);
+    const [deviceOverride, setDeviceOverride] = useState<'auto' | 'mobile' | 'desktop'>('auto');
     const [dimensions, setDimensions] = useState({
       cardWidth: 780,
       cardHeight: 480,
-      stageHeight: 630,
       perspective: 1600,
     });
 
@@ -75,51 +81,51 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
     const startXRef = useRef(0);
     const hasMovedRef = useRef(false);
     const dragOffsetRef = useRef(0);
-    const containerRef = useRef<HTMLDivElement | null>(null);
 
     const total = items.length;
+    const isPhoneFrame =
+      deviceOverride === 'mobile' ? true : deviceOverride === 'desktop' ? false : viewportIsMobile;
 
-    // Reset index if items list changes significantly
     useEffect(() => {
       if (activeIndex >= total) {
         setActiveIndex(0);
       }
     }, [total, activeIndex]);
 
-    // Responsive dimensions: "1 página al tiempo GRANDOTA"
     useEffect(() => {
       const updateDimensions = () => {
         const w = window.innerWidth;
+        const smallViewport = w < 640;
+        setViewportIsMobile(smallViewport);
+
+        const renderPhone =
+          deviceOverride === 'mobile'
+            ? true
+            : deviceOverride === 'desktop'
+            ? false
+            : smallViewport;
 
         let cardW = 780;
         let cardH = 480;
-        let stageH = 630;
         let perspective = 1600;
 
-        if (w < 640) {
-          // Mobile: expansive card filling ~92vw
-          cardW = Math.min(w - 32, 380);
-          cardH = Math.round(cardW * 0.68);
-          stageH = cardH + 130;
-          perspective = 1100;
+        if (renderPhone) {
+          cardW = smallViewport ? Math.min(w - 56, 304) : 296;
+          cardH = Math.round(cardW * 1.66);
+          perspective = smallViewport ? 1200 : 1400;
         } else if (w < 1024) {
-          // Tablet
-          cardW = Math.min(w - 64, 620);
+          cardW = Math.min(w - 80, 620);
           cardH = Math.round(cardW * 0.64);
-          stageH = cardH + 140;
           perspective = 1400;
         } else {
-          // Desktop: grand format showcase card
           cardW = Math.min(w - 180, 820);
           cardH = Math.round(cardW * 0.62);
-          stageH = cardH + 150;
           perspective = 1600;
         }
 
         setDimensions({
           cardWidth: cardW,
           cardHeight: cardH,
-          stageHeight: stageH,
           perspective,
         });
       };
@@ -127,7 +133,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       updateDimensions();
       window.addEventListener('resize', updateDimensions);
       return () => window.removeEventListener('resize', updateDimensions);
-    }, []);
+    }, [deviceOverride]);
 
     const goToPrev = useCallback(() => {
       if (total <= 1) return;
@@ -143,7 +149,6 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       setActiveIndex(0);
     }, []);
 
-    // Keyboard navigation (Left / Right arrow keys)
     useEffect(() => {
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
@@ -160,7 +165,6 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       return () => window.removeEventListener('keydown', handleKeyDown);
     }, [goToPrev, goToNext]);
 
-    // Optional subtle auto-advance if configured
     useEffect(() => {
       if (!autoRotateSpeed || autoRotateSpeed <= 0 || isDragging || total <= 1) return;
       const interval = setInterval(() => {
@@ -169,7 +173,6 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       return () => clearInterval(interval);
     }, [autoRotateSpeed, isDragging, total, goToNext]);
 
-    // Pointer Drag Handlers for 3D swipe/drag
     const handlePointerDown = (e: React.PointerEvent) => {
       if (!interactiveDrag || total <= 1) return;
       isDraggingRef.current = true;
@@ -195,7 +198,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       isDraggingRef.current = false;
       setIsDragging(false);
 
-      const threshold = dimensions.cardWidth * 0.15;
+      const threshold = Math.min(55, dimensions.cardWidth * 0.16);
       const finalOffset = dragOffsetRef.current;
 
       if (finalOffset > threshold) {
@@ -208,7 +211,13 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
       dragOffsetRef.current = 0;
     };
 
-    const { cardWidth, cardHeight, stageHeight, perspective } = dimensions;
+    const { cardWidth, cardHeight, perspective } = dimensions;
+    const uiLabels =
+      lang === 'en'
+        ? { mobile: 'Mobile', desktop: 'Desktop', live: 'Live', visitSite: 'Visit site', view: 'View', goTo: 'Go to project' }
+        : lang === 'pt'
+        ? { mobile: 'Celular', desktop: 'Desktop', live: 'No ar', visitSite: 'Visitar site', view: 'Ver', goTo: 'Ir ao projeto' }
+        : { mobile: 'Móvil', desktop: 'Escritorio', live: 'En vivo', visitSite: 'Visitar sitio', view: 'Ver', goTo: 'Ir al proyecto' };
 
     return (
       <div
@@ -216,53 +225,79 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
         role="region"
         aria-label="3D Portfolio Spotlight Showcase"
         className={cn(
-          'relative w-full flex flex-col items-center justify-center select-none overflow-hidden touch-pan-y',
+          'relative w-full flex flex-col items-center justify-center select-none overflow-hidden touch-pan-y py-1',
           interactiveDrag ? 'cursor-grab active:cursor-grabbing' : '',
           className
         )}
-        style={{
-          height: `${stageHeight}px`,
-          perspective: `${perspective}px`,
-          perspectiveOrigin: '50% 50%',
-        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         {...props}
       >
-        {/* Soft Ambient Glow matching site warmth */}
+        {/* Subtle Warm Spotlight Behind Active Card */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none z-0"
           style={{
-            background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(249, 110, 3, 0.08), transparent 75%)',
+            background:
+              'radial-gradient(ellipse 65% 55% at 50% 48%, rgba(249, 110, 3, 0.10), transparent 72%)',
           }}
         />
 
-        {/* Soft Side Fade Vignettes using the site's cream background */}
-        <div className="absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-[#F8F5F4] via-[#F8F5F4]/80 to-transparent pointer-events-none z-20" />
-        <div className="absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#F8F5F4] via-[#F8F5F4]/80 to-transparent pointer-events-none z-20" />
+        {/* Responsive Device Indicator + Switcher (auto-matches device, switchable anytime) */}
+        <div
+          className="relative z-30 mb-3 inline-flex items-center gap-1 p-1 rounded-full bg-white/95 border border-[#E2D8CE] shadow-2xs"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            onClick={() => setDeviceOverride('mobile')}
+            className={cn(
+              'inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-1',
+              isPhoneFrame
+                ? 'bg-secondary text-primary shadow-2xs'
+                : 'text-secondary/70 hover:text-secondary'
+            )}
+            aria-pressed={isPhoneFrame}
+          >
+            <Smartphone className={cn('w-3.5 h-3.5', isPhoneFrame ? 'text-[#f96e03]' : '')} />
+            <span>{uiLabels.mobile}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setDeviceOverride('desktop')}
+            className={cn(
+              'inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-1',
+              !isPhoneFrame
+                ? 'bg-secondary text-primary shadow-2xs'
+                : 'text-secondary/70 hover:text-secondary'
+            )}
+            aria-pressed={!isPhoneFrame}
+          >
+            <Monitor className={cn('w-3.5 h-3.5', !isPhoneFrame ? 'text-[#f96e03]' : '')} />
+            <span>{uiLabels.desktop}</span>
+          </button>
+        </div>
 
         {/* 3D Stage Container */}
         <div
-          className="relative w-full flex items-center justify-center pointer-events-none"
+          className="relative z-10 w-full flex items-center justify-center pointer-events-none"
           style={{
-            height: `${cardHeight}px`,
+            height: `${cardHeight + 12}px`,
+            perspective: `${perspective}px`,
+            perspectiveOrigin: '50% 50%',
             transformStyle: 'preserve-3d',
           }}
         >
           {items.map((item, i) => {
-            // Calculate shortest cyclic difference from activeIndex
             let diff = i - activeIndex;
             if (diff > total / 2) diff -= total;
             if (diff < -total / 2) diff += total;
 
-            // Combine with fractional drag offset during gesture
             const dragRatio = isDragging && cardWidth > 0 ? dragOffset / cardWidth : 0;
             const d = diff + dragRatio;
             const absD = Math.abs(d);
 
-            // Visibility filter: only active and immediate neighbors are drawn
             if (absD > 2.2) {
               return null;
             }
@@ -270,10 +305,6 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
             const isCenter = absD < 0.25;
             const isNeighbor = !isCenter && absD <= 1.25;
 
-            // 3D positioning:
-            // Center is at X = 0, Z = 0, flat.
-            // Neighbors are angled back in 3D (-30deg / +30deg), pushed back in Z (-180px),
-            // and tucked neatly on the flanks without intersecting the center.
             let translateX = 0;
             let translateZ = 0;
             let rotateY = 0;
@@ -281,139 +312,350 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
             let opacity = 1.0;
             let zIndex = 30;
 
-            const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
-            const flankSpacing = cardWidth * (isMobile ? 0.58 : 0.54) + (isMobile ? 18 : 42);
-            const maxAngle = isMobile ? 24 : 32;
+            if (viewportIsMobile) {
+              // On mobile viewports, use a clean horizontal slide without peeking 3D side slabs
+              const slideGap = cardWidth + 28;
+              translateX = d * slideGap;
+              translateZ = 0;
+              rotateY = 0;
+              scale = Math.max(0.9, 1.0 - Math.min(absD, 1) * 0.08);
+              opacity = Math.max(0, 1.0 - absD * 1.35);
+              zIndex = absD < 0.5 ? 30 : 20;
+            } else {
+              const flankSpacing = isPhoneFrame
+                ? cardWidth * 1.12 + 34
+                : cardWidth * 0.54 + 42;
+              const maxAngle = isPhoneFrame ? 18 : 30;
 
-            if (d > 0) {
-              translateX = Math.min(d, 2.2) * flankSpacing;
-              translateZ = -Math.min(d, 2) * 190;
-              rotateY = -Math.min(d, 1) * maxAngle;
-              scale = Math.max(0.78, 1.0 - Math.min(d, 2) * 0.12);
-              opacity = Math.max(0, 1.0 - Math.min(d, 2) * 0.52);
-              zIndex = Math.round(30 - Math.min(d, 2) * 10);
-            } else if (d < 0) {
-              translateX = Math.max(d, -2.2) * flankSpacing;
-              translateZ = -Math.min(-d, 2) * 190;
-              rotateY = Math.min(-d, 1) * maxAngle;
-              scale = Math.max(0.78, 1.0 - Math.min(-d, 2) * 0.12);
-              opacity = Math.max(0, 1.0 - Math.min(-d, 2) * 0.52);
-              zIndex = Math.round(30 - Math.min(-d, 2) * 10);
+              if (d > 0) {
+                translateX = Math.min(d, 2.2) * flankSpacing;
+                translateZ = -Math.min(d, 2) * (isPhoneFrame ? 140 : 190);
+                rotateY = -Math.min(d, 1) * maxAngle;
+                scale = Math.max(0.76, 1.0 - Math.min(d, 2) * 0.13);
+                opacity = Math.max(0, 1.0 - Math.min(d, 2) * 0.46);
+                zIndex = Math.round(30 - Math.min(d, 2) * 10);
+              } else if (d < 0) {
+                translateX = Math.max(d, -2.2) * flankSpacing;
+                translateZ = -Math.min(-d, 2) * (isPhoneFrame ? 140 : 190);
+                rotateY = Math.min(-d, 1) * maxAngle;
+                scale = Math.max(0.76, 1.0 - Math.min(-d, 2) * 0.13);
+                opacity = Math.max(0, 1.0 - Math.min(-d, 2) * 0.46);
+                zIndex = Math.round(30 - Math.min(-d, 2) * 10);
+              }
             }
 
-            // Extract domain preview for the browser mockup URL bar
-            const domainDisplay = item.href
-              ? item.href.replace(/^https?:\/\//, '').replace(/\/$/, '')
+            const activeImageUrl =
+              isPhoneFrame && item.photo.mobileUrl ? item.photo.mobileUrl : item.photo.url;
+
+            const hasCaseStudy = Boolean(item.caseStudyHref);
+            const primaryHref = item.caseStudyHref || item.href || item.liveUrl;
+            const primaryIsExternal = Boolean(primaryHref && primaryHref.startsWith('http'));
+            const primaryLabel = hasCaseStudy ? viewCaseLabel : uiLabels.visitSite;
+            const liveIsExternal = Boolean(
+              item.liveUrl && item.liveUrl.startsWith('http') && item.liveUrl !== primaryHref
+            );
+
+            const domainDisplay = (item.liveUrl || primaryHref)
+              ? (item.liveUrl || primaryHref || '').replace(/^https?:\/\//, '').replace(/\/$/, '')
               : `${item.common.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`;
 
-            const cardInner = (
+            const imageSizes = isPhoneFrame ? '320px' : '(max-width: 768px) 92vw, 820px';
+            const shouldPrioritize = isCenter && i === 0;
+
+            const cardFrame = (
               <div
                 className={cn(
-                  'relative w-full h-full rounded-2xl md:rounded-3xl overflow-hidden flex flex-col bg-primary transition-all duration-300',
+                  'relative w-full h-full overflow-hidden flex flex-col bg-[#161310] transition-all duration-300',
+                  isPhoneFrame ? 'rounded-[30px] p-[5px]' : 'rounded-2xl md:rounded-3xl',
                   isCenter
-                    ? 'border-2 border-[#f96e03] shadow-[0_25px_60px_-12px_rgba(249,110,3,0.28),0_10px_25px_-5px_rgba(30,24,16,0.12)] ring-2 ring-[#f96e03]/25'
-                    : 'border border-theme-9 shadow-[0_15px_35px_-8px_rgba(30,24,16,0.12)] hover:border-theme-1'
+                    ? isPhoneFrame
+                      ? 'ring-2 ring-[#f96e03]/85 shadow-[0_24px_56px_-12px_rgba(20,17,14,0.42),0_10px_28px_-6px_rgba(249,110,3,0.18)]'
+                      : 'border-2 border-[#f96e03] shadow-[0_22px_50px_-12px_rgba(30,24,16,0.34),0_8px_24px_-6px_rgba(249,110,3,0.22)]'
+                    : 'border border-stone-700/40 shadow-[0_14px_30px_-8px_rgba(30,24,16,0.20)] brightness-[0.80]'
                 )}
                 style={{
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
                 }}
               >
-                {/* Browser Top Window Bar (Clean Site Palette) */}
-                <div className="bg-[#FAF7F2] border-b border-theme-9 px-3.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 shrink-0">
-                  {/* macOS traffic dots */}
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/90 border border-[#e0443e]/40" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/90 border border-[#dea123]/40" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]/90 border border-[#1aab29]/40" />
-                  </div>
-
-                  {/* Browser URL Bar Capsule (Fluid flex-shrink for narrow 360px phones) */}
-                  <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white border border-theme-9 text-[10px] sm:text-[11px] font-mono text-secondary/75 shadow-xs flex-1 min-w-0 max-w-[130px] sm:max-w-xs md:max-w-sm truncate">
-                    <Lock className="w-2.5 h-2.5 text-amber-500 shrink-0" />
-                    <span className="truncate">{domainDisplay}</span>
-                  </div>
-
-                  {/* Category Badge & Link Pill */}
-                  <div className="flex items-center gap-2 shrink-0">
-                    {item.category && (
-                      <span className="text-[9px] uppercase tracking-wider font-secondary font-bold px-2 py-0.5 rounded-full bg-[#f96e03]/10 text-secondary border border-[#f96e03]/30">
+                <div
+                  className={cn(
+                    'relative w-full h-full overflow-hidden flex flex-col bg-stone-900',
+                    isPhoneFrame ? 'rounded-[25px]' : ''
+                  )}
+                >
+                {/* Device Header Chrome */}
+                {isPhoneFrame ? (
+                  <div className="bg-[#18130E] border-b border-white/10 px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
+                    <span className="text-[10px] font-mono font-semibold text-stone-300 tracking-tight">
+                      9:41
+                    </span>
+                    <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/80 border border-white/10">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      <span className="text-[9px] font-mono text-stone-200 max-w-[115px] truncate">
+                        {domainDisplay}
+                      </span>
+                    </div>
+                    {item.category ? (
+                      <span className="text-[8px] uppercase tracking-wider font-secondary font-bold px-1.5 py-0.5 rounded-full bg-[#f96e03]/20 text-[#ff9340] border border-[#f96e03]/35">
                         {item.category}
                       </span>
-                    )}
-                    {item.href && isCenter && (
-                      <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-secondary font-bold px-3 py-1 rounded-full bg-[#f96e03] text-stone-950 hover:bg-[#ff5100] transition-colors shadow-xs">
-                        <span>{viewCaseLabel}</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </span>
+                    ) : (
+                      <span className="w-6" />
                     )}
                   </div>
-                </div>
+                ) : (
+                  <div className="bg-[#FAF7F2] border-b border-[#E5DDD5] px-4 py-2.5 flex items-center justify-between gap-2.5 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] border border-[#e0443e]/40" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] border border-[#dea123]/40" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] border border-[#1aab29]/40" />
+                    </div>
 
-                {/* Big Website Screenshot */}
-                <div className="relative w-full flex-1 overflow-hidden bg-stone-900 group">
-                  <img
-                    src={item.photo.url}
-                    alt={item.photo.text}
-                    className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-103"
-                    loading="lazy"
-                  />
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E5DDD5] text-[11px] font-mono text-secondary/80 shadow-2xs flex-1 min-w-0 max-w-xs md:max-w-sm truncate">
+                      <Lock className="w-2.5 h-2.5 text-[#c2410c] shrink-0" />
+                      <span className="truncate">{domainDisplay}</span>
+                    </div>
 
-                  {/* Bottom Info Bar Overlay (High-legibility Frosted Glass) */}
-                  <div className="absolute inset-x-0 bottom-0 z-10 p-3 sm:p-5 bg-gradient-to-t from-stone-950/95 via-stone-950/80 to-transparent text-white pt-8 sm:pt-12">
-                    <div className="flex items-end justify-between gap-3">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap mb-1">
-                          <h3 className="text-base sm:text-xl md:text-2xl font-heading font-bold text-white truncate drop-shadow-sm">
-                            {item.common}
-                          </h3>
-                          {item.photo.by && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#f96e03]/25 border border-[#f96e03]/50 text-[10px] sm:text-xs text-[#f96e03] font-semibold">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#f96e03] animate-pulse" />
-                              <span className="truncate">{item.photo.by}</span>
-                            </span>
-                          )}
-                        </div>
-
-                        {item.binomial && (
-                          <p className="text-xs sm:text-sm text-stone-300 line-clamp-1 mb-2">
-                            {item.binomial}
-                          </p>
-                        )}
-
-                        {/* Tech tags */}
-                        {item.tags && item.tags.length > 0 && (
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            {item.tags.slice(0, 4).map((tag) => (
-                              <span
-                                key={tag}
-                                className="text-[10px] sm:text-xs font-mono px-2 py-0.5 rounded-md bg-white/15 text-stone-200 border border-white/10 backdrop-blur-xs"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Mobile View Case CTA */}
-                      {item.href && isCenter && (
-                        <div className="sm:hidden shrink-0">
-                          <span className="inline-flex items-center gap-1 text-[11px] font-secondary font-bold px-3 py-1.5 rounded-full bg-[#f96e03] text-stone-950 shadow-md">
-                            <span>{viewCaseLabel}</span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {item.category && (
+                        <span className="text-[9px] uppercase tracking-wider font-secondary font-bold px-2 py-0.5 rounded-full bg-[#f96e03]/12 text-secondary border border-[#f96e03]/35">
+                          {item.category}
+                        </span>
+                      )}
+                      {liveIsExternal && isCenter && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 text-[11px] font-secondary font-bold px-2.5 py-1 rounded-full bg-white border border-[#E2D8CE] text-secondary hover:border-[#f96e03] transition-colors shadow-2xs"
+                        >
+                          <Globe className="w-3 h-3 text-[#c2410c]" />
+                          <span>{uiLabels.live}</span>
+                        </a>
+                      )}
+                      {primaryHref && isCenter && (
+                        primaryIsExternal ? (
+                          <a
+                            href={primaryHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                              if (hasMovedRef.current) e.preventDefault();
+                            }}
+                            className="inline-flex items-center gap-1 text-[11px] font-secondary font-bold px-3 py-1 rounded-full bg-[#f96e03] text-stone-950 hover:bg-[#ff5100] transition-colors shadow-xs"
+                          >
+                            <span>{primaryLabel}</span>
                             <ExternalLink className="w-3 h-3" />
-                          </span>
-                        </div>
+                          </a>
+                        ) : (
+                          <Link
+                            href={primaryHref}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                              if (hasMovedRef.current) e.preventDefault();
+                            }}
+                            className="inline-flex items-center gap-1 text-[11px] font-secondary font-bold px-3 py-1 rounded-full bg-[#f96e03] text-stone-950 hover:bg-[#ff5100] transition-colors shadow-xs"
+                          >
+                            <span>{primaryLabel}</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </Link>
+                        )
                       )}
                     </div>
                   </div>
+                )}
+
+                {/* Screenshot Viewport */}
+                <div className="relative w-full flex-1 overflow-hidden bg-stone-950 group">
+                  {(() => {
+                    const renderMedia = (interactive: boolean) =>
+                      isPhoneFrame && !item.photo.mobileUrl ? (
+                        <>
+                          <Image
+                            src={item.photo.url}
+                            alt=""
+                            aria-hidden="true"
+                            fill
+                            sizes={imageSizes}
+                            unoptimized={item.photo.url.startsWith('http')}
+                            loading={shouldPrioritize ? undefined : 'lazy'}
+                            priority={shouldPrioritize}
+                            className="object-cover object-top scale-110 blur-md opacity-40"
+                          />
+                          <Image
+                            src={item.photo.url}
+                            alt={item.photo.text}
+                            fill
+                            sizes={imageSizes}
+                            unoptimized={item.photo.url.startsWith('http')}
+                            loading={shouldPrioritize ? undefined : 'lazy'}
+                            priority={shouldPrioritize}
+                            className={cn(
+                              'relative z-[1] object-contain object-center px-2',
+                              interactive && 'transition-transform duration-700 group-hover:scale-[1.03]'
+                            )}
+                          />
+                        </>
+                      ) : (
+                        <Image
+                          src={activeImageUrl}
+                          alt={item.photo.text}
+                          fill
+                          sizes={imageSizes}
+                          unoptimized={activeImageUrl.startsWith('http')}
+                          loading={shouldPrioritize ? undefined : 'lazy'}
+                          priority={shouldPrioritize}
+                          className={cn(
+                            'object-cover object-top',
+                            interactive && 'transition-transform duration-700 group-hover:scale-[1.03]'
+                          )}
+                        />
+                      );
+
+                    if (isCenter && primaryHref) {
+                      return primaryIsExternal ? (
+                        <a
+                          href={primaryHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="relative block w-full h-full focus:outline-none"
+                          aria-label={`${primaryLabel}: ${item.common}`}
+                          onClick={(e) => {
+                            if (hasMovedRef.current) e.preventDefault();
+                          }}
+                        >
+                          {renderMedia(true)}
+                        </a>
+                      ) : (
+                        <Link
+                          href={primaryHref}
+                          className="relative block w-full h-full focus:outline-none"
+                          aria-label={`${primaryLabel}: ${item.common}`}
+                          onClick={(e) => {
+                            if (hasMovedRef.current) e.preventDefault();
+                          }}
+                        >
+                          {renderMedia(true)}
+                        </Link>
+                      );
+                    }
+
+                    return renderMedia(false);
+                  })()}
+
+                  {/* Desktop bottom info overlay */}
+                  {!isPhoneFrame && (
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-white bg-gradient-to-t from-stone-950/95 via-stone-950/80 to-transparent p-5 pt-12">
+                      <div className="flex items-end justify-between gap-2.5">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5 flex-wrap mb-1">
+                            <h3 className="font-heading font-bold text-white truncate drop-shadow-sm text-xl md:text-2xl">
+                              {item.common}
+                            </h3>
+                            {item.photo.by && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#f96e03]/25 border border-[#f96e03]/55 text-xs text-[#ff9340] font-semibold">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#f96e03]" />
+                                <span className="truncate">{item.photo.by}</span>
+                              </span>
+                            )}
+                          </div>
+
+                          {item.binomial && (
+                            <p className="text-stone-300 line-clamp-1 text-sm mb-2">
+                              {item.binomial}
+                            </p>
+                          )}
+
+                          {item.tags && item.tags.length > 0 && (
+                            <div className="flex items-center gap-1 flex-wrap">
+                              {item.tags.slice(0, 4).map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="text-xs font-mono px-2 py-0.5 rounded-md bg-white/15 text-stone-100 border border-white/10"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Phone bottom solid caption bar (keeps 100% of screenshot unobstructed) */}
+                {isPhoneFrame && (
+                  <div className="shrink-0 bg-[#18130E] border-t border-white/10 px-3 py-2.5 text-white">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-heading font-bold text-white truncate text-sm leading-tight">
+                          {item.common}
+                        </h3>
+                        {item.photo.by && (
+                          <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-[#f96e03]/20 border border-[#f96e03]/45 text-[10px] text-[#ff9340] font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#f96e03]" />
+                            <span className="truncate">{item.photo.by}</span>
+                          </span>
+                        )}
+                      </div>
+                      {liveIsExternal && isCenter && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={(e) => e.stopPropagation()}
+                          className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/10 border border-white/15 text-stone-200 hover:bg-white/20 transition-colors"
+                          aria-label={`${uiLabels.live}: ${item.common}`}
+                          title={uiLabels.live}
+                        >
+                          <Globe className="w-3.5 h-3.5 text-[#ff9340]" />
+                        </a>
+                      )}
+                      {primaryHref && isCenter && (
+                        primaryIsExternal ? (
+                          <a
+                            href={primaryHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                              if (hasMovedRef.current) e.preventDefault();
+                            }}
+                            className="shrink-0 inline-flex items-center gap-1 text-[10px] font-secondary font-bold px-2.5 py-1.5 rounded-full bg-[#f96e03] text-stone-950 shadow-sm hover:bg-[#ff5100] transition-colors"
+                          >
+                            <span>{primaryLabel}</span>
+                            <ExternalLink className="w-2.5 h-2.5" />
+                          </a>
+                        ) : (
+                          <Link
+                            href={primaryHref}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => {
+                              if (hasMovedRef.current) e.preventDefault();
+                            }}
+                            className="shrink-0 inline-flex items-center gap-1 text-[10px] font-secondary font-bold px-2.5 py-1.5 rounded-full bg-[#f96e03] text-stone-950 shadow-sm hover:bg-[#ff5100] transition-colors"
+                          >
+                            <span>{primaryLabel}</span>
+                            <ExternalLink className="w-2.5 h-2.5" />
+                          </Link>
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
                 </div>
               </div>
             );
 
             return (
               <div
-                key={item.photo.url + '-' + i}
+                key={item.common + '-' + i}
                 role="group"
                 aria-label={item.common}
                 className="absolute"
@@ -433,7 +675,6 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                     : 'transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.3s ease',
                 }}
               >
-                {/* Clicking neighbor card rotates it to center; clicking center card navigates */}
                 {!isCenter ? (
                   <button
                     type="button"
@@ -442,113 +683,105 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                       setActiveIndex(i);
                     }}
                     className="w-full h-full text-left cursor-pointer focus:outline-none rounded-2xl"
-                    aria-label={`Ver ${item.common}`}
+                    aria-label={`${uiLabels.view} ${item.common}`}
                   >
-                    {cardInner}
+                    {cardFrame}
                   </button>
-                ) : item.href ? (
-                  <Link
-                    href={item.href}
-                    target={item.href.startsWith('http') ? '_blank' : undefined}
-                    rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-                    className="block w-full h-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f96e03] rounded-2xl md:rounded-3xl"
-                    onClick={(e) => {
-                      if (hasMovedRef.current) {
-                        e.preventDefault();
-                      }
-                    }}
-                  >
-                    {cardInner}
-                  </Link>
                 ) : (
-                  cardInner
+                  cardFrame
                 )}
               </div>
             );
           })}
         </div>
 
-        {/* Clean Floating Controls in Site Palette (Mobile Ergonomic Touch Targets) */}
+        {/* Floating Controls */}
         {showControls && total > 1 && (
-          <div className="relative z-30 mt-6 sm:mt-8 flex items-center gap-2 sm:gap-3 bg-primary border border-theme-9 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm">
-            {/* Prev Button */}
+          <div className="relative z-30 mt-5 sm:mt-6 flex items-center gap-1.5 sm:gap-2 bg-primary border border-[#E2D8CE] px-2.5 sm:px-4 py-1.5 rounded-full shadow-sm">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 goToPrev();
               }}
-              className="p-2 sm:p-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full hover:bg-theme-5 active:bg-theme-1/20 text-secondary hover:text-accent border border-transparent hover:border-theme-9 transition-all cursor-pointer active:scale-90"
+              className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-theme-5 active:bg-theme-1/20 text-secondary hover:text-[#c2410c] transition-all motion-reduce:transition-none cursor-pointer active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-1"
               aria-label={rotateLeftTitle}
               title={rotateLeftTitle}
             >
-              <ChevronLeft className="w-5 h-5 sm:w-5 sm:h-5" />
+              <ChevronLeft className="w-5 h-5" />
             </button>
 
-            {/* Counter */}
             <span className="text-xs sm:text-sm font-mono font-bold text-secondary px-2">
-              <span className="text-[#f96e03] font-bold">
+              <span className="text-[#c2410c] font-bold">
                 {String(activeIndex + 1).padStart(2, '0')}
               </span>
               {' / '}
               <span className="text-secondary/70">{String(total).padStart(2, '0')}</span>
             </span>
 
-            {/* Next Button */}
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 goToNext();
               }}
-              className="p-2 sm:p-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full hover:bg-theme-5 active:bg-theme-1/20 text-secondary hover:text-accent border border-transparent hover:border-theme-9 transition-all cursor-pointer active:scale-90"
+              className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-theme-5 active:bg-theme-1/20 text-secondary hover:text-[#c2410c] transition-all motion-reduce:transition-none cursor-pointer active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-1"
               aria-label={rotateRightTitle}
               title={rotateRightTitle}
             >
-              <ChevronRight className="w-5 h-5 sm:w-5 sm:h-5" />
+              <ChevronRight className="w-5 h-5" />
             </button>
 
-            <div className="w-px h-4 bg-theme-9 mx-0.5" />
+            <div className="w-px h-4 bg-[#E2D8CE] mx-0.5" />
 
-            {/* Reset / First Button */}
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 resetToFirst();
               }}
-              className="p-2 sm:p-1.5 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full hover:bg-theme-5 active:bg-theme-1/20 text-secondary/60 hover:text-accent transition-all cursor-pointer active:scale-90"
+              className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-theme-5 active:bg-theme-1/20 text-secondary/70 hover:text-[#c2410c] transition-all motion-reduce:transition-none cursor-pointer active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-1"
               aria-label={resetRotationTitle}
               title={resetRotationTitle}
             >
-              <RotateCcw className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              <RotateCcw className="w-4 h-4" />
             </button>
           </div>
         )}
 
-        {/* Pagination Dots indicator with accessible touch targets */}
-        {total > 1 && total <= 20 && (
-          <div className="relative z-30 mt-2 sm:mt-3 flex items-center gap-0.5 sm:gap-1 flex-wrap justify-center px-4">
-            {items.map((_, dotIdx) => (
-              <button
-                key={dotIdx}
-                type="button"
-                onClick={() => setActiveIndex(dotIdx)}
-                className="p-2 sm:p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-1 rounded-full"
-                aria-label={`Ir al proyecto ${dotIdx + 1}`}
-                aria-current={dotIdx === activeIndex ? 'true' : undefined}
-              >
-                <span
-                  className={cn(
-                    'transition-all duration-300 rounded-full block',
-                    dotIdx === activeIndex
-                      ? 'w-5 h-1.5 bg-[#f96e03]'
-                      : 'w-1.5 h-1.5 bg-secondary/25 hover:bg-secondary/50'
-                  )}
+        {/* Mobile sleek progress bar + Desktop sleek progress dots */}
+        {total > 1 && (
+          <>
+            <div className="relative z-30 mt-3 flex sm:hidden items-center gap-2 w-48">
+              <div className="h-1 flex-1 rounded-full bg-secondary/15 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-[#f96e03] transition-all duration-300"
+                  style={{ width: `${((activeIndex + 1) / total) * 100}%` }}
                 />
-              </button>
-            ))}
-          </div>
+              </div>
+            </div>
+            <div className="relative z-30 mt-2 hidden sm:flex items-center gap-0.5 max-w-full overflow-x-auto no-scrollbar px-4">
+              {items.map((_, dotIdx) => (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  onClick={() => setActiveIndex(dotIdx)}
+                  className="p-2 min-h-[36px] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-theme-1 rounded-full shrink-0"
+                  aria-label={`${uiLabels.goTo} ${dotIdx + 1}`}
+                  aria-current={dotIdx === activeIndex ? 'true' : undefined}
+                >
+                  <span
+                    className={cn(
+                      'transition-all duration-300 motion-reduce:transition-none rounded-full block',
+                      dotIdx === activeIndex
+                        ? 'w-5 h-1.5 bg-[#f96e03]'
+                        : 'w-1.5 h-1.5 bg-secondary/25 hover:bg-secondary/50'
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+          </>
         )}
       </div>
     );

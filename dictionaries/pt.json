@@ -29,9 +29,9 @@
     "moreMenu": {
       "learnLabel": "Aprenda",
       "learnDescription": "Conteúdo longo e comparações honestas.",
-      "processDesc": "O ritmo de 5 passos que sigo em cada engagement",
+      "processDesc": "O ritmo de 5 passos que seguimos em cada projeto",
       "guidesDesc": "Guias de campo sobre IA, automação e ferramentas",
-      "blogDesc": "Notas curtas sobre o que estou construindo",
+      "blogDesc": "Notas curtas sobre o que estamos construindo",
       "compareDesc": "X-vs-Y honesto com dados reais"
     }
   },
@@ -45,40 +45,40 @@
   "about": {
     "eyebrow": "Sobre Nós",
     "title": "Colocamos automações com IA e fluxos críticos rodando em produção. De verdade.",
-    "photoAlt": "Andrés Morales, consultor de IA baseado em Bogotá",
+    "photoAlt": "Andrés Morales, fundador da Andrés Morales Automation em Bogotá",
     "teamAlt": "Andrés com uma equipe cliente LATAM ao redor da mesa de planejamento",
     "teamCaption": "Em campo com uma equipe cliente LATAM — a cadência semanal de demos faz o trabalho acontecer na sala, não em decks de status.",
     "p1": "A maioria das agências entrega apresentações conceituais ou chatbots superficiais. Na Andrés Morales Automation, entregamos infraestrutura em produção real: orquestrações resilientes, agentes integrados aos seus bancos de dados e métricas de negócio auditáveis.",
     "p2": "Unimos mais de uma década de liderança técnica e comercial em e-commerce global, executive search e avaliação de IA corporativa para multinacionais. Cada projeto é executado com rigor de engenharia voltado a ROI financeiro tangível.",
     "p3": "Otimizamos exclusivamente para o que gera valor sustentável em produção: arquitetura sólida de dados, fluxos de trabalho autônomos e ambientes em nuvem seguros com entrega total de código.",
-    "skillsEyebrow": "No que trabalho",
+    "skillsEyebrow": "No que trabalhamos",
     "skillsTitle": "Tooling e stacks do dia a dia.",
-    "skillsBody": "Uma lista não exaustiva — me mantenho atualizado com o que o engagement precisa.",
+    "skillsBody": "Uma lista não exaustiva — nosso time se mantém atualizado com o que cada projeto precisa.",
     "skillsAI": "IA / automação",
     "skillsAIList": "n8n, Make, OpenAI, Anthropic, Wompi, HubSpot, Pipedrive, Airtable, Notion, Slack, WhatsApp Business API, Evolution API, LangChain, pgvector",
     "skillsUX": "Design UI / UX",
     "skillsUXList": "Figma, FigJam, Maze, Useberry, Hotjar, PostHog, Notion, Loom",
     "skillsWeb": "Web / infra",
     "skillsWebList": "Next.js, React, TypeScript, Tailwind, Prisma, PostgreSQL, Medusa, Stripe, Vercel, Hetzner, Caddy, Docker, Mailcow",
-    "valuesEyebrow": "Como trabalho",
+    "valuesEyebrow": "Como trabalhamos",
     "valuesTitle": "Três coisas com as que pode contar.",
-    "valuesBody": "Estas são não negociáveis. Dão forma a cada engagement e à forma como tarifo o trabalho.",
+    "valuesBody": "Estas regras não são negociáveis. Dão forma a cada projeto e à forma como precificamos o trabalho.",
     "value1Title": "Preço fixo, nunca por horas",
-    "value1Body": "Cotizo line items depois da chamada de scoping e o contrato os trava. Se o escopo muda mid-build, eu flag antes de fazer o trabalho extra, nunca depois. Sem faturas surpresa.",
+    "value1Body": "Cotizamos line items depois da chamada de scoping e o contrato os trava. Se o escopo muda mid-build, sinalizamos antes de fazer o trabalho extra, nunca depois. Sem faturas surpresa.",
     "value2Title": "Tudo é seu",
-    "value2Body": "Código no seu GitHub, arquivos de design no seu Figma, workflows como JSON portátil, credenciais no seu password manager. Nada vive nas minhas contas. O handover é um não-evento.",
+    "value2Body": "Código no seu GitHub, arquivos de design no seu Figma, workflows como JSON portátil, credenciais no seu password manager. Nada vive nas nossas contas. O handover é um não-evento.",
     "value3Title": "Demos semanais, não status updates",
     "value3Body": "Toda sexta você tem um demo funcional, não uma mensagem de Slack. O trabalho entrega em slices — você vê em produção, reage, ajustamos. Não tem \"estamos no track\" sem um link.",
     "hours": "Horário",
-    "hoursBody": "Seg–Sex · 8h–18h GMT-5. Respondo em menos de 24 h nos dias úteis. Não faturo por horas — cada engagement é um contrato de preço fixo.",
-    "cta": "Veja como trabalho",
+    "hoursBody": "Seg–Sex · 8h–18h GMT-5. Nossa equipe responde em menos de 24 h nos dias úteis. Não faturamos por horas — cada engagement é um contrato de preço fixo.",
+    "cta": "Veja como trabalhamos",
     "ctaBookCall": "Agendar chamada de scoping",
     "metaDescription": "Estúdio de engenharia e automação com IA. Entregamos infraestrutura operacional, agentes autônomos e desenvolvimento web para empresas na América Latina e Estados Unidos.",
     "heroBadge": "Disponível para novos engagements — Q4 2026",
-    "faqQ1": "Você trabalha por hora ou preço fixo?",
-    "faqA1": "Só preço fixo. Coto por linhas de trabalho depois da chamada de scoping e o contrato trava. Mudanças de escopo são sinalizadas antes de fazer o trabalho extra, não depois.",
+    "faqQ1": "Vocês trabalham por hora ou preço fixo?",
+    "faqA1": "Só preço fixo. Cotamos por linhas de trabalho depois da chamada de scoping e o contrato trava. Mudanças de escopo são sinalizadas antes de fazer o trabalho extra, não depois.",
     "faqQ2": "Quem é dono do código e dos arquivos de design ao final do engagement?",
-    "faqA2": "Você. O código fica no seu GitHub, os arquivos de design no seu Figma, os workflows como JSON portátil, as credenciais no seu password manager. Nada fica nas minhas contas — o handover é um não-evento.",
+    "faqA2": "Você. O código fica no seu GitHub, os arquivos de design no seu Figma, os workflows como JSON portátil, as credenciais no seu password manager. Nada fica nas nossas contas — o handover é um não-evento.",
     "faqQ3": "Como você mantém os projetos no track?",
     "faqA3": "Toda sexta você recebe um demo funcional em produção, não uma mensagem no Slack. O trabalho é entregue em fatias — você vê, reage, ajustamos. Nada de 'estamos no caminho' sem um link.",
     "breadcrumbHome": "Início",
@@ -125,14 +125,14 @@
     "altBookingLabel": "Ou prefere uma ligação?",
     "asideHoursKicker": "Horário de atendimento",
     "asideHoursP": "Seg–Sex · 8h–18h GMT-5",
-    "asideHoursHint": "Respondo em menos de 24 horas",
-    "socialKicker": "Me encontre em"
+    "asideHoursHint": "Respondemos em menos de 24 horas",
+    "socialKicker": "Nossos canais"
   },
   "footer": {
     "tagline": "Automação com IA, design UI/UX e desenvolvimento web de produção. Da Colômbia, atendendo clientes no mundo todo.",
     "explore": "Explorar",
     "social": "Redes sociais",
-    "reachMe": "Fale comigo",
+    "reachMe": "Fale conosco",
     "email": "info@andresmorales.com.co",
     "hours": "Seg–Sex · 9h às 18h (GMT-5)",
     "copyright": "© {year} Andrés Morales. Feito e enviado de Bogotá.",
@@ -146,7 +146,7 @@
     "compareTitle": "Comparar",
     "compareDesc": "Comparativos de ferramentas e serviços",
     "legalTitle": "Legal",
-    "legalEntityLabel": "Andrés Morales — AI Consulting",
+    "legalEntityLabel": "Andrés Morales — Automation Studio",
     "legalAddressLabel": "Constituída em",
     "legalAddressCity": "Bogotá, D.C.",
     "legalAddressCountry": "Colômbia",
@@ -157,7 +157,7 @@
     "compareLink1Label": "Make vs n8n",
     "compareLink2Label": "Consultor IA vs agência",
     "compareLink3Label": "Vercel vs AWS Amplify",
-    "reachMeCta": "Fale comigo",
+    "reachMeCta": "Fale conosco",
     "availableBadge": "Disponível · Q4 2026",
     "servicesTitle": "Serviços",
     "moreTitle": "Ver mais"
@@ -165,8 +165,8 @@
   "contact": {
     "eyebrow": "Frente 04 · Vamos conversar",
     "title": "Contato",
-    "subtitle": "Me conta o que você quer automatizar. Geralmente respondo em menos de 24 horas.",
-    "subtitle2": "Fora do horário comercial, respondo no dia seguinte às 9h da manhã (GMT-5).",
+    "subtitle": "Conta pra gente o que você quer automatizar. Geralmente respondemos em menos de 24 horas.",
+    "subtitle2": "Fora do horário comercial, respondemos no dia seguinte às 9h da manhã (GMT-5).",
     "statsReply": "< 24 h",
     "statsReplyLabel": "Tempo de resposta",
     "statsCall": "30 min",
@@ -180,19 +180,19 @@
     "asideEmailKicker": "Prefere e-mail?",
     "asideHoursKicker": "Horário de atendimento",
     "asideHoursP": "Seg–Sex, das 9h às 18h (GMT-5)",
-    "asideHoursHint": "Mandou mensagem depois das 18h? Te respondo às 9h do próximo dia útil.",
+    "asideHoursHint": "Mandou mensagem depois das 18h? Respondemos às 9h do próximo dia útil.",
     "formNameLabel": "Nome",
     "formEmailLabel": "E-mail",
     "formMessageLabel": "Mensagem",
     "formMessagePlaceholder": "Seja direto. Ex.: 'automatizar confirmações de reserva no WhatsApp para os hóspedes de uma pousada'",
-    "formMessageHelp": "Geralmente respondo em menos de 24 h. Se preferir falar, do lado direito dá pra agendar uma chamada de 30 min →",
+    "formMessageHelp": "Geralmente respondemos em menos de 24 h. Se preferir falar, do lado direito dá pra agendar uma chamada de 30 min →",
     "formSubmit": "Enviar mensagem",
     "formSubmitting": "Enviando…",
     "formConsentLabel": "Aceito ser contatado sobre minha mensagem e li a {privacy}.",
     "formConsentPrivacy": "Política de Privacidade",
     "formConsentError": "Confirme que leu a política de privacidade antes de enviar.",
     "formSuccessTitle": "✓ Mensagem enviada",
-    "formSuccessBody": "Valeu por entrar em contato. Geralmente respondo em menos de 24 horas.",
+    "formSuccessBody": "Valeu por entrar em contato. Nossa equipe geralmente responde em menos de 24 horas.",
     "formSuccessRetry": "Enviar outra mensagem →",
     "formErrorPrefix": "Não consegui enviar:",
     "formErrorFallback": "Como alternativa, escreva para",
@@ -202,12 +202,12 @@
     "faqSubtitle": "Cinco coisas que as pessoas perguntam antes de escrever — se a sua não está aqui, mande uma mensagem ou agende uma chamada.",
     "faqItems": [
       {
-        "q": "Quão rápido você responde as mensagens?",
-        "a": "Eu leio pessoalmente cada e-mail e envio de formulário em até 24 horas nos dias úteis. Consultas urgentes sobre projetos costumam ser respondidas no mesmo dia útil."
+        "q": "Quão rápido vocês respondem às mensagens?",
+        "a": "Nossa equipe lê cada e-mail e envio de formulário e responde em até 24 horas nos dias úteis. Consultas urgentes sobre projetos costumam ser respondidas no mesmo dia útil."
       },
       {
-        "q": "Você trabalha com clientes fora do Brasil?",
-        "a": "Sim — a maioria dos meus clientes ativos está nos EUA, México, Colômbia e no resto da LATAM. Trabalho 100% remoto e tenho sobreposição com os fusos US Eastern, Central e da maior parte da LATAM."
+        "q": "Vocês trabalham com clientes fora do Brasil?",
+        "a": "Sim — a maioria dos nossos clientes ativos está nos EUA, México, Colômbia e no resto da LATAM. Trabalhamos 100% remoto e temos sobreposição com os fusos US Eastern, Central e da maior parte da LATAM."
       },
       {
         "q": "Qual a diferença entre o formulário de contato e o briefing?",
@@ -215,7 +215,7 @@
       },
       {
         "q": "Posso agendar uma chamada sem mandar mensagem antes?",
-        "a": "Sim. O botão à direita abre minha agenda direto — 30 minutos, gratuito, sem compromisso. Use se preferir falar em vez de escrever."
+        "a": "Sim. O botão à direita abre nossa agenda direto — 30 minutos, gratuito, sem compromisso. Use se preferir falar em vez de escrever."
       },
       {
         "q": "Você assina NDAs antes da primeira chamada?",
@@ -231,20 +231,20 @@
       "replyTo": "Responda diretamente a"
     },
     "emailAutoReply": {
-      "subject": "Recebi sua mensagem — respondo em até 24h úteis",
+      "subject": "Recebemos sua mensagem — respondemos em até 24h úteis",
       "greeting": "Oi {firstName},",
-      "body1": "Obrigado por entrar em contato. Leio cada mensagem pessoalmente e respondo em até um dia útil com um próximo passo concreto.",
+      "body1": "Obrigado por entrar em contato. Nossa equipe lê cada mensagem e responde em até um dia útil com um próximo passo concreto.",
       "body2": "Se o seu projeto for urgente (um lançamento, um prazo apertado, um bug crítico), responda este e-mail e marque como urgente — isso pula a fila.",
       "signature": "Andrés",
-      "footer": "Veja minha disponibilidade ou agende uma call de 30 min:",
+      "footer": "Veja nossa disponibilidade ou agende uma call de 30 min:",
       "linkText": "andresmorales.com.co/pt/contact"
     }
   },
   "brief": {
     "metaTitle": "Brief de projeto — Conte-me o que construir",
-    "metaDescription": "Conte-me o que quer automatizar. Formulário de 5 minutos, leio cada envio pessoalmente e respondo em menos de 24h.",
+    "metaDescription": "Conte-nos o que quer automatizar. Formulário de 5 minutos, nossa equipe lê cada envio e responde em menos de 24h.",
     "eyebrow": "Frente 04 · Briefing",
-    "title": "Me conta o que você está construindo. Respondo em até 24h com um orçamento fechado.",
+    "title": "Conta pra gente o que você está construindo. Respondemos em até 24h com um orçamento fechado.",
     "subtitle1": "Cinco passos curtos. Sem cadastro. Seu progresso salva sozinho — pode voltar quando quiser.",
     "subtitle2": "Prefere uma chamada?",
     "stats1": "<24h",
@@ -327,7 +327,7 @@
       "over3months": "Mais de 3 meses",
       "flexible": "Flexível"
     },
-    "step5NotesLabel": "Tem algo mais que eu deva saber?",
+    "step5NotesLabel": "Tem algo mais que devamos saber?",
     "step5NotesPlaceholder": "Restrições, prazos, links de documentos relevantes…",
     "step5SummaryToggle": "Revise suas respostas antes de enviar ↓",
     "step5SummaryRows": {
@@ -379,7 +379,7 @@
       "subject": "Recebi seu briefing — {firstName}",
       "greeting": "Obrigado pelo briefing, {firstName}.",
       "body1": "Recebi e vou ler pessoalmente nas próximas 24 horas.",
-      "body2": "Se algo não ficou claro ou quiser adicionar contexto enquanto isso, basta responder a este e-mail — chega direto para mim.",
+      "body2": "Se algo não ficou claro ou quiser adicionar contexto enquanto isso, basta responder a este e-mail — chega direto para nossa equipe.",
       "signature": "— Andrés",
       "footer": "Você recebeu isso porque enviou o briefing de projeto em",
       "linkText": "andresmorales.com.co/brief"
@@ -389,7 +389,7 @@
     "faqItems": [
       {
         "q": "O que acontece depois que eu envio o briefing?",
-        "a": "Você recebe um e-mail de confirmação em menos de um minuto. Eu leio cada briefing pessoalmente em até 24 horas e respondo com 3 perguntas curtas de follow-up ou com um horário proposto para uma chamada de 30 minutos."
+        "a": "Você recebe um e-mail de confirmação em menos de um minuto. Nossa equipe lê cada briefing em até 24 horas e responde com 3 perguntas curtas de follow-up ou com um horário proposto para uma chamada de 30 minutos."
       },
       {
         "q": "O briefing é realmente de graça?",
@@ -397,7 +397,7 @@
       },
       {
         "q": "Quanto tempo leva pra preencher?",
-        "a": "Cerca de 5 minutos para o wizard. Eu desenhei pra você poder voltar depois — seu progresso fica salvo automaticamente no navegador por 30 dias."
+        "a": "Cerca de 5 minutos para o wizard. Desenhamos pra você poder voltar depois — seu progresso fica salvo automaticamente no navegador por 30 dias."
       },
       {
         "q": "E se eu não souber todas as respostas?",
@@ -408,8 +408,8 @@
         "a": "Claro. Há um link de escape em cada passo do wizard — 'Agende uma chamada de 30 min'. O briefing é só o caminho mais rápido se você tem tempo agora."
       },
       {
-        "q": "Você compartilha meu projeto com alguém?",
-        "a": "Não. Seu briefing chega só pra mim (Andrés). Nunca publico detalhes de projetos, nomes ou dados sem permissão por escrito. Veja a política de privacidade para o panorama completo."
+        "q": "Vocês compartilham meu projeto com alguém?",
+        "a": "Não. Seu briefing chega apenas para Andrés e nossa equipe técnica sob estrita confidencialidade. Nunca publicamos detalhes de projetos, nomes ou dados sem permissão por escrito. Veja a política de privacidade para o panorama completo."
       }
     ],
     "uploadLabel": "Anexar diagramas, capturas ou arquivos de apoio (opcional)",
@@ -444,15 +444,15 @@
     "p4": "Já implementamos automações de alto impacto em hotelaria, construção civil, logística e distribuição atacadista, acelerando receitas e multiplicando a eficiência operacional."
   },
   "homeServicesIcons": {
-    "eyebrow": "O que eu faço",
-    "title": "O que eu faço",
-    "subtitle": "Analiso as necessidades do seu negócio, identifico onde dá pra automatizar e desenho sistemas inteligentes que te ajudam a escalar com eficiência — da ideia à execução.",
+    "eyebrow": "O que fazemos",
+    "title": "O que fazemos",
+    "subtitle": "Analisamos a operação do seu negócio, identificamos gargalos que a IA pode eliminar e projetamos sistemas confiáveis para sua empresa escalar — da arquitetura à produção.",
     "aiTitle": "Automação com IA",
-    "aiDesc": "Eu não construo só automação — eu desenho experiências inteligentes que guiam o usuário, resolvem problemas e escalam por conta própria. Você trabalha menos, aproveita mais.",
+    "aiDesc": "Não entregamos apenas scripts — projetamos fluxos inteligentes que orientam usuários, resolvem exceções operacionais e mantêm sua operação rodando sem inflar a folha.",
     "uiTitle": "Design UI/UX",
-    "uiDesc": "Desenho interfaces claras, rápidas e fáceis de usar. O objetivo não é só ficar bonito — é tornar o próximo passo óbvio pra que as pessoas realmente convertam.",
+    "uiDesc": "Projetamos interfaces claras, rápidas e orientadas à conversão. O objetivo não é só estética — é eliminar atrito para que cada usuário avance com naturalidade.",
     "webTitle": "Web com IA",
-    "webDesc": "Apps web e dashboards de produção entregues com IA integrada — não colada depois. Next.js + TypeScript + seus dados, deploy em Vercel ou na sua própria infra."
+    "webDesc": "Apps web e dashboards de produção entregues com IA integrada no núcleo — não colada depois. Next.js + TypeScript + seus dados, na sua própria infraestrutura."
   },
   "homeSkills": {
     "eyebrow": "Especialização Técnica & Stack",
@@ -476,13 +476,13 @@
     "cta": "Agendar sessão de diagnóstico estratégico"
   },
   "homeExperience": {
-    "eyebrow": "Minha trajetória",
-    "title": "Uma década construindo, aprendendo e entregando",
-    "subtitle": "Do chão de loja à automação com IA — cada cargo me ensinou algo que ainda uso hoje.",
+    "eyebrow": "Nossa trajetória",
+    "title": "Uma década construindo, integrando e entregando",
+    "subtitle": "De operações comerciais à automação com IA — experiência prática de campo que aplicamos hoje em cada projeto.",
     "job1Dates": "2022 - Atual",
-    "job1Role": "Consultor de automação com IA",
-    "job1Company": "HubIAgency",
-    "job1Desc": "Consultor de automação com IA com mentalidade de negócio e de sistemas. Fundei e tocava um projeto paralelo focado em e-commerce e soluções com IA pra ampliar presença de marca e eficiência operacional. Com o tempo, fui migrando do design pra automação — aprendendo e aplicando ferramentas de IA pra otimizar processos, melhorar a experiência do cliente e aumentar o impacto das operações. Hoje meu foco é automatizar fluxos, integrar agentes de IA e explorar tecnologias novas pra entregar soluções mais inteligentes e escaláveis. Gerencio projetos de ponta a ponta, trabalhando lado a lado com o cliente pra entender os objetivos e transformar tudo isso em sistemas digitais de alto impacto.",
+    "job1Role": "Diretor & Arquiteto de Automação com IA",
+    "job1Company": "HubIAgency / Andrés Morales Studio",
+    "job1Desc": "Fundamos e escalamos nosso estúdio focado em plataformas web de produção, orquestração de fluxos e integração com IA. Evoluímos do design digital para engenharia de sistemas ponta a ponta — atuando ao lado de lideranças para transformar gargalos operacionais em software confiável e escalável.",
     "job2Dates": "2022 - 2024",
     "job2Role": "Consultor de Executive Search",
     "job2Company": "Tortorici & Partners",
@@ -512,7 +512,7 @@
   "contactForm": {
     "honeypotLabel": "Site",
     "successTitle": "✓ Mensagem enviada",
-    "successBody": "Valeu por entrar em contato. Geralmente respondo em menos de 24 horas.",
+    "successBody": "Obrigado pelo contato. Nossa equipe geralmente responde em menos de 24 horas.",
     "successRetry": "Enviar outra mensagem →",
     "errorPrefix": "Não consegui enviar:",
     "errorFallback": "Como alternativa, escreva para",
@@ -569,7 +569,7 @@
     "track3Metric": "Entrega rápido, ranqueia rápido",
     "trackSeeFull": "Ver detalhamento completo",
     "trackOpen": "Abrir →",
-    "processEyebrow": "Como eu trabalho",
+    "processEyebrow": "Como trabalhamos",
     "processTitle": "Os mesmos três passos, em todo projeto.",
     "processSubtitle": "Seja pra montar um fluxo de automação, um design system ou um front-end SaaS, o ritmo é o mesmo.",
     "process1Title": "Auditoria",
@@ -603,7 +603,7 @@
     "caseDesc": "Agentes de IA que sobem produtos em lote, escrevem copy de SEO e publicam nos marketplaces — uma tarefa manual de 90 minutos agora termina em 15.",
     "caseImageAlt": "Caso de automação de e-commerce: produtos enviados em lote por um agente de IA",
     "caseCta": "Ver o caso completo →",
-    "capabilitiesTitle": "O que eu construo",
+    "capabilitiesTitle": "O que construímos",
     "cap1Title": "Auditoria de fluxos",
     "cap1Desc": "Sento com seu time e mapeio cada passo repetitivo — da triagem da caixa de entrada ao processo de integração e entrega. A auditoria termina com um backlog priorizado de automações, classificadas por ROI.",
     "cap2Title": "Agentes de IA e chatbots",
@@ -615,22 +615,22 @@
     "cap5Title": "Geração e nutrição de leads",
     "cap5Desc": "Scraping, enriquecimento e outreach frio personalizado com IA, que se lê como uma mensagem 1:1. Os leads quentes caem direto no seu CRM, prontos pro time de vendas fechar.",
     "cap6Title": "Integrações sob medida",
-    "cap6Desc": "Webhooks, APIs REST e GraphQL, fluxos OAuth, jobs em background. Quando o SaaS que você precisa não existe, eu construo a ponte que faz o trabalho.",
-    "approachTitle": "Como eu trabalho",
+    "cap6Desc": "Webhooks, APIs REST e GraphQL, fluxos OAuth, jobs em background. Quando o SaaS que você precisa não existe, construímos a ponte que faz o trabalho.",
+    "approachTitle": "Como trabalhamos",
     "approachSubtitle": "Cinco passos, em todo projeto. O mesmo ritmo tanto pra entregar uma hora economizada quanto um produto lançado.",
     "approach1Title": "Descobrir o fluxo",
-    "approach1Desc": "Todo projeto começa pelo fluxo, não pela ferramenta. Investigo como seu time realmente trabalha hoje, onde o tempo está vazando e quais automações se pagam em semanas — não em trimestres.",
+    "approach1Desc": "Todo projeto começa pelo fluxo, não pela ferramenta. Investigamos como seu time realmente trabalha hoje, onde o tempo está vazando e quais automações se pagam em semanas — não em trimestres.",
     "approach2Title": "Entregar em fatias",
-    "approach2Desc": "Com o backlog definido, entrego em pedaços pequenos e observáveis. Cada fluxo com dashboard, cada erro com alerta, cada retentativa com histórico.",
+    "approach2Desc": "Com o backlog definido, entregamos em pedaços pequenos e observáveis. Cada fluxo com dashboard, cada erro com alerta, cada retentativa com histórico.",
     "approach3Title": "Prompts como código",
-    "approach3Desc": "Trato prompt como código: versionado, avaliado contra golden datasets e revertido quando se desvia. Caixa-preta, na minha vigília, não.",
+    "approach3Desc": "Tratamos prompt como código: versionado, avaliado contra golden datasets e revertido quando se desvia. Sem caixa-preta em produção.",
     "approach4Title": "Os dados ficam onde estão",
     "approach4Desc": "Seus dados ficam onde devem ficar. Modelos auto-hospedados quando privacidade ou custo pedem, APIs de terceiros quando velocidade de entrega importa mais.",
     "approach5Title": "Iterar com tráfego real",
     "approach5Desc": "Depois do lançamento, monitoro o que o tráfego real ensina e itero. A primeira versão é o começo da conversa, não o fim do projeto.",
     "ctaCall": "Agende uma chamada estratégica de IA de graça →",
     "ctaBrief": "Ou me envie um briefing",
-    "stackTitle": "Meu stack técnico",
+    "stackTitle": "Nosso stack técnico",
     "stack1": "OpenAI / Anthropic / Ollama / vLLM",
     "stack2": "n8n / Make / Zapier",
     "stack3": "APIs do Telegram / Slack / WhatsApp Business",
@@ -655,34 +655,34 @@
     "caseDesc": "Vitrine + sistema de produtos pra uma loja de pneus off-road, com estoque sincronizado e filtros visuais por largura, perfil e aro.",
     "caseImageAlt": "Superllantas by Socelautos: e-commerce de pneus com estoque sincronizado e filtros visuais",
     "caseCta": "Ver o caso completo →",
-    "capabilitiesTitle": "O que eu trago pra mesa",
+    "capabilitiesTitle": "O que trazemos pra mesa",
     "cap1Title": "Pesquisa de UX",
-    "cap1Desc": "Entrevistas com usuários, surveys, testes de usabilidade e análise competitiva. Investigo o comportamento real pra que o design parta de evidência, não de achismo.",
+    "cap1Desc": "Entrevistas com usuários, surveys, testes de usabilidade e análise competitiva. Investigamos o comportamento real pra que o design parta de evidência, não de achismo.",
     "cap2Title": "User flows e wireframes",
     "cap2Desc": "Fluxos de ponta a ponta que tornam o próximo passo óbvio. Wireframes que travam a estrutura antes dos pixels entrarem em cena.",
     "cap3Title": "Design de interfaces",
     "cap3Desc": "UI pronta pra produção em Figma, com sistemas de tipografia, cor e espaçamento. Componentes que se sustentam em qualquer tamanho de tela.",
     "cap4Title": "Otimização de conversão",
-    "cap4Desc": "Cada tela tem um trabalho. Itero copy, layout e hierarquia de CTAs pra que o caminho até a conversão seja curto e óbvio.",
+    "cap4Desc": "Cada tela tem um trabalho. Iteramos copy, layout e hierarquia de CTAs pra que o caminho até a conversão seja curto e óbvio.",
     "cap5Title": "Design systems",
     "cap5Desc": "Tokens, componentes e documentação pra que design e engenharia falem a mesma língua. Menos drift, entrega mais rápida.",
     "cap6Title": "Testes de usabilidade",
     "cap6Desc": "Sessões moderadas e não moderadas. Usuários reais, tarefas reais, métricas reais. Transformo achados em backlog acionável pro seu time de dev.",
-    "approachTitle": "Como eu trabalho",
+    "approachTitle": "Como trabalhamos",
     "approachSubtitle": "Cinco passos, em todo projeto. O mesmo ritmo tanto pra entregar um fix de uma tela quanto um redesign completo de produto.",
     "approach1Title": "Usuário + negócio",
     "approach1Desc": "Começo entendendo usuário e negócio ao mesmo tempo — nenhum dos dois importa sem o outro. Empatia pelo cliente, olho clínico pra números.",
     "approach2Title": "Mapear o fluxo",
     "approach2Desc": "Depois de mapear a jornada e travar o fluxo, avanço rápido nos wireframes. Barato de mudar, caro de pular.",
     "approach3Title": "Sistema primeiro",
-    "approach3Desc": "O visual vem depois que a estrutura está sólida. Construo um sistema claro de tipografia e espaçamento pra que as telas sejam consistentes sem ficar repetitivas.",
+    "approach3Desc": "O visual vem depois que a estrutura está sólida. Construímos um sistema claro de tipografia e espaçamento pra que as telas sejam consistentes sem ficar repetitivas.",
     "approach4Title": "Testar com cinco",
     "approach4Desc": "Toda interface é testada. Cinco usuários já pegam 85% dos problemas de usabilidade, e o que sobra entra no próximo sprint.",
     "approach5Title": "Depois da entrega",
     "approach5Desc": "Design não termina na entrega. Sento com a engenharia, revejo cada PR e ajusto o produto ao vivo quando chegam dados do mundo real.",
     "ctaCall": "Agende uma chamada gratuita de auditoria de UX →",
     "ctaBrief": "Ou me envie um briefing",
-    "toolsTitle": "Ferramentas com que trabalho",
+    "toolsTitle": "Ferramentas com que trabalhamos",
     "tool1": "Figma",
     "tool2": "Maze",
     "tool3": "Hotjar / Microsoft Clarity",
@@ -710,7 +710,7 @@
     "caseTitle": "BarrioTech · ao vivo em produção",
     "caseDesc": "Plataforma GPS para vendedores ambulantes em Cali — geolocalização, catálogo de produtos e painel administrativo, construída com Next.js, PostgreSQL e Prisma.",
     "caseCta": "Ver o estudo de caso completo →",
-    "capabilitiesTitle": "O que eu construo",
+    "capabilitiesTitle": "O que construímos",
     "cap1Title": "Next.js e React",
     "cap1Desc": "React renderizado no servidor com App Router, Server Components e route handlers. Performance real de produção, não apenas protótipos.",
     "cap2Title": "Landing pages de alta conversão",
@@ -723,7 +723,7 @@
     "cap5Desc": "WordPress desacoplado + Next.js, Sanity, Strapi ou Notion como painel editorial. Os editores trabalham com conforto e o frontend voa.",
     "cap6Title": "Performance e SEO Técnico",
     "cap6Desc": "Core Web Vitals no verde (Lighthouse 95+), Schema.org JSON-LD completo, sitemaps dinâmicos e tags hreflang.",
-    "approachTitle": "Como eu trabalho",
+    "approachTitle": "Como trabalhamos",
     "approachSubtitle": "Cinco princípios que garantem entregas sólidas, escaláveis e de fácil manutenção.",
     "approach1Title": "Produto, não folheto",
     "approach1Desc": "Trato sites como produtos de software. Performance, acessibilidade e SEO são nativos desde o primeiro commit.",
@@ -750,16 +750,16 @@
     "pt": "Português"
   },
   "metadata": {
-    "siteTitle": "Andrés Morales — Consultor de Automação com IA",
-    "siteDescription": "Consultor de IA especializado em automação, chatbots e transformação digital. Construo fluxos de automação que funcionam de verdade — pra você não precisar fazer.",
+    "siteTitle": "Andrés Morales — Estúdio de Automação com IA",
+    "siteDescription": "Estúdio de automação com IA e engenharia de sistemas atendendo equipes na América Latina e nos EUA. Entregamos fluxos de automação, agentes de IA e web sob medida que funcionam em produção.",
     "ogLocaleEn": "en_US",
     "ogLocaleEs": "es_CO",
     "ogLocalePt": "pt_BR",
-    "homeTitle": "Consultor de IA para Automação Empresarial",
-    "homeDescription": "Ajudo empresas a automatizar suas operações com IA. Desenho e entrego fluxos de n8n, agentes de IA e ferramentas internas que substituem o trabalho manual — para sua equipe focar em crescer, não em tarefas repetitivas.",
-    "homeOgDescription": "Consultor de IA baseado em Bogotá. Ajudo empresas no Brasil, LATAM e Estados Unidos a automatizar operações com n8n, agentes de IA e desenvolvimento web sob medida — não slides.",
+    "homeTitle": "Estúdio de Automação com IA para Empresas",
+    "homeDescription": "Ajudamos empresas a automatizar suas operações com IA. Projetamos e entregamos fluxos de n8n, agentes de IA e ferramentas internas que substituem o trabalho manual — para sua equipe focar em crescer.",
+    "homeOgDescription": "Estúdio de engenharia e automação com IA. Ajudamos empresas no Brasil, LATAM e Estados Unidos a automatizar operações com n8n, agentes de IA e desenvolvimento web sob medida.",
     "servicesTitle": "Serviços de Automação com IA, Design UI/UX e Desenvolvimento Web",
-    "servicesDescription": "Três linhas de serviço de um único consultor: automação com IA e n8n, design UI/UX para SaaS, e desenvolvimento web full-stack com Next.js. Remoto, baseado em Bogotá, para clientes no Brasil, LATAM e Estados Unidos.",
+    "servicesDescription": "Três linhas de serviço em um estúdio técnico integrado: automação com IA e n8n, design UI/UX para SaaS e desenvolvimento web full-stack com Next.js para clientes no Brasil, LATAM e Estados Unidos.",
     "servicesH1": "Automação com IA, design UI/UX e desenvolvimento web — para empresas que entregam.",
     "aiTitle": "Workflows de IA em dias, não meses — consultoria e implementação com n8n",
     "aiDescription": "Automação de fluxos de trabalho com IA, chatbots e agentes de IA sob medida. Construídos com n8n, Make e OpenAI. Economize 10+ horas por semana em trabalho manual. Consultoria para empresas no Brasil, LATAM e Estados Unidos.",
@@ -774,11 +774,11 @@
     "portfolioTitle": "Portfólio — Projetos de IA, Design UI/UX e Desenvolvimento Web",
     "portfolioDescription": "Estudos de caso selecionados: e-commerce, sistemas de reserva, dashboards internos e automações para clientes no Brasil, LATAM e Estados Unidos. Sites reais, sistemas reais, resultados reais.",
     "portfolioH1": "Sites reais. Sistemas reais. Resultado real.",
-    "contactTitle": "Fale com um Consultor de IA — Chamada Estratégica Grátis de 30 min",
-    "contactDescription": "Me conte o que você quer automatizar. Costumo responder em menos de 24 horas com uma ligação ou e-mail de acompanhamento. Chamada estratégica grátis de 30 minutos, sem compromisso.",
+    "contactTitle": "Fale com Nossa Equipe de IA — Chamada Estratégica Grátis de 30 min",
+    "contactDescription": "Conte-nos o que você quer automatizar. Nossa equipe costuma responder em menos de 24 horas com uma ligação ou e-mail de acompanhamento. Chamada estratégica grátis de 30 minutos, sem compromisso.",
     "contactH1": "Vamos conversar sobre seu projeto de automação",
     "blogTitle": "Notas — Automação com IA, UI/UX e desenvolvimento web",
-    "blogDescription": "Notas técnicas sobre automação com IA, n8n, UI/UX e desenvolvimento web com Next.js. Por Andrés Morales, consultor de IA.",
+    "blogDescription": "Notas técnicas sobre automação com IA, n8n, UI/UX e desenvolvimento web com Next.js. Por Andrés Morales e sua equipe técnica.",
     "blogH1": "Notas",
     "blogIntro": "O que aprendo entregando automações com IA, UI/UX e desenvolvimento web para PMEs.",
     "blogEmpty": "Ainda não há notas publicadas. Volte em breve.",
@@ -923,6 +923,74 @@
     "proj20Subtitle": "Sistema de reservas gastronômicas com agente de voz e WhatsApp",
     "proj20Metric": "No ar · Voice AI + WhatsApp",
     "proj20Desc": "Plataforma de reservas automatizadas para restaurantes com assistente telefônico por voz, confirmação via WhatsApp e controle de mesas.",
+    "proj21Title": "PropertyOS · Vacation Rental AI",
+    "proj21Subtitle": "SaaS B2B de reservas diretas com IA e automação operacional",
+    "proj21Metric": "No ar · SaaS B2B",
+    "proj21Desc": "Motor de reservas diretas com IA e gestão operacional para administradores de aluguel por temporada, reduzindo taxas de OTAs.",
+    "proj22Title": "Warriors Colombia",
+    "proj22Subtitle": "E-commerce de equipamentos táticos, militares e outdoor",
+    "proj22Metric": "No ar · Loja Nacional",
+    "proj22Desc": "Loja online na Colômbia para equipamentos militares, táticos e camping com catálogo multicategoria e financiamento Sistecredito.",
+    "proj23Title": "ARQUICONS S.A.S.",
+    "proj23Subtitle": "Escritório de arquitetura 3D BIM e engenharia civil",
+    "proj23Metric": "No ar · BIM 3D + Calculadora",
+    "proj23Desc": "Plataforma corporativa para construtora na Colômbia e Costa Rica com comparador BIM 3D e calculadora de custos de obra.",
+    "proj24Title": "Kinky Finger Picker",
+    "proj24Subtitle": "App multiplayer de festa com seleção tátil e gamificação",
+    "proj24Metric": "No ar · React Native + Expo",
+    "proj24Desc": "Jogo interativo multiplayer para festas com seleção aleatória de dedos na tela, níveis progressivos, conquistas e desafios.",
+    "proj25Title": "Fit JS Wellbeing",
+    "proj25Subtitle": "E-commerce de nutrição viva e granola artesanal",
+    "proj25Metric": "No ar · El Peñón, Cali",
+    "proj25Desc": "Loja digital de nutrição consciente com granola artesanal de 23 ingredientes, iogurte natural e kits de café da manhã.",
+    "proj26Title": "Luz de Luna Accesorios",
+    "proj26Subtitle": "Joalheria minimalista em aço 316L e miçanga tcheca",
+    "proj26Metric": "No ar · Joalheria Autoral",
+    "proj26Desc": "Vitrine editorial para joalheria lunar minimalista com braceletes em aço cirúrgico 316L, relógios e peças sob encomenda.",
+    "proj27Title": "Raíces Vivas by Kim",
+    "proj27Subtitle": "Sabonetes botânicos a frio e velas de cera de soja",
+    "proj27Metric": "No ar · Botânica Artesanal",
+    "proj27Desc": "E-commerce artesanal de sabonetes saponificados a frio com sementes de maracujá e velas vegetais em cera de soja.",
+    "proj28Title": "La Artista Bakery",
+    "proj28Subtitle": "Confeitaria artesanal e cookies recheados estilo New York",
+    "proj28Metric": "No ar · Fornada Diária",
+    "proj28Desc": "Vitrine digital para confeitaria artesanal com cookies recheados de 120g, bolos de cacau de origem e entregas programadas.",
+    "proj29Title": "Zealebraacrochet",
+    "proj29Subtitle": "Moda e bolsas feitas à mão em algodão colombiano",
+    "proj29Metric": "No ar · Crochê Autoral",
+    "proj29Desc": "Catálogo e-commerce de peças em crochê, tote bags com granny squares e bolsas tecidas em fio 100% algodão.",
+    "proj30Title": "Velas Candi Tentación",
+    "proj30Subtitle": "Velas artesanais em cera 100% soja vegetal",
+    "proj30Metric": "No ar · Granada, Cali",
+    "proj30Desc": "Vitrine de velas botânicas, esculturas de pets e buquês florais vertidos à mão com catálogo aromático.",
+    "proj31Title": "Opua Mesa Artesanías",
+    "proj31Subtitle": "Joalheria em tear de madeira, fios encerados e miçanga tcheca",
+    "proj31Metric": "No ar · Tear Interativo",
+    "proj31Desc": "Experiência web interativa com seletor de tear navegável, simbologia cultural colombiana e encomendas exclusivas.",
+    "proj32Title": "Accesorios LEJEN",
+    "proj32Subtitle": "Joalheria waterproof em aço cirúrgico 316L e ouro 18k",
+    "proj32Metric": "No ar · Luz Dia / Noite",
+    "proj32Desc": "Loja interativa de earcuffs anatômicos e joias à prova d'água com seletor visual de iluminação dia e noite.",
+    "proj33Title": "Personaliza tus Ideas",
+    "proj33Subtitle": "Oficina gráfica de estamparia DTF, canecas e presentes",
+    "proj33Metric": "No ar · Prévia Grátis",
+    "proj33Desc": "Catálogo interativo de camisetas DTF 190g, canecas cerâmicas e itens personalizados a partir de uma unidade.",
+    "proj34Title": "Gaia Descubre",
+    "proj34Subtitle": "Bolsas em fio de malha reciclado e bijuteria Miyuki",
+    "proj34Metric": "No ar · Artesanato & Design",
+    "proj34Desc": "Vitrine de marca para criações tecidas à mão com ferragens douradas e miçangas Miyuki japonesas com pedido via WhatsApp.",
+    "proj35Title": "Figaratto",
+    "proj35Subtitle": "Confeitaria autoral, cheesecakes em banho-maria e brookies",
+    "proj35Metric": "No ar · Cacau 70%",
+    "proj35Desc": "Vitrine gastronômica especializada em cheesecakes com coulis lento e brookies de cacau 70% de origem.",
+    "proj36Title": "Clepsidra Violeta",
+    "proj36Subtitle": "Boutique de cristais naturais, gemas e simbologia gótica",
+    "proj36Metric": "No ar · +10 Anos Boutique",
+    "proj36Desc": "Loja digital para joalheria alternativa em aço 316L e quartzos brutos montados sob medida.",
+    "proj37Title": "AfroBella",
+    "proj37Subtitle": "Cosmética capilar consciente e toucas de cetim dupla face",
+    "proj37Metric": "No ar · Cuidado Capilar",
+    "proj37Desc": "Loja e consultoria capilar para cachos e crespos com tratamentos liberados Ponto e toucas de cetim feitas à mão.",
     "autoEyebrow": "Automação inteligente em ação",
     "autoTitle": "O que é automatizado, entrega mais rápido",
     "autoSubtitle": "Fluxos reais que entreguei pra clientes que precisavam fazer mais em menos tempo — medidos por resultado, não por feature.",
@@ -945,7 +1013,7 @@
     "case4Title": "Publicação automática multi-plataforma",
     "case4Subtitle": "Um clique. Cinco plataformas. Zero trabalho manual.",
     "case4Metric": "5 canais em 1 ação",
-    "case4Desc": "Publica um produto uma vez — ele vai pra Shopify, Mercado Livre, Americanas, Magalu e o site da marca, sozinho.",
+    "case4Desc": "• Gargalo: Equipes de catálogo perdiam horas recriando o mesmo produto e ajustando preços manualmente em cinco marketplaces diferentes.\n• Solução: Orquestrador central em n8n que normaliza atributos, fotos e margens de um único cadastro e distribui via API em paralelo.\n• Impacto: Publica um produto uma vez — ele vai pra Shopify, Mercado Livre, Americanas, Magalu e o site da marca, sozinho.",
     "case4Badge": "Fluxo",
     "creativeEyebrow": "Criatividade com IA em ação",
     "creativeTitle": "Anúncios em vídeo feitos com os mesmos pipelines de IA que entrego pros clientes",
@@ -1165,7 +1233,7 @@
     "title": "Faixas honestas, sem orçamento escondido",
     "subtitle": "Três níveis por serviço. O preço exato depende do escopo — mas a faixa é onde a maioria dos projetos em cada nível termina custando. Cada engagement é um contrato de preço fixo depois de uma chamada de scoping de 30 min, nunca uma fatura por horas.",
     "methodology": "Metodologia",
-    "methodologyBody": "As faixas são calibradas contra dados de mercado 2025-2026 para consultores seniores independentes de IA / design / web nos EUA e UE. Ficam 40-60% abaixo do que boutiques de San Francisco, Londres ou Berlim cobram pelo mesmo escopo — sem sacrificar qualidade. O preço final depende de escopo, integrações e timeline. A chamada de scoping é de graça e trava os line items antes do trabalho começar.",
+    "methodologyBody": "As faixas são calibradas contra dados de mercado 2025-2026 para estúdios técnicos seniores de IA / design / web nos EUA e UE. Ficam 40-60% abaixo do que boutiques tradicionais de San Francisco, Londres ou Berlim cobram pelo mesmo escopo — sem sacrificar qualidade. O preço final depende de escopo, integrações e timeline. A chamada de scoping é de graça e trava os line items antes do trabalho começar.",
     "aiTitle": "Automação com IA",
     "aiT1": "AI Kickstart",
     "aiT1Range": "$4,500 — $7,500",
@@ -1203,7 +1271,7 @@
     "ctaQuote": "Agendar chamada de scoping"
   },
   "process": {
-    "heroEyebrow": "Como trabalho",
+    "heroEyebrow": "Como trabalhamos",
     "heroTitle": "Cinco passos do kickoff à iteração.",
     "heroSubtitle": "O mesmo ritmo para cada engagement, desde um AI Kickstart de 1 semana até um AI Platform de 3 meses. Sem surpresas, sem scope creep — o contrato trava os line items no dia 1 e o trabalho entrega no dia N.",
     "tracksEyebrow": "Por serviço",
@@ -1215,9 +1283,9 @@
     "step1Title": "Análise",
     "step1Body": "1 semana de deep-dive. Mapeamos seu stack atual, o trabalho manual que consome tempo da equipe, e onde a IA pode tirar o peso.",
     "step2Title": "Chamada de scoping",
-    "step2Body": "Video call de 30 min. Te levo pelo audit e você escolhe 1-3 das oportunidades. Output: um scope de uma página com line items, preço fixo, e timeline. O contrato trava o trabalho.",
+    "step2Body": "Video call de 30 min. Passamos pelo audit com você e você escolhe 1-3 das oportunidades. Output: um scope de uma página com line items, preço fixo, e timeline. O contrato trava o trabalho.",
     "step3Title": "Construir",
-    "step3Body": "1-6 semanas dependendo do tier. Trabalho em fatias semanais — toda sexta você recebe um demo funcional em produção, não um status update.",
+    "step3Body": "1-6 semanas dependendo do tier. Trabalhamos em fatias semanais — toda sexta você recebe um demo funcional em produção, não um status update.",
     "step4Title": "Entregar",
     "step4Body": "Coloco em produção com eval e monitoramento configurados. Você é dono do código, do design, dos workflows — tudo no seu GitHub, Figma, n8n.",
     "step5Title": "Iterar",
@@ -1237,7 +1305,7 @@
     "compareEyebrow": "Como o ritmo se compara",
     "compareMakeVsN8n": "Make vs n8n",
     "compareVercelVsAmplify": "Vercel vs AWS Amplify",
-    "compareAiVsAgency": "Consultor IA vs agência",
+    "compareAiVsAgency": "Estúdio técnico de IA vs agência",
     "crossLinksEyebrow": "Continue explorando"
   },
   "seoMeta": {
@@ -1448,34 +1516,34 @@
       }
     },
     "aiVsAgency": {
-      "metaTitle": "Consultor IA vs agência — comparativo 2026",
-      "metaDescription": "Consultor IA vs agência: quando contratar ajuda técnica solo e quando você precisa de um time de agência completo. Custo, velocidade, trabalho hands-on e estratégia.",
+      "metaTitle": "Estúdio técnico de IA vs agência — comparativo 2026",
+      "metaDescription": "Estúdio técnico de IA vs agência: quando contratar um time técnico sênior direto e quando você precisa de uma agência full-service. Custo, velocidade, trabalho hands-on e estratégia.",
       "eyebrow": "Comparativo",
       "heroBadge": "Atualizado set 2026",
-      "h1": "Consultor IA vs agência: qual escolher para seu projeto de automação?",
+      "h1": "Estúdio técnico de IA vs agência: qual escolher para seu projeto de automação?",
       "subtitle": "Os dois entregam trabalho de IA. A troca é profundidade técnica direta versus capacidade de estratégia ampla e escala de time.",
-      "tldr": "Contrate um consultor IA solo quando precisar de trabalho hands-on em n8n/Make, integrações sob medida e responsabilidade técnica direta. Contrate uma agência quando precisar de uma camada mais ampla de marketing/estratégia ou um time maior para campanhas contínuas.",
+      "tldr": "Contrate um estúdio técnico de IA quando precisar de trabalho hands-on em n8n/Make, integrações sob medida e responsabilidade técnica direta com o time que constrói. Contrate uma agência tradicional quando precisar de uma camada mais ampla de marketing/estratégia ou campanhas contínuas.",
       "tableIntro": "Quatro dimensões que determinam o fit.",
-      "xCol": "Consultor IA",
+      "xCol": "Estúdio técnico de IA",
       "yCol": "Agência",
       "rows": [
         {
           "criterion": "Custo",
           "x": "$2K–$50K escopo fixo",
           "y": "$10K–$200K+ retainer",
-          "winner": "Consultor por dólar de output"
+          "winner": "Estúdio por dólar de output"
         },
         {
           "criterion": "Velocidade ao primeiro output",
           "x": "1–2 semanas para um demo funcional",
           "y": "4–8 semanas de kickoff",
-          "winner": "Consultor"
+          "winner": "Estúdio"
         },
         {
           "criterion": "Trabalho técnico hands-on",
-          "x": "Sim — quem você atende constrói",
+          "x": "Sim — o time sênior que te atende constrói",
           "y": "Frequentemente delegado a juniors",
-          "winner": "Consultor"
+          "winner": "Estúdio"
         },
         {
           "criterion": "Camada de estratégia contínua",
@@ -1487,23 +1555,23 @@
       "criteria": [
         {
           "title": "Estrutura de custo e o que você paga",
-          "body": "Um consultor solo cotiza um escopo fixo contra entregáveis — código, fluxos, integrações, um demo funcional. Uma agência precifica contra retainers que agrupam estratégia, account management e um time de entrega. Para trabalho puramente técnico de IA, o dólar do consultor rende mais. A matemática inverte quando você precisa de criatividade, conteúdo ou mídia paga rodando em paralelo."
+          "body": "Um estúdio técnico cotiza um escopo fixo contra entregáveis — código, fluxos, integrações, um demo funcional. Uma agência tradicional precifica contra retainers que agrupam estratégia, account management e camadas administrativas. Para trabalho puramente técnico de IA, o dólar rende mais em um estúdio especializado. A matemática inverte quando você precisa de criatividade, conteúdo ou mídia paga rodando em paralelo."
         },
         {
           "title": "Velocidade ao primeiro output",
-          "body": "Consultores tipicamente entregam um demo funcional em uma a duas semanas; a primeira chamada é a de escopo, a primeira sexta-feira é um demo ao vivo. Agências costumam gastar quatro a oito semanas em kickoff: docs de estratégia, planos de conta e onboarding do time antes de o trabalho produtivo começar. Se você precisa provar valor rápido, o consultor ganha em velocidade."
+          "body": "Um estúdio técnico tipicamente entrega um demo funcional em uma a duas semanas; a primeira chamada é a de escopo e a primeira sexta-feira é um demo ao vivo. Agências tradicionais costumam gastar quatro a oito semanas em kickoff: docs de estratégia, planos de conta e onboarding antes de o trabalho produtivo começar. Se você precisa provar valor rápido, o estúdio ganha em velocidade."
         },
         {
           "title": "Responsabilidade técnica direta",
-          "body": "Com um consultor, a pessoa que você contratou é quem escreve o fluxo, faz o deploy da integração e arruma o bug às 23h. Com uma agência, o senior que vendeu o trabalho raramente é quem constrói. Se o entregável é técnico e as quebras são caras, o modelo de responsabilidade direta é mais seguro."
+          "body": "Com nosso estúdio, o time sênior que desenhou a arquitetura é quem escreve o fluxo, faz o deploy da integração e resolve incidentes. Com uma agência tradicional, o sênior que vendeu o trabalho raramente é quem constrói. Se o entregável é técnico e as quebras são caras, o modelo de responsabilidade direta é mais seguro."
         }
       ],
       "whenToUse": {
-        "xTitle": "Contrate um consultor quando…",
+        "xTitle": "Contrate um estúdio técnico quando…",
         "yTitle": "Contrate uma agência quando…",
         "x": [
           "O entregável é técnico — automações, integrações, features de IA — não campanhas de marketing.",
-          "Você quer que quem escopou o trabalho seja quem construa.",
+          "Você quer que o mesmo time técnico que escopou o trabalho seja quem construa.",
           "Você precisa de um demo funcional nas próximas duas semanas, não um deck de proposta."
         ],
         "y": [
@@ -1514,16 +1582,16 @@
       },
       "faqs": [
         {
-          "question": "Quando um consultor solo atinge o teto?",
-          "answer": "Quando o escopo cruza para marketing, estratégia de marca ou execução contínua de campanhas em escala. Para trabalho puramente técnico de IA — automações, integrações, ferramentas internas — um consultor senior escala mais longe por dólar do que um time de agência. O teto aparece quando você precisa de criatividade, conteúdo e mídia paga rodando em paralelo com engenharia."
+          "question": "Quando um estúdio técnico especializado atinge o teto?",
+          "answer": "Quando o escopo cruza para marketing, estratégia de marca ou execução contínua de campanhas em escala. Para trabalho puramente técnico de IA — automações, integrações, ferramentas internas — um time técnico sênior escala mais longe por dólar que uma agência full-service. O teto aparece quando você precisa de criatividade, conteúdo e mídia paga rodando em paralelo com engenharia."
         },
         {
-          "question": "Como verifico que um consultor IA realmente entrega?",
+          "question": "Como verifico que um estúdio técnico de IA realmente entrega?",
           "answer": "Peça demos em produção, não decks de pitch nem Looms. A cadência semanal de demos é o teste: se ele está entregando, você vê ao vivo na sexta. Qualquer outra coisa — screenshots mockados, walkthroughs gravados, \"terminamos semana que vem\" — é uma bandeira amarela."
         },
         {
-          "question": "E se eu passar do tamanho do consultor?",
-          "answer": "Você é dono de tudo: código, arquivos de design, fluxos, credenciais, documentação. A transição é um não-evento porque nada fica preso à conta do consultor. Você pode contratar outro consultor ou montar um time interno sem pagar taxa de transferência nem perder acesso."
+          "question": "E se eu passar da capacidade do estúdio?",
+          "answer": "Você é dono de tudo: código, arquivos de design, fluxos, credenciais, documentação. A transição é um não-evento porque nada fica preso às nossas contas. Você pode contratar outro parceiro ou montar um time interno sem pagar taxa de transferência nem perder acesso."
         }
       ],
       "ctaLabel": "Agendar chamada de escopo →",
@@ -1531,25 +1599,25 @@
       "ctaBody": "Uma chamada de 30 minutos mapeia seu escopo ao modelo de engagement certo. Você sai com uma recomendação clara, não com um orçamento de trabalho que não precisa.",
       "workflowCheck": {
         "eyebrow": "REALIDADE",
-        "heading": "Assim roda um engagement com consultor solo, de ponta a ponta",
-        "subtitle": "Um dos 24 workflows ativos de clientes rodando hoje. Sem intermediários de agência, sem project managers.",
+        "heading": "Assim roda um engagement com nosso estúdio, de ponta a ponta",
+        "subtitle": "Um dos 24 workflows ativos de clientes rodando hoje. Acesso direto ao time de engenharia, sem camadas burocráticas.",
         "captionLabel": "Fluxo real de engagement",
         "caption": "Inquiry → entrega em 2-4 semanas, não 2-4 meses",
         "callouts": [
           {
             "title": "Tempo de resposta",
             "stat": "<24h de resposta, sempre",
-            "body": "Respondo as mensagens dos clientes pessoalmente. Sem filas de ticket, sem account managers. A pessoa que constrói o sistema é quem responde o email."
+            "body": "Nosso time responde às mensagens dos clientes em menos de 24h. Sem filas de ticket nem intermediários — você fala direto com quem constrói o sistema."
           },
           {
             "title": "Modelo de custo",
             "stat": "Preço fixo, sem overhead de agência",
-            "body": "Você paga pelo trabalho, não pelo organograma. Um projeto solo de R$25k entrega o mesmo código que um projeto de agência de R$125k — mesmo n8n, mesma Vercel, mesmo repo."
+            "body": "Você paga por engenharia e entregáveis, não por burocracia. Um projeto de R$25k com nosso estúdio entrega o mesmo código em produção que um projeto de agência de R$125k — mesmo n8n, mesma Vercel, mesmo repo."
           },
           {
             "title": "Responsabilidade",
-            "stat": "1 pessoa, 1 telefone",
-            "body": "Quando o workflow quebra às 2h da manhã, você me liga. Não um account manager que abre um ticket. 30 dias de suporte incluídos em cada build."
+            "stat": "Time sênior, linha direta",
+            "body": "Quando o workflow quebra às 2h da manhã, você tem suporte direto do nosso time de engenharia — não um ticket perdido em fila. 30 dias de suporte incluídos em cada build."
           }
         ]
       }
@@ -1713,14 +1781,14 @@
         "Faça a coisa.",
         "Sem boilerplate."
       ],
-      "description": "Estúdio independente em Cali. Fluxos de automação, UI feita à mão e web ponta-a-ponta — para times que preferem ter pronto a debater.",
+      "description": "Estúdio de automação e engenharia web da Colômbia. Fluxos de automação, UI feita à mão e web ponta-a-ponta — para times que preferem ter pronto a debater.",
       "cta": "Vamos conversar",
       "sections": [
         "Visão geral",
         "Serviços",
         "Portfólio",
         "Processo",
-        "Sobre",
+        "Sobre nós",
         "Brief",
         "Joalheria",
         "Tênis",

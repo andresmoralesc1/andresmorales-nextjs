@@ -17,10 +17,10 @@ type Props = {
 
 export function PortfolioFloatingDock({ lang, labels }: Props) {
   const [visible, setVisible] = useState(false);
+  const [overFooter, setOverFooter] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show when scrolled down past the hero (> 400px)
       if (window.scrollY > 400) {
         setVisible(true);
       } else {
@@ -32,23 +32,44 @@ export function PortfolioFloatingDock({ lang, labels }: Props) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const f =
+      document.querySelector('footer[data-site-footer]') ||
+      document.querySelector('footer.tsf-foot') ||
+      document.querySelector('footer');
+    if (!f) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setOverFooter(entry.isIntersecting),
+      { threshold: 0.01 }
+    );
+    io.observe(f);
+    return () => io.disconnect();
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (!visible) return null;
+  if (!visible || overFooter) return null;
 
   const briefHref = lang === 'en' ? '/brief-web' : `/${lang}/brief-web`;
 
+  const dockAriaLabel =
+    lang === 'en'
+      ? 'Portfolio quick actions'
+      : lang === 'pt'
+      ? 'Ações rápidas do portfólio'
+      : 'Acciones rápidas de portafolio';
+
   return (
     <aside
-      aria-label="Acciones rápidas de portafolio"
-      className="hidden md:flex items-center gap-3 fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-secondary/95 text-primary backdrop-blur-md px-4 py-2.5 rounded-full border border-white/15 shadow-2xl transition-all duration-300 animate-in fade-in slide-in-from-bottom-4"
+      aria-label={dockAriaLabel}
+      className="hidden md:flex items-center gap-3 fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-secondary/95 text-primary backdrop-blur-md px-4 py-2 rounded-full border border-white/15 shadow-2xl transition-all duration-300 motion-reduce:transition-none animate-in fade-in slide-in-from-bottom-4"
     >
       {/* Live Badge */}
       <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-mono pr-1.5 sm:pr-2 border-r border-white/20 shrink-0">
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-theme-1" />
         </span>
         <span className="text-primary/90 text-[11px] whitespace-nowrap hidden sm:inline">
