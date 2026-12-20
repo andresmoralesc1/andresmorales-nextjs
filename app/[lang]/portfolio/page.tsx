@@ -777,9 +777,21 @@ export default async function PortfolioPage() {
     })),
   };
 
+  const videoSchemas = CREATIVE_VIDEOS.map((v) => ({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: p[`${v.key}Title`] || v.key,
+    description: p[`${v.key}Caption`] || p[`${v.key}Title`] || '',
+    thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
+    uploadDate: '2025-09-01T00:00:00Z',
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+    publisher: { '@id': 'https://andresmorales.com.co/#person' },
+  }));
+
   return (
     <>
-      <JsonLd data={[collectionSchema, itemList, moreItemList, breadcrumbs, faqSchema]} />
+      <JsonLd data={[collectionSchema, itemList, moreItemList, breadcrumbs, faqSchema, ...videoSchemas]} />
       {/* Hero — pitch + triple CTA + Bento Intent Selector + Live Metric Strip */}
       <section className="pt-14 md:pt-20 pb-10 md:pb-14 bg-background relative overflow-hidden">
         <LazyParticles id="hero-particles-portfolio" variant="soft" />
@@ -1429,6 +1441,145 @@ export default async function PortfolioPage() {
 
       {/* SEO Strategic FAQ Section with Rich Result Accordions */}
       <PortfolioFaq lang={lang} items={currentFaqs} />
+
+      {/* Topic-Cluster Internal Links — passes authority from /portfolio to pillar services, guides & comparisons */}
+      <section className="py-10 md:py-12 bg-background border-t border-theme-9/60">
+        <div className="container-page max-w-5xl">
+          <div className="text-center mb-6">
+            <p className="text-xs uppercase tracking-widest text-secondary font-secondary font-bold mb-1">
+              {lang === 'en'
+                ? 'Explore by Capability & Technical Guides'
+                : lang === 'pt'
+                ? 'Explore por Serviço e Guias Técnicos'
+                : 'Explora por Servicio y Guías Técnicas'}
+            </p>
+            <h2 className="font-heading text-xl sm:text-2xl text-secondary">
+              {lang === 'en'
+                ? 'Deep dives behind these systems'
+                : lang === 'pt'
+                ? 'Aprofunde-se na arquitetura desses sistemas'
+                : 'Servicios, guías y comparativas técnicas'}
+            </h2>
+          </div>
+          <nav
+            aria-label={
+              lang === 'en'
+                ? 'Related services and guides'
+                : lang === 'pt'
+                ? 'Serviços e guias relacionados'
+                : 'Servicios y guías relacionadas'
+            }
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
+          >
+            {[
+              {
+                href: lang === 'en' ? '/services/ai-automation' : `/${lang}/services/ai-automation`,
+                title:
+                  lang === 'en'
+                    ? 'AI Automation & n8n Workflows'
+                    : lang === 'pt'
+                    ? 'Automação com IA e Workflows n8n'
+                    : 'Automatización con IA y n8n',
+                sub:
+                  lang === 'en'
+                    ? 'WhatsApp bots, CRM/ERP sync & AI agents'
+                    : lang === 'pt'
+                    ? 'Bots WhatsApp, sync CRM/ERP e agentes IA'
+                    : 'Bots WhatsApp, sync CRM/ERP y agentes IA',
+              },
+              {
+                href: lang === 'en' ? '/services/web-development' : `/${lang}/services/web-development`,
+                title:
+                  lang === 'en'
+                    ? 'Full-Stack Next.js Development'
+                    : lang === 'pt'
+                    ? 'Desenvolvimento Web Full-Stack Next.js'
+                    : 'Desarrollo Web Full-Stack Next.js',
+                sub:
+                  lang === 'en'
+                    ? 'Multi-tenant SaaS, marketplaces & headless stores'
+                    : lang === 'pt'
+                    ? 'SaaS multi-tenant, marketplaces e lojas headless'
+                    : 'SaaS multi-tenant, marketplaces y tiendas headless',
+              },
+              {
+                href: lang === 'en' ? '/services/ui-ux-design' : `/${lang}/services/ui-ux-design`,
+                title:
+                  lang === 'en'
+                    ? 'SaaS & E-commerce UI/UX Design'
+                    : lang === 'pt'
+                    ? 'Design UI/UX para SaaS e E-commerce'
+                    : 'Diseño UI/UX para SaaS y E-commerce',
+                sub:
+                  lang === 'en'
+                    ? 'Figma systems & conversion-first interfaces'
+                    : lang === 'pt'
+                    ? 'Design systems no Figma focados em conversão'
+                    : 'Sistemas en Figma enfocados en conversión',
+              },
+              {
+                href:
+                  lang === 'en'
+                    ? '/guide/ai-automation-latam-2026'
+                    : `/${lang}/guide/ai-automation-latam-2026`,
+                title:
+                  lang === 'en'
+                    ? 'AI Automation LATAM Guide (2026)'
+                    : lang === 'pt'
+                    ? 'Guia de Automação IA LATAM (2026)'
+                    : 'Guía de Automatización IA LATAM (2026)',
+                sub:
+                  lang === 'en'
+                    ? 'Real ROI benchmarks, stack & pricing'
+                    : lang === 'pt'
+                    ? 'Benchmarks reais de ROI, stack e preços'
+                    : 'ROI real, arquitectura y costos de proyecto',
+              },
+              {
+                href: lang === 'en' ? '/vs/make-vs-n8n' : `/${lang}/vs/make-vs-n8n`,
+                title: 'Make vs n8n (2026)',
+                sub:
+                  lang === 'en'
+                    ? 'Cost & scale comparison for production flows'
+                    : lang === 'pt'
+                    ? 'Comparativo de custo e escala em produção'
+                    : 'Comparativa de costos y escala en producción',
+              },
+              {
+                href: lang === 'en' ? '/audit' : `/${lang}/audit`,
+                title:
+                  lang === 'en'
+                    ? 'Free Speed & SEO Website Audit'
+                    : lang === 'pt'
+                    ? 'Auditoria Gratuita de Velocidade e SEO'
+                    : 'Auditoría Gratis de Velocidad y SEO',
+                sub:
+                  lang === 'en'
+                    ? 'Instant PageSpeed & technical health check'
+                    : lang === 'pt'
+                    ? 'Diagnóstico instantâneo de PageSpeed e SEO'
+                    : 'Diagnóstico inmediato de PageSpeed y SEO técnico',
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group p-4 rounded-xl bg-primary border border-[#E2D8CE] hover:border-theme-1 shadow-2xs hover:shadow-sm transition-all flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <div className="font-secondary font-bold text-xs sm:text-sm text-secondary group-hover:text-[#c2410c] transition-colors truncate">
+                    {item.title}
+                  </div>
+                  <p className="text-[11px] text-text mt-0.5 truncate">{item.sub}</p>
+                </div>
+                <span className="text-secondary/60 group-hover:text-[#c2410c] group-hover:translate-x-0.5 transition-all shrink-0 text-sm">
+                  →
+                </span>
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
 
       <Cta />
 

@@ -16,7 +16,13 @@ export interface TocItem {
  * for the resting state and `text-accent` (theme-1) for the active
  * marker, so it sits with the rest of the design system.
  */
-export function ArticleToc({ items }: { items: TocItem[] }) {
+export function ArticleToc({
+  items,
+  title = 'Contents',
+}: {
+  items: TocItem[];
+  title?: string;
+}) {
   const [active, setActive] = useState<string | null>(items[0]?.id ?? null);
 
   useEffect(() => {
@@ -29,7 +35,7 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
       },
-      { rootMargin: '-20% 0px -70% 0px', threshold: [0, 1] },
+      { rootMargin: '-18% 0px -70% 0px', threshold: [0, 1] },
     );
     for (const item of items) {
       const el = document.getElementById(item.id);
@@ -41,21 +47,27 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <nav aria-label="Table of contents" className="sticky top-24">
-      <p className="text-xs uppercase tracking-widest text-text font-secondary font-bold mb-3">
-        Contents
+    <nav aria-label={title} className="sticky top-24">
+      <p className="text-[11px] uppercase tracking-widest text-secondary font-secondary font-bold mb-3">
+        {title}
       </p>
-      <ol className="space-y-2 border-l border-theme-9">
+      <ol className="space-y-1.5 border-l border-[#E2D8CE]">
         {items.map((item) => {
           const isActive = active === item.id;
           return (
-            <li key={item.id} className={cn('relative pl-3 -ml-px border-l-2', isActive ? 'border-accent' : 'border-transparent')}>
+            <li
+              key={item.id}
+              className={cn(
+                'relative pl-3 -ml-px border-l-2 transition-colors',
+                isActive ? 'border-[#f96e03]' : 'border-transparent',
+              )}
+            >
               <a
                 href={`#${item.id}`}
                 className={cn(
-                  'block text-sm py-1 transition-colors',
-                  item.level === 3 ? 'pl-3' : 'font-secondary font-bold',
-                  isActive ? 'text-accent' : 'text-text hover:text-secondary',
+                  'block text-xs leading-snug py-1 transition-colors',
+                  item.level === 3 ? 'pl-2.5 text-[11px]' : 'font-medium',
+                  isActive ? 'text-[#c2410c] font-bold' : 'text-text hover:text-secondary',
                 )}
               >
                 {item.text}

@@ -2,20 +2,33 @@ import type { MetadataRoute } from 'next';
 
 const SITE_URL = 'https://andresmorales.com.co';
 
+const COMMON_DISALLOW = [
+  '/api/',
+  '/*/admin/',
+  '/admin/',
+  '/amart/',
+  '/brief/thanks',
+  '/*/brief/thanks',
+  '/unsubscribe',
+  '/*/unsubscribe',
+  '/delete-my-data',
+  '/*/delete-my-data',
+  '/drafts',
+  '/*/drafts',
+  '/playground',
+  '/*/playground',
+  '/cumple-2025',
+  '/*/cumple-2025',
+  '/p/', // Enlaces privados de cotizaciones
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: [
-          '/api/',
-          '/*/admin/',
-          '/admin/',
-          '/brief/thanks',
-          '/unsubscribe',
-          '/p/', // Enlaces privados de cotizaciones
-        ],
+        disallow: COMMON_DISALLOW,
       },
       // Permitir a los principales agentes y motores de IA (ChatGPT, Gemini, Claude, Perplexity, Meta, Apple)
       {
@@ -34,14 +47,7 @@ export default function robots(): MetadataRoute.Robots {
           'MistralAI-Crawler',
         ],
         allow: '/',
-        disallow: [
-          '/api/',
-          '/*/admin/',
-          '/admin/',
-          '/brief/thanks',
-          '/unsubscribe',
-          '/p/',
-        ],
+        disallow: COMMON_DISALLOW,
       },
       // Bloquear scrapers masivos de datos que no aportan tráfico ni citas de búsqueda
       {

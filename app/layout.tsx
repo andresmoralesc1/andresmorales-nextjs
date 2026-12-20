@@ -46,14 +46,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://andresmorales.com.co',
     languages: {
-      'en-US': '/',
-      'es-CO': '/es',
+      en: '/',
+      es: '/es',
       'pt-BR': '/pt',
-      // `x-default` is the fallback hreflang for users whose locale
-      // doesn't match any of the above (e.g. someone browsing from
-      // Argentina or Portugal — we don't have a dedicated variant for
-      // them, so send them to the English canonical). Google uses this
-      // to pick what to show in un-targeted SERPs.
       'x-default': '/',
     },
   },
@@ -138,13 +133,74 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // denied defaults).
   const h = await headers();
   const rawLocale = h.get('x-locale');
-  const htmlLang = rawLocale && LOCALE_HTML_LANG[rawLocale as Locale]
-    ? LOCALE_HTML_LANG[rawLocale as Locale]
-    : 'en-US';
+  const resolvedLocale: Locale =
+    rawLocale === 'es' || rawLocale === 'pt' ? rawLocale : 'en';
+  const htmlLang = LOCALE_HTML_LANG[resolvedLocale];
+  const localePrefix = resolvedLocale === 'en' ? '' : `/${resolvedLocale}`;
 
-  // JSON-LD Person + WebSite schema for knowledge graph / rich results.
-  // `knowsLanguage` and `inLanguage` reflect the resolved locale so the
-  // structured data agrees with the visible language.
+  const offerCatalogByLocale: Record<
+    Locale,
+    {
+      businessName: string;
+      businessDesc: string;
+      catalogName: string;
+      aiName: string;
+      aiDesc: string;
+      uiuxName: string;
+      uiuxDesc: string;
+      webName: string;
+      webDesc: string;
+    }
+  > = {
+    en: {
+      businessName: 'Andrés Morales — AI Automation & Systems Studio',
+      businessDesc:
+        'AI automation and systems engineering studio led by Andrés Morales alongside a multidisciplinary technical team. Engagements typically run $2,000 – $50,000+ USD.',
+      catalogName: 'Services',
+      aiName: 'AI Automation & n8n Agents',
+      aiDesc:
+        'End-to-end workflow automation with n8n, Make, and custom code. Lead nurturing, CRM sync, ERP integrations, and production AI agents.',
+      uiuxName: 'UI/UX Design',
+      uiuxDesc:
+        'Product design for SaaS dashboards, e-commerce storefronts, and internal tools. Wireframes, prototypes, and design systems in Figma.',
+      webName: 'Full-Stack Web Development (Next.js)',
+      webDesc:
+        'Full-stack web applications and multi-tenant SaaS on Next.js, React, TypeScript, and PostgreSQL with Docker and Cloudflare.',
+    },
+    es: {
+      businessName: 'Andrés Morales — Estudio de Automatización IA y Sistemas',
+      businessDesc:
+        'Estudio de automatización con IA e ingeniería de software liderado por Andrés Morales en Colombia para empresas en LATAM y EE. UU.',
+      catalogName: 'Servicios',
+      aiName: 'Automatización con IA y Agentes n8n',
+      aiDesc:
+        'Flujos de automatización de punta a punta con n8n, Make, agentes de IA, WhatsApp Business API y sincronización de CRM/ERP.',
+      uiuxName: 'Diseño UI/UX para SaaS y E-commerce',
+      uiuxDesc:
+        'Diseño de producto digital, dashboards SaaS, tiendas e-commerce y sistemas de diseño en Figma enfocados en conversión.',
+      webName: 'Desarrollo Web Full-Stack en Next.js',
+      webDesc:
+        'Plataformas web, marketplaces multi-tenant y apps SaaS en Next.js, TypeScript y PostgreSQL optimizadas para velocidad y SEO.',
+    },
+    pt: {
+      businessName: 'Andrés Morales — Estúdio de Automação IA e Sistemas',
+      businessDesc:
+        'Estúdio de automação com IA e engenharia de software liderado por Andrés Morales para empresas no Brasil, LATAM e EUA.',
+      catalogName: 'Serviços',
+      aiName: 'Automação com IA e Agentes n8n',
+      aiDesc:
+        'Fluxos de automação ponta a ponta com n8n, Make, agentes de IA, WhatsApp API e integração de CRM/ERP.',
+      uiuxName: 'Design UI/UX para SaaS e E-commerce',
+      uiuxDesc:
+        'Design de produto digital, dashboards SaaS, lojas e-commerce e design systems no Figma focados em conversão.',
+      webName: 'Desenvolvimento Web Full-Stack em Next.js',
+      webDesc:
+        'Aplicações web, marketplaces multi-tenant e plataformas SaaS em Next.js, TypeScript e PostgreSQL com alto desempenho.',
+    },
+  };
+  const localizedBiz = offerCatalogByLocale[resolvedLocale];
+
+  // JSON-LD Person + ProfessionalService + WebSite schema for knowledge graph / rich results.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -160,9 +216,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         url: 'https://andresmorales.com.co',
         image: 'https://andresmorales.com.co/uploads/IMG_20220702_142658.jpg',
         sameAs: [
-          'https://andresmorales.com.co',
           'https://www.linkedin.com/in/andresmoralesc1/',
           'https://github.com/andresmoralesc1/',
+          'https://x.com/andresmoralesc1',
           'https://www.instagram.com/andres_morales_automation/',
           'https://www.facebook.com/andresmoralesautomation/',
         ],
@@ -170,71 +226,58 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           'AI Automation',
           'n8n',
           'AI Agents',
+          'Next.js',
           'Web Development',
           'UI/UX Design',
         ],
-        knowsLanguage: ['es-CO', 'en-US', 'pt-BR'],
+        knowsLanguage: ['es', 'en', 'pt-BR'],
       },
       {
-        // ProfessionalService: tells Google this is a real business
-        // offering paid services, not just a personal blog. Improves
-        // eligibility for "service near me" / local pack and makes
-        // knowledge graph panel richer (hours, area, price range).
         '@type': 'ProfessionalService',
         '@id': 'https://andresmorales.com.co/#business',
-        name: 'Andrés Morales — AI Consulting',
+        name: localizedBiz.businessName,
         image: 'https://andresmorales.com.co/uploads/IMG_20220702_142658.jpg',
-        url: 'https://andresmorales.com.co',
-        description:
-          'AI consulting practice specializing in business automation, AI agents, and operational tooling. Engagements typically run $2,000 – $50,000+ USD.',
+        url: `https://andresmorales.com.co${localePrefix}`,
+        description: localizedBiz.businessDesc,
         founder: { '@id': 'https://andresmorales.com.co/#person' },
-        // provider links back to the Person node (Schema.org best practice
-        // for one-person businesses).
-        provider: { '@id': 'https://andresmorales.com.co/#person' },
         areaServed: [
           { '@type': 'Country', name: 'Colombia' },
+          { '@type': 'Country', name: 'Mexico' },
+          { '@type': 'Country', name: 'Chile' },
+          { '@type': 'Country', name: 'Spain' },
           { '@type': 'Country', name: 'United States' },
           { '@type': 'Country', name: 'Brazil' },
         ],
-        // No physical address published — work is remote-first. Leaving
-        // address out is correct; do NOT fake a street address.
         priceRange: '$$',
-        // Service catalog: the three engagement tracks the user can buy.
-        // Each one is a Service node so Google can index them as offerings
-        // individually (better matching against specific queries like
-        // "n8n consultant" or "UI/UX designer Colombia").
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Services',
+          name: localizedBiz.catalogName,
           itemListElement: [
             {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                name: 'AI Automation',
-                description:
-                  'End-to-end workflow automation with n8n, Make, and custom code. Lead nurturing, internal reporting, CRM sync, and SaaS integrations. Custom AI agents for support, lead qualification, and internal knowledge — versioned prompts, human-in-the-loop, and source-grounded answers.',
-                url: 'https://andresmorales.com.co/services/ai-automation',
+                name: localizedBiz.aiName,
+                description: localizedBiz.aiDesc,
+                url: `https://andresmorales.com.co${localePrefix}/services/ai-automation`,
               },
             },
             {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                name: 'UI/UX Design',
-                description:
-                  'Product design for SaaS dashboards, e-commerce storefronts, and internal tools. Wireframes, prototypes, and design systems in Figma.',
-                url: 'https://andresmorales.com.co/services/ui-ux-design',
+                name: localizedBiz.uiuxName,
+                description: localizedBiz.uiuxDesc,
+                url: `https://andresmorales.com.co${localePrefix}/services/ui-ux-design`,
               },
             },
             {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                name: 'Web Development',
-                description:
-                  'Full-stack web applications on Next.js, React, and TypeScript. PostgreSQL backends, Docker deployment, and Cloudflare in front.',
-                url: 'https://andresmorales.com.co/services/web-development',
+                name: localizedBiz.webName,
+                description: localizedBiz.webDesc,
+                url: `https://andresmorales.com.co${localePrefix}/services/web-development`,
               },
             },
           ],
@@ -245,13 +288,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         '@id': 'https://andresmorales.com.co/#website',
         url: 'https://andresmorales.com.co',
         name: 'Andrés Morales — Portfolio',
-        dateModified: '2026-09-26',
+        dateModified: '2026-12-19',
         inLanguage: htmlLang,
         publisher: { '@id': 'https://andresmorales.com.co/#person' },
-        // Sitelinks searchbox — would be enabled via WebSite.potentialAction
-        // when a real search endpoint exists. The previous version pointed
-        // at `/portfolio?q=...` which 404s on real queries. Removed until
-        // a search endpoint ships.
       },
     ],
   };

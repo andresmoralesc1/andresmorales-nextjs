@@ -26,13 +26,13 @@ const OG_LOCALE_TAG: Record<Locale, string> = {
   pt: 'pt',
 };
 
-// BCP 47 hreflang tag per app locale. Used to populate
-// `alternates.languages` so search engines understand the relationship
-// between `/services` ↔ `/es/services` ↔ `/pt/services`. Keep in sync
-// with `og:locale` below.
+// BCP 47 hreflang tag per app locale. Use language-wide `en` and `es`
+// (not `es-CO`) so Spanish pages rank across all of LATAM, Spain, and US
+// Hispanic searches rather than being restricted to Colombia only.
+// Keep in sync with `app/sitemap.ts` and `app/layout.tsx`.
 const HREFLANG_TAG: Record<Locale, string> = {
-  en: 'en-US',
-  es: 'es-CO',
+  en: 'en',
+  es: 'es',
   pt: 'pt-BR',
 };
 

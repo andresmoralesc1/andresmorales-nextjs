@@ -77,9 +77,18 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: '/:path((?!_next/static|_next/image|_next/media|api/|uploads/|favicon|robots\\.txt|sitemap\\.xml|.*\\.png|.*\\.jpg|.*\\.webp|.*\\.svg|.*\\.woff2?).*)',
+        source: '/llms.txt',
         headers: [
-          { key: 'Cache-Control', value: 'no-store, must-revalidate' },
+          { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
+        ],
+      },
+      {
+        source: '/:path((?!_next/static|_next/image|_next/media|api/|uploads/|favicon|robots\\.txt|sitemap\\.xml|llms\\.txt|.*\\.png|.*\\.jpg|.*\\.webp|.*\\.svg|.*\\.woff2?).*)',
+        headers: [
+          // Use `private, no-cache, must-revalidate` instead of `no-store` so
+          // HTML still revalidates on locale switches while Chrome's back/forward
+          // cache (bfcache) stays enabled — improving real-user LCP/INP in CrUX.
+          { key: 'Cache-Control', value: 'private, no-cache, must-revalidate' },
           { key: 'Vary', value: 'Cookie, Accept-Encoding' },
           // CSP is set by Caddy (andresmorales.com.co vhost). Setting it here
           // too used to send a SECOND Content-Security-Policy header, and

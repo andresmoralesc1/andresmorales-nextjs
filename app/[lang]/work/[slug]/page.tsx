@@ -83,6 +83,13 @@ export async function generateStaticParams() {
   return params;
 }
 
+function clampSeoText(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  const cut = text.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,:;—–-]+$/, '').trim()}…`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -92,10 +99,12 @@ export async function generateMetadata({
   const safeLang: Locale = isLocale(lang) ? lang : 'en';
   const cs = getCaseStudyBySlug(slug);
   if (!cs) return {};
-  const title = cs.title[safeLang];
+  // Keep full title for H1, clamp SEO <title> so with " — Andrés Morales" (+17)
+  // the total stays within Google's ~62-char SERP display budget.
+  const title = clampSeoText(cs.title[safeLang], 46);
   const dict = await getDictionary(safeLang);
   const workMeta = (dict.seoMeta?.work as Record<string, Record<string, string>> | undefined)?.[slug]?.[safeLang];
-  const description = workMeta ?? cs.summary[safeLang];
+  const description = clampSeoText(workMeta ?? cs.summary[safeLang], 155);
   const path = safeLang === 'en' ? `/work/${slug}` : `/${safeLang}/work/${slug}`;
   return pageMetadata({
     title,
