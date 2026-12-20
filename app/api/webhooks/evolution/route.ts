@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'node:crypto';
 import { getCrmData, createLead, addLeadNote, updateLead, updateAutomationSettings } from '@/lib/crm-store';
 import { sendTelegramNotification } from '@/lib/telegram';
 import { sendWhatsAppMessage, sendWhatsAppPresence, recentAppSends, getMediaBase64, transcribeAudioMessage } from '@/lib/evolution';
@@ -408,9 +409,31 @@ async function processBatchedMessages(batch: PendingMessageBatch) {
   }
 }
 
+function safeSecretMatch(provided: string, expected: string): boolean {
+  if (!provided || !expected || provided.length !== expected.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(expected));
+}
+
 export async function POST(req: NextRequest) {
   try {
     const payload = await req.json();
+
+    // Authenticate Evolution API webhook using EVOLUTION_API_KEY (or dedicated EVOLUTION_WEBHOOK_SECRET).
+    // Evolution API v1/v2 sends the key in `payload.apikey` or the `apikey` header.
+    const expectedKey =
+      process.env.EVOLUTION_WEBHOOK_SECRET || process.env.EVOLUTION_API_KEY || '';
+    if (!expectedKey) {
+      return NextResponse.json({ error: 'Webhook auth not configured' }, { status: 503 });
+    }
+    const providedKey =
+      req.headers.get('apikey') ||
+      req.headers.get('x-webhook-secret') ||
+      req.nextUrl.searchParams.get('secret') ||
+      (typeof payload?.apikey === 'string' ? payload.apikey : '');
+
+    if (!safeSecretMatch(providedKey, expectedKey)) {
+      return NextResponse.json({ error: 'Unauthorized webhook' }, { status: 401 });
+    }
 
     // Evolution API sends `event` or `eventType`
     const event = String(payload.event || payload.eventType || '').toLowerCase();

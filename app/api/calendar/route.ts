@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'node:crypto';
 import {
   getAvailableSlots,
   createMeeting,
@@ -8,6 +9,26 @@ import {
 import { createLead, addLeadNote, getCrmData } from '@/lib/crm-store';
 import { sendTelegramNotification } from '@/lib/telegram';
 import { checkRateLimit, bumpRateLimit, clientIp } from '@/lib/rate-limit';
+import { requireAdmin } from '@/lib/admin-auth';
+
+function getManageSecret(): string {
+  return process.env.ADMIN_COOKIE_SECRET || process.env.DRAFTS_ADMIN_TOKEN || '';
+}
+
+function signManageToken(identifier: string): string {
+  const secret = getManageSecret();
+  if (!secret) return '';
+  return crypto
+    .createHmac('sha256', secret)
+    .update(`calendar-manage:${identifier.toLowerCase().trim()}`)
+    .digest('hex');
+}
+
+function verifyManageToken(identifier: string, token: string): boolean {
+  const expected = signManageToken(identifier);
+  if (!expected || !token || token.length !== expected.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(token));
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -57,12 +78,18 @@ export async function POST(req: NextRequest) {
 
     // ── 1. BOOK MEETING ────────────────────────────────────────────────────
     if (body.action === 'book') {
+      if (typeof body.website === 'string' && body.website.trim() !== '') {
+        return NextResponse.json({ ok: false, error: 'Solicitud inválida' }, { status: 400 });
+      }
       const { name, email, phone, startTime, endTime, notes } = body;
       if (!name || !email || !startTime || !endTime) {
         return NextResponse.json(
           { ok: false, error: 'Campos requeridos: name, email, startTime, endTime' },
           { status: 400 }
         );
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) {
+        return NextResponse.json({ ok: false, error: 'Correo electrónico inválido' }, { status: 400 });
       }
 
       const result = await createMeeting({
@@ -130,16 +157,28 @@ export async function POST(req: NextRequest) {
         console.warn('[calendar-api] CRM sync error:', crmErr);
       }
 
-      return NextResponse.json({ ok: true, booking: result });
+      return NextResponse.json({
+        ok: true,
+        booking: result,
+        manageToken: signManageToken(String(email)),
+      });
     }
 
     // ── 2. RESCHEDULE MEETING ──────────────────────────────────────────────
     if (body.action === 'reschedule') {
-      const { identifier, newStartTime, newEndTime } = body;
+      const { identifier, newStartTime, newEndTime, manageToken } = body;
       if (!identifier || !newStartTime || !newEndTime) {
         return NextResponse.json(
           { ok: false, error: 'Campos requeridos: identifier (email o id), newStartTime, newEndTime' },
           { status: 400 }
+        );
+      }
+
+      const isAdmin = requireAdmin(req) === null;
+      if (!isAdmin && !verifyManageToken(String(identifier), String(manageToken || ''))) {
+        return NextResponse.json(
+          { ok: false, error: 'No autorizado para reagendar esta cita' },
+          { status: 401 }
         );
       }
 
@@ -166,11 +205,19 @@ export async function POST(req: NextRequest) {
 
     // ── 3. CANCEL MEETING ──────────────────────────────────────────────────
     if (body.action === 'cancel') {
-      const { identifier, reason } = body;
+      const { identifier, reason, manageToken } = body;
       if (!identifier) {
         return NextResponse.json(
           { ok: false, error: 'Campo requerido: identifier (email o eventId)' },
           { status: 400 }
+        );
+      }
+
+      const isAdmin = requireAdmin(req) === null;
+      if (!isAdmin && !verifyManageToken(String(identifier), String(manageToken || ''))) {
+        return NextResponse.json(
+          { ok: false, error: 'No autorizado para cancelar esta cita' },
+          { status: 401 }
         );
       }
 

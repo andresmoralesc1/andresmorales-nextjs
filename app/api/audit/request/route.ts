@@ -6,13 +6,36 @@ import { sendTelegramNotification } from '@/lib/telegram';
 import { sendWhatsAppMessage } from '@/lib/evolution';
 import { sendMail } from '@/lib/email';
 import { buildBrandedEmailHtml, escapeHtml } from '@/lib/email-template';
+import { checkRateLimit, bumpRateLimit, clientIp } from '@/lib/rate-limit';
+import { enforceBodySize } from '@/lib/api-guard';
+import { isSafePublicUrl } from '@/lib/url-safety';
+
+const RATE_LIMIT_ROUTE = 'audit-request';
+const RATE_LIMIT_MAX = 4; // 4 full audits / hour / IP (protects Google PageSpeed + WhatsApp + Email)
 
 export async function POST(req: NextRequest) {
+  const tooBig = enforceBodySize(req, 4 * 1024);
+  if (tooBig) return tooBig;
+
+  const ip = clientIp(req);
+  const rl = checkRateLimit(RATE_LIMIT_ROUTE, ip, RATE_LIMIT_MAX);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Demasiadas solicitudes de auditoría. Por favor intenta más tarde.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryInSec || 60) } }
+    );
+  }
+
   let body: any;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: 'Formato JSON inválido' }, { status: 400 });
+  }
+
+  // Honeypot anti-bot field
+  if (typeof body?.website === 'string' && body.website.trim() !== '') {
+    return NextResponse.json({ error: 'Solicitud inválida' }, { status: 400 });
   }
 
   const { url, name, country = 'Colombia', city = 'Principal', phone, email, lang } = body || {};
@@ -27,6 +50,10 @@ export async function POST(req: NextRequest) {
   }
   cleanUrl = cleanUrl.replace(/\/+$/, '');
 
+  if (!isSafePublicUrl(cleanUrl)) {
+    return NextResponse.json({ error: 'URL inválida o dominio no permitido.' }, { status: 400 });
+  }
+
   let hostname = '';
   try {
     const parsed = new URL(cleanUrl);
@@ -34,6 +61,8 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'URL inválida. Por favor ingresa un dominio válido.' }, { status: 400 });
   }
+
+  bumpRateLimit(RATE_LIMIT_ROUTE, ip);
 
   const prospectName = (name && name.trim()) || hostname.split('.')[0].toUpperCase();
   const auditSlug = generateAuditSlug(prospectName);
@@ -82,7 +111,11 @@ export async function POST(req: NextRequest) {
       pitch: auditRes.pitch,
     });
 
-    const reportUrl = `https://andresmorales.com.co/${clientLang}/audit/${savedProspect.auditSlug || auditSlug}`;
+    const reportPath =
+      clientLang === 'en'
+        ? `/audit/${savedProspect.auditSlug || auditSlug}`
+        : `/${clientLang}/audit/${savedProspect.auditSlug || auditSlug}`;
+    const reportUrl = `https://andresmorales.com.co${reportPath}`;
 
     // 3. Register lead in CRM if contact details provided
     if (phone?.trim() || email?.trim() || name?.trim()) {
@@ -129,7 +162,7 @@ export async function POST(req: NextRequest) {
       console.warn('[audit-request] Telegram notification failed:', tgErr);
     }
 
-    const userLang = detectLanguageFromCountry(country);
+    const userLang = clientLang;
 
     // 5. Automated WhatsApp follow-up via Evolution API if phone was provided
     if (phone && phone.trim()) {
@@ -269,7 +302,7 @@ export async function POST(req: NextRequest) {
       ok: true,
       slug: savedProspect.auditSlug || auditSlug,
       lang: clientLang,
-      url: `/${clientLang}/audit/${savedProspect.auditSlug || auditSlug}`,
+      url: reportPath,
       score: perfScore,
       lcp,
       fcp,

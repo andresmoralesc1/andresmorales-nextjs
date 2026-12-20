@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, bumpRateLimit, clientIp } from '@/lib/rate-limit';
+import { requireAdmin } from '@/lib/admin-auth';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs';
 
@@ -17,6 +19,22 @@ const ALLOWED_EXTENSIONS = new Set([
   '.zip', '.rar', '.7z'
 ]);
 
+function getSigningSecret(): string {
+  return process.env.ADMIN_COOKIE_SECRET || process.env.DRAFTS_ADMIN_TOKEN || '';
+}
+
+function signDeleteToken(publicUrl: string): string {
+  const secret = getSigningSecret();
+  if (!secret) return '';
+  return crypto.createHmac('sha256', secret).update(`brief-delete:${publicUrl}`).digest('hex');
+}
+
+function verifyDeleteToken(publicUrl: string, token: string): boolean {
+  const expected = signDeleteToken(publicUrl);
+  if (!expected || !token || token.length !== expected.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(token));
+}
+
 export async function POST(req: NextRequest) {
   const ip = clientIp(req);
   const rl = checkRateLimit(RATE_LIMIT_ROUTE, ip, RATE_LIMIT_MAX);
@@ -30,7 +48,7 @@ export async function POST(req: NextRequest) {
   let formData: FormData;
   try {
     formData = await req.formData();
-  } catch (err) {
+  } catch {
     return NextResponse.json({ error: 'Form data inválido' }, { status: 400 });
   }
 
@@ -64,14 +82,14 @@ export async function POST(req: NextRequest) {
     .replace(/[^a-zA-Z0-9_-]/g, '_')
     .slice(0, 40) || 'archivo';
 
-  const datePrefix = new Date().toISOString().slice(0, 7); // e.g. "2026-10"
+  const datePrefix = new Date().toISOString().slice(0, 7); // e.g. "2026-12"
   const targetDir = path.join(process.cwd(), 'public', 'uploads', 'briefs', datePrefix);
 
   if (!fs.existsSync(targetDir)) {
     fs.mkdirSync(targetDir, { recursive: true });
   }
 
-  const randomHash = Math.random().toString(36).substring(2, 9);
+  const randomHash = crypto.randomBytes(6).toString('hex');
   const finalFilename = `${cleanBase}-${Date.now().toString(36)}-${randomHash}${ext}`;
   const diskPath = path.join(targetDir, finalFilename);
   const publicUrl = `/uploads/briefs/${datePrefix}/${finalFilename}`;
@@ -88,6 +106,7 @@ export async function POST(req: NextRequest) {
         url: publicUrl,
         size: file.size,
         type: file.type || ext.replace('.', ''),
+        deleteToken: signDeleteToken(publicUrl),
       },
     });
   } catch (err) {
@@ -97,24 +116,43 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const ip = clientIp(req);
+  const rl = checkRateLimit('brief-upload-delete', ip, 30);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Demasiadas solicitudes.' }, { status: 429 });
+  }
+
   try {
-    const body = await req.json();
+    const body = await req.json().catch(() => null);
     const url = typeof body?.url === 'string' ? body.url : '';
+    const deleteToken = typeof body?.deleteToken === 'string' ? body.deleteToken : '';
 
     if (!url.startsWith('/uploads/briefs/')) {
       return NextResponse.json({ error: 'Ruta no válida' }, { status: 400 });
     }
 
-    // Prevent directory traversal
-    const safeRel = path.normalize(url.replace('/uploads/briefs/', '')).replace(/^(\.\.[\/\\])+/, '');
-    const diskPath = path.join(process.cwd(), 'public', 'uploads', 'briefs', safeRel);
+    // Require either the per-file HMAC deleteToken issued at upload time OR an admin session.
+    const isAdmin = requireAdmin(req) === null;
+    if (!isAdmin && !verifyDeleteToken(url, deleteToken)) {
+      return NextResponse.json({ error: 'No autorizado para eliminar este archivo' }, { status: 401 });
+    }
+
+    const baseDir = path.resolve(process.cwd(), 'public', 'uploads', 'briefs');
+    const rel = url.slice('/uploads/briefs/'.length);
+    const diskPath = path.resolve(baseDir, rel);
+
+    if (!diskPath.startsWith(baseDir + path.sep)) {
+      return NextResponse.json({ error: 'Ruta fuera de alcance' }, { status: 400 });
+    }
+
+    bumpRateLimit('brief-upload-delete', ip);
 
     if (fs.existsSync(diskPath)) {
       fs.unlinkSync(diskPath);
     }
 
     return NextResponse.json({ ok: true });
-  } catch (err) {
+  } catch {
     return NextResponse.json({ error: 'No se pudo eliminar el archivo' }, { status: 500 });
   }
 }

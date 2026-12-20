@@ -46,7 +46,7 @@ const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 const LINKEDIN_ACCESS_TOKEN = process.env.LINKEDIN_ACCESS_TOKEN;
 const LINKEDIN_PERSON_URN = process.env.LINKEDIN_PERSON_URN; // e.g. "urn:li:person:XXXXXX"
 const N8N_LINKEDIN_WEBHOOK_URL = process.env.N8N_LINKEDIN_WEBHOOK_URL;
-const DEVLOG_WEBHOOK_SECRET = process.env.DEVLOG_WEBHOOK_SECRET || 'andresmorales_devlog_2026';
+const DEVLOG_WEBHOOK_SECRET = process.env.DEVLOG_WEBHOOK_SECRET || '';
 const SITE_URL = 'https://andresmorales.com.co';
 
 const REPO_DIR = path.join(__dirname, '..');

@@ -7,6 +7,7 @@ export type UploadedBriefFile = {
   url: string;
   size: number;
   type: string;
+  deleteToken?: string;
 };
 
 export interface BriefFileUploadProps {
@@ -134,12 +135,12 @@ export default function BriefFileUpload({
     const updated = files.filter((_, i) => i !== index);
     onChange(updated);
 
-    // Call DELETE API in background
+    // Call DELETE API in background with the per-file signed deleteToken
     try {
       await fetch('/api/brief/upload', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: toRemove.url }),
+        body: JSON.stringify({ url: toRemove.url, deleteToken: toRemove.deleteToken }),
       });
     } catch {
       // Ignored

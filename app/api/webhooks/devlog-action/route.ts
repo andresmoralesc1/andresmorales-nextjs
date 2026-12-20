@@ -1,16 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'node:crypto';
 import { spawn } from 'child_process';
 import path from 'path';
 
-const VALID_SECRET = process.env.DEVLOG_WEBHOOK_SECRET || 'andresmorales_devlog_2026';
+function verifySecret(provided: string | null, expected: string | undefined): boolean {
+  if (!provided || !expected || provided.length !== expected.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(expected));
+}
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const secret = searchParams.get('secret');
+  const secret = searchParams.get('secret') || req.headers.get('x-webhook-secret');
   const action = searchParams.get('action'); // 'publish' or 'discard'
   const postToLinkedin = searchParams.get('linkedin') === 'true';
+  const expectedSecret = process.env.DEVLOG_WEBHOOK_SECRET;
 
-  if (secret !== VALID_SECRET) {
+  if (!expectedSecret) {
+    return NextResponse.json({ error: 'DEVLOG_WEBHOOK_SECRET not configured' }, { status: 503 });
+  }
+
+  if (!verifySecret(secret, expectedSecret)) {
     return new NextResponse(
       `<html><body style="font-family:sans-serif;text-align:center;padding:50px;background:#1e1810;color:#fff;">
         <h2 style="color:#ff4444;">⛔ Acceso Denegado</h2>
