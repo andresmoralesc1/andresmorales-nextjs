@@ -14,8 +14,8 @@ interface Copy {
 
 const COPY: Record<'en' | 'es' | 'pt', Copy> = {
   en: { primary: 'Book a free 30-min call', secondary: 'or send a brief' },
-  es: { primary: 'Agenda una llamada de 30 min', secondary: 'o envíame un brief' },
-  pt: { primary: 'Agende uma chamada de 30 min', secondary: 'ou me envie um briefing' },
+  es: { primary: 'Agenda una llamada de 30 min', secondary: 'o enviar brief' },
+  pt: { primary: 'Agende uma chamada de 30 min', secondary: 'ou enviar brief' },
 };
 
 const HIDE_ON: RegExp[] = [
@@ -69,7 +69,10 @@ export function StickyMobileCTA() {
   const [overFooter, setOverFooter] = useState(false);
   useEffect(() => {
     if (hidden) return;
-    const f = document.querySelector('footer');
+    const f =
+      document.querySelector('footer[data-site-footer]') ||
+      document.querySelector('footer.tsf-foot') ||
+      document.querySelector('footer');
     if (!f) return;
     const io = new IntersectionObserver(
       ([entry]) => setOverFooter(entry.isIntersecting),
@@ -92,7 +95,7 @@ export function StickyMobileCTA() {
 
   if (hidden) return null;
 
-  const briefHref = locale === 'en' ? '/brief' : `/${locale}/brief`;
+  const briefHref = locale === 'en' ? '/brief-web' : `/${locale}/brief-web`;
 
   return (
     <div

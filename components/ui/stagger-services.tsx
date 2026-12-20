@@ -6,7 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowRight,
-  Sparkles,
+  Workflow,
   LayoutGrid,
   Code2,
 } from 'lucide-react';
@@ -34,7 +34,7 @@ interface StaggerServicesProps {
 }
 
 const ICON_MAP: Record<StaggerServiceIcon, React.ReactNode> = {
-  ai: <Sparkles className="w-6 h-6" aria-hidden="true" />,
+  ai: <Workflow className="w-6 h-6" aria-hidden="true" />,
   ui: <LayoutGrid className="w-6 h-6" aria-hidden="true" />,
   web: <Code2 className="w-6 h-6" aria-hidden="true" />,
 };

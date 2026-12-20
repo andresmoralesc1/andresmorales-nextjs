@@ -3,7 +3,7 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { LayoutGrid, Orbit, Search, X, Sparkles, Filter, Smartphone } from 'lucide-react';
+import { LayoutGrid, Orbit, Search, X, Filter, Smartphone } from 'lucide-react';
 import { CircularGallery, type GalleryItem } from '@/components/ui/circular-gallery';
 
 export type ProjectItem = {
@@ -422,7 +422,7 @@ export function PortfolioInteractiveGrid({
         {/* Subtle navigation instruction when in 3D mode */}
         {viewMode === '3d' && galleryItems.length > 0 && (
           <p className="text-xs text-text text-center font-secondary flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-accent" />
+            <Orbit className="w-3.5 h-3.5 text-[#c2410c]" />
             <span>{labels.showcase3dInstructions}</span>
           </p>
         )}
@@ -550,19 +550,16 @@ export function PortfolioInteractiveGrid({
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
-                {/* Status Badge with Live Pulsing Indicator */}
+                {/* Status Badge (calm solid indicator — no noisy ping spam across 22 cards) */}
                 <span
-                  className={`absolute top-3 left-3 text-[10px] uppercase tracking-widest font-secondary font-bold px-2.5 py-1 rounded-full shadow-md inline-flex items-center gap-1.5 ${
+                  className={`absolute top-3 left-3 text-[10px] uppercase tracking-widest font-secondary font-bold px-2.5 py-1 rounded-full shadow-sm inline-flex items-center gap-1.5 ${
                     isArchived
-                      ? 'bg-gray-200 text-gray-800'
+                      ? 'bg-stone-200 text-stone-800'
                       : 'bg-theme-1 text-secondary'
                   }`}
                 >
                   {!isArchived && (
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-secondary" />
-                    </span>
+                    <span className="inline-flex rounded-full h-1.5 w-1.5 bg-secondary" />
                   )}
                   <span>{isArchived ? labels.badgeArchived : labels.badgeLive}</span>
                 </span>

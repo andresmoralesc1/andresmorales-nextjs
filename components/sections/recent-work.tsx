@@ -33,7 +33,7 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     mobileImage: '/sites/mobile/kambelleh_v2.png',
     liveUrl: 'https://dash.andresmorales.com.co/login',
     demoUrl: 'https://dash.andresmorales.com.co/login',
-    demoBadge: '⚡ 1-Click Demo',
+    demoBadge: '1-Click Demo',
     caseStudySlug: 'kambelleh',
     tags: ['Next.js', 'PostgreSQL', 'Prisma', 'Multi-tenant'],
   },
@@ -75,7 +75,7 @@ export async function RecentWork() {
     locale === 'en'
       ? {
           mobileSuffix: 'Mobile',
-          demoBadge: '⚡ 1-Click Demo',
+          demoBadge: '1-Click Demo',
           openDemo: 'Open Demo',
           viewLive: 'View Live',
           caseLabel: 'Case',
@@ -84,7 +84,7 @@ export async function RecentWork() {
       : locale === 'pt'
       ? {
           mobileSuffix: 'Celular',
-          demoBadge: '⚡ Demo 1-Clique',
+          demoBadge: 'Demo 1-Clique',
           openDemo: 'Abrir Demo',
           viewLive: 'Ver no Ar',
           caseLabel: 'Caso',
@@ -92,7 +92,7 @@ export async function RecentWork() {
         }
       : {
           mobileSuffix: 'Móvil',
-          demoBadge: '⚡ Demo 1-Clic',
+          demoBadge: 'Demo 1-Clic',
           openDemo: 'Abrir Demo',
           viewLive: 'Ver en Vivo',
           caseLabel: 'Caso',
@@ -157,7 +157,7 @@ export async function RecentWork() {
                       {metric || r.liveBadge}
                     </span>
                     {proj.demoBadge && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-md animate-pulse">
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-secondary text-primary border border-white/15 shadow-sm">
                         {ui.demoBadge}
                       </span>
                     )}

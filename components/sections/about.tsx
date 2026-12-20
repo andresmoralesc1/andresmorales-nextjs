@@ -1,9 +1,8 @@
 import Image from 'next/image';
 import { wpImage } from '@/lib/theme';
-import { LazyParticles } from '@/components/lazy-particles';
 import { getCurrentDictionary, getCurrentLocale } from '@/lib/dictionary';
 import { Reveal } from '@/components/reveal';
-import { ShieldCheck, Zap, TrendingUp, CheckCircle2, Mail, Phone, LockKeyhole, Server, KeyRound } from 'lucide-react';
+import { Users, Zap, TrendingUp, CheckCircle2, Mail, Phone, LockKeyhole, Server, KeyRound } from 'lucide-react';
 import { SkillsBars } from '@/components/sections/skills.client';
 import { SocialIcon } from '@/components/social-icon';
 
@@ -24,11 +23,6 @@ export async function About({
 
   return (
     <section id="nosotros" className="section relative bg-theme-5 border-t border-theme-9/50 overflow-hidden">
-      {/* Background Particles behind About section */}
-      <div className="absolute inset-0 opacity-40 pointer-events-none">
-        <LazyParticles id="about-particles-canvas" variant="cream" />
-      </div>
-
       <Reveal className="container-page max-w-6xl relative z-10">
         <div className="text-center md:text-left mb-10 max-w-3xl">
           <p className="text-xs uppercase tracking-widest text-secondary mb-2 font-secondary font-bold">
@@ -44,10 +38,8 @@ export async function About({
 
         {/* Bento Grid: Portrait + Story + Value Pillars */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Col 1: Portrait with Effect & Quick Info (4 cols) */}
-          <div className="lg:col-span-4 bg-primary rounded-3xl p-6 sm:p-7 border border-theme-9 shadow-sm flex flex-col items-center justify-between text-center relative overflow-hidden group">
-            {/* Subtle glow circle behind image */}
-            <div className="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-accent/10 blur-2xl pointer-events-none" />
+          {/* Col 1: Portrait & Quick Info (4 cols) */}
+          <div className="lg:col-span-4 bg-primary rounded-3xl p-6 sm:p-7 border border-[#E2D8CE] shadow-xs flex flex-col items-center justify-between text-center relative overflow-hidden group">
 
             <div className="w-full flex flex-col items-center">
               {/* Circular portrait with thick orange border */}
@@ -175,21 +167,21 @@ export async function About({
               </div>
             </div>
 
-            {/* Pillar 2 */}
-            <div className="bg-primary rounded-2xl p-4.5 border border-theme-9 shadow-xs hover:border-theme-1/50 transition-all flex items-start gap-3.5 flex-1">
-              <div className="w-9 h-9 rounded-xl bg-theme-1/15 border border-theme-1/30 flex items-center justify-center shrink-0 text-accent">
-                <ShieldCheck className="w-4.5 h-4.5" />
+            {/* Pillar 2 — Direct Senior Engineering (avoids duplicating the Ownership block below) */}
+            <div className="bg-primary rounded-2xl p-4.5 border border-[#E2D8CE] shadow-xs hover:border-theme-1/50 transition-all flex items-start gap-3.5 flex-1">
+              <div className="w-9 h-9 rounded-xl bg-theme-1/15 border border-theme-1/30 flex items-center justify-center shrink-0 text-[#c2410c]">
+                <Users className="w-4.5 h-4.5" />
               </div>
               <div>
                 <h4 className="font-heading text-sm font-bold text-secondary mb-1">
-                  {locale === 'en' ? 'Zero Vendor Lock-in' : locale === 'pt' ? 'Zero Lock-in de Fornecedor' : 'Cero Vendor Lock-in (100% Tuyo)'}
+                  {locale === 'en' ? 'Direct Engineering, Zero Middlemen' : locale === 'pt' ? 'Engenharia Direta, Sem Intermediários' : 'Ingeniería Directa, Sin Intermediarios'}
                 </h4>
                 <p className="text-xs text-text leading-relaxed">
                   {locale === 'en'
-                    ? '100% intellectual property ownership. Code in your GitHub, PostgreSQL databases and Docker containers.'
+                    ? 'You work directly with the architect building your workflows and codebase. No account managers translating specs.'
                     : locale === 'pt'
-                    ? 'Propriedade intelectual 100% sua. Código no seu GitHub, PostgreSQL e containers Docker próprios.'
-                    : 'Eres dueño del 100% del código en GitHub, bases de datos PostgreSQL y despliegues en infraestructura propia.'}
+                    ? 'Você fala direto com quem projeta e programa sua arquitetura. Sem gerentes de conta traduzindo requisitos.'
+                    : 'Hablas directamente con quien diseña y programa tus flujos y tu código. Sin comerciales traduciendo requisitos.'}
                 </p>
               </div>
             </div>

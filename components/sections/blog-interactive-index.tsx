@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Search, X, Clock, ArrowRight, Sparkles, Terminal } from 'lucide-react';
+import { Search, X, Clock, ArrowRight, Bookmark, Terminal } from 'lucide-react';
 import { TrackLink } from '@/components/track';
 import type { BlogPostSummary } from '@/lib/blog';
 
@@ -266,7 +266,7 @@ export function BlogInteractiveIndex({
                 />
                 <div className="absolute top-4 left-4 flex items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-1 text-secondary text-[11px] font-secondary font-bold uppercase tracking-wider shadow-md">
-                    <Sparkles className="w-3 h-3" />
+                    <Bookmark className="w-3 h-3" />
                     {ui.featuredBadge}
                   </span>
                   {isDevlogPost(featuredPost) && (

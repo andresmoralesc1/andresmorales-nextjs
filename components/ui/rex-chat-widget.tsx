@@ -54,10 +54,10 @@ const I18N = {
     typing: 'autoRex está pensando...',
     quickPromptTitle: 'Acciones rápidas:',
     chips: [
-      { label: '⚡ Auditoría Web 360°', text: 'Quiero una auditoría gratuita de velocidad y UX para mi página web' },
-      { label: '🤖 Automatizar con n8n', text: '¿Cómo me ayuda Andrés a automatizar procesos con n8n e IA?' },
-      { label: '📅 Agendar llamada 30 min', text: 'Quiero agendar una llamada directa de 30 min con Andrés Morales' },
-      { label: '💬 Hablar con Andrés', text: 'Quiero hablar con un humano o directamente con Andrés Morales' },
+      { label: 'Auditoría Web 360°', text: 'Quiero una auditoría gratuita de velocidad y UX para mi página web' },
+      { label: 'Automatizar con n8n', text: '¿Cómo me ayuda Andrés a automatizar procesos con n8n e IA?' },
+      { label: 'Agendar llamada 30 min', text: 'Quiero agendar una llamada directa de 30 min con Andrés Morales' },
+      { label: 'Hablar con Andrés', text: 'Quiero hablar con un humano o directamente con Andrés Morales' },
     ],
     whatsappPrefill: '¡Hola Andrés! Estuve hablando con autoRex en tu web y quiero hablar directamente contigo sobre mi proyecto:',
     auditAction: 'Probar Auditoría en vivo',
@@ -77,10 +77,10 @@ const I18N = {
     typing: 'autoRex is thinking...',
     quickPromptTitle: 'Quick actions:',
     chips: [
-      { label: '⚡ 360° Web Audit', text: 'I want a free speed, UX, and AI audit for my website' },
-      { label: '🤖 Automate with n8n', text: 'How can Andrés help us automate workflows with n8n and AI?' },
-      { label: '📅 Book 30-min Call', text: 'I would like to book a 30-minute discovery call with Andrés' },
-      { label: '💬 Talk to Andrés', text: 'I would like to speak directly with Andrés Morales or a human' },
+      { label: '360° Web Audit', text: 'I want a free speed, UX, and AI audit for my website' },
+      { label: 'Automate with n8n', text: 'How can Andrés help us automate workflows with n8n and AI?' },
+      { label: 'Book 30-min Call', text: 'I would like to book a 30-minute discovery call with Andrés' },
+      { label: 'Talk to Andrés', text: 'I would like to speak directly with Andrés Morales or a human' },
     ],
     whatsappPrefill: 'Hello Andrés! I was chatting with autoRex on your website and would like to speak directly with you about my project:',
     auditAction: 'Try Live 360° Audit',
@@ -100,10 +100,10 @@ const I18N = {
     typing: 'autoRex está pensando...',
     quickPromptTitle: 'Ações rápidas:',
     chips: [
-      { label: '⚡ Auditoria Web 360°', text: 'Quero uma auditoria gratuita de velocidade e UX para meu site' },
-      { label: '🤖 Automatizar com n8n', text: 'Como o Andrés pode me ajudar a automatizar fluxos com n8n e WhatsApp?' },
-      { label: '📅 Agendar chamada 30 min', text: 'Gostaria de agendar uma reunião de 30 minutos com o Andrés' },
-      { label: '💬 Falar com o Andrés', text: 'Quero falar diretamente com o Andrés Morales ou um atendente humano' },
+      { label: 'Auditoria Web 360°', text: 'Quero uma auditoria gratuita de velocidade e UX para meu site' },
+      { label: 'Automatizar com n8n', text: 'Como o Andrés pode me ajudar a automatizar fluxos com n8n e WhatsApp?' },
+      { label: 'Agendar chamada 30 min', text: 'Gostaria de agendar uma reunião de 30 minutos com o Andrés' },
+      { label: 'Falar com o Andrés', text: 'Quero falar diretamente com o Andrés Morales ou um atendente humano' },
     ],
     whatsappPrefill: 'Olá Andrés! Estive conversando com o autoRex no seu site e gostaria de falar diretamente com você sobre o meu projeto:',
     auditAction: 'Testar Auditoria 360°',
@@ -258,7 +258,7 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
     return `https://wa.me/${ANDRES_WA_CLEAN}?text=${encodeURIComponent(text)}`;
   };
 
-  // Helper to parse basic bold text and URLs into interactive links
+  // Helper to parse bold text (**...**), /audit, and URLs into interactive links
   const renderFormattedText = (raw: string) => {
     const paragraphs = raw.split('\n\n');
     return paragraphs.map((para, pIdx) => {
@@ -266,41 +266,47 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
       return (
         <p key={pIdx} className={pIdx > 0 ? 'mt-2' : ''}>
           {lines.map((line, lIdx) => {
-            // Check for links, calendar, or audit mentions
-            const words = line.split(' ');
+            const segments = line.split(/(\*\*[^*]+\*\*)/g);
             return (
               <span key={lIdx} className="block">
-                {words.map((w, wIdx) => {
-                  if (w.startsWith('http://') || w.startsWith('https://')) {
+                {segments.map((seg, sIdx) => {
+                  if (seg.startsWith('**') && seg.endsWith('**')) {
                     return (
-                      <a
-                        key={wIdx}
-                        href={w}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#9a3412] underline font-semibold hover:text-[#c2410c] inline-flex items-center gap-0.5 mx-0.5"
-                      >
-                        {w.includes('calendar') ? '📅 Agendar llamada' : w.includes('wa.me') ? '💬 WhatsApp' : 'Ver enlace'}
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
+                      <strong key={sIdx} className="font-bold text-[#1E1810]">
+                        {seg.slice(2, -2)}
+                      </strong>
                     );
                   }
-                  if (w === '/audit' || w === '`/audit`') {
-                    return (
-                      <Link
-                        key={wIdx}
-                        href={`/${locale}/audit`}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-orange-100 text-[#9a3412] border border-orange-300 hover:bg-orange-200 font-semibold text-xs mx-0.5"
-                      >
-                        ⚡ /audit
-                      </Link>
-                    );
-                  }
-                  // Basic bold formatting for **word**
-                  if (w.startsWith('**') && w.endsWith('**')) {
-                    return <strong key={wIdx} className="font-bold text-white">{w.slice(2, -2)} </strong>;
-                  }
-                  return w + ' ';
+                  const words = seg.split(' ');
+                  return words.map((w, wIdx) => {
+                    const key = `${sIdx}-${wIdx}`;
+                    if (w.startsWith('http://') || w.startsWith('https://')) {
+                      return (
+                        <a
+                          key={key}
+                          href={w}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#9a3412] underline font-semibold hover:text-[#c2410c] inline-flex items-center gap-0.5 mx-0.5"
+                        >
+                          {w.includes('calendar') ? '📅 Agendar llamada' : w.includes('wa.me') ? '💬 WhatsApp' : 'Ver enlace'}
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      );
+                    }
+                    if (w === '/audit' || w === '`/audit`') {
+                      return (
+                        <Link
+                          key={key}
+                          href={`/${locale}/audit`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-orange-100 text-[#9a3412] border border-orange-300 hover:bg-orange-200 font-semibold text-xs mx-0.5"
+                        >
+                          ⚡ /audit
+                        </Link>
+                      );
+                    }
+                    return wIdx < words.length - 1 ? w + ' ' : w;
+                  });
                 })}
               </span>
             );
@@ -317,7 +323,7 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
         <div
           role="status"
           aria-live="polite"
-          className="hidden sm:block fixed bottom-36 right-6 max-w-xs bg-white border border-[#1E1810]/12 shadow-[0_15px_35px_-5px_rgba(30,24,16,0.15)] ring-1 ring-[#1E1810]/5 text-[#1E1810] rounded-2xl p-3.5 animate-in fade-in slide-in-from-bottom-2 duration-300 z-50"
+          className="hidden sm:block fixed bottom-32 right-5 max-w-xs bg-white border border-[#1E1810]/12 shadow-[0_15px_35px_-5px_rgba(30,24,16,0.15)] ring-1 ring-[#1E1810]/5 text-[#1E1810] rounded-2xl p-3.5 animate-in fade-in slide-in-from-bottom-2 duration-300 z-50"
         >
           <div className="flex items-start justify-between gap-2.5">
             <div className="flex-1 text-xs leading-relaxed text-[#1E1810]">
@@ -361,8 +367,8 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
       )}
 
       {/* ── Floating Button Trigger ── */}
-      {/* Positioned at bottom-20 on mobile to clear StickyMobileCTA, and bottom-4 on tablet/desktop */}
-      <div className="fixed bottom-20 sm:bottom-4 right-3 sm:right-5 z-40">
+      {/* Positioned at bottom-[84px] on mobile to clear StickyMobileCTA, and bottom-5 on tablet/desktop */}
+      <div className="fixed bottom-[84px] sm:bottom-5 right-3 sm:right-5 z-40">
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
@@ -375,10 +381,10 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
             </div>
           ) : (
             <div className="relative flex items-center justify-center">
-              <RexAvatar size="2xl" animate={true} emotion={emotion} />
+              <RexAvatar size="compact" animate={true} emotion={emotion} />
               {/* Sleek message badge on Rex */}
-              <div className="absolute top-1 right-2 w-6 h-6 rounded-full bg-[#f96e03] border-2 border-[#F8F5F4] text-white flex items-center justify-center shadow-lg group-hover:scale-115 transition-transform">
-                <MessageSquare className="w-3 h-3 fill-current" />
+              <div className="absolute -top-0.5 -right-0.5 sm:top-0.5 sm:right-0.5 w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-[#f96e03] border-2 border-[#F8F5F4] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                <MessageSquare className="w-2 h-2 sm:w-3 sm:h-3 fill-current" />
               </div>
             </div>
           )}
@@ -391,7 +397,7 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
           role="dialog"
           aria-modal="true"
           aria-label={t.title}
-          className="fixed bottom-20 sm:bottom-24 right-2 sm:right-6 w-[calc(100vw-1rem)] sm:w-[395px] h-[585px] max-h-[calc(100dvh-6rem)] bg-[#F8F5F4]/94 backdrop-blur-2xl border border-white/80 shadow-[0_25px_60px_-15px_rgba(30,24,16,0.22)] ring-1 ring-[#1E1810]/8 rounded-3xl flex flex-col overflow-hidden z-50 text-[#1E1810] animate-in fade-in slide-in-from-bottom-4 duration-300"
+          className="fixed bottom-[84px] sm:bottom-24 right-2 sm:right-6 w-[calc(100vw-1rem)] sm:w-[395px] h-[585px] max-h-[calc(100dvh-6.5rem)] bg-[#F8F5F4]/94 backdrop-blur-2xl border border-white/80 shadow-[0_25px_60px_-15px_rgba(30,24,16,0.22)] ring-1 ring-[#1E1810]/8 rounded-3xl flex flex-col overflow-hidden z-[70] text-[#1E1810] animate-in fade-in slide-in-from-bottom-4 duration-300 motion-reduce:transition-none"
           style={{
             backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='12' cy='12' r='1.1' fill='%23f96e03' fill-opacity='0.16'/></svg>")`,
             backgroundRepeat: 'repeat',
@@ -499,9 +505,9 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
             {isLoading && (
               <div className="flex items-center gap-2 text-xs text-[#575250]">
                 <div className="px-3.5 py-2.5 rounded-2xl bg-white/95 border border-[#1E1810]/8 flex items-center gap-1.5 shadow-xs">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#f96e03] animate-bounce" />
-                  <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-bounce [animation-delay:0.2s]" />
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#f96e03] animate-bounce [animation-delay:0.4s]" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#f96e03] animate-pulse motion-reduce:animate-none" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse [animation-delay:0.2s] motion-reduce:animate-none" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#f96e03] animate-pulse [animation-delay:0.4s] motion-reduce:animate-none" />
                   <span className="text-[11px] text-[#575250] ml-1.5 font-medium">{t.typing}</span>
                 </div>
               </div>
@@ -543,8 +549,20 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
                   <button
                     key={idx}
                     onClick={() => {
-                      if (chip.text.toLowerCase().includes('agendar') || chip.label.includes('Agendar')) {
+                      const lowerText = chip.text.toLowerCase();
+                      const lowerLabel = chip.label.toLowerCase();
+                      if (
+                        lowerText.includes('agendar') ||
+                        lowerLabel.includes('agendar') ||
+                        lowerLabel.includes('book 30-min')
+                      ) {
                         setShowCalendar(true);
+                        const calPrompt =
+                          locale === 'en'
+                            ? 'Here is live availability from Google Calendar. Pick a day and time to book your 30-min call:'
+                            : locale === 'pt'
+                            ? 'Aqui está a disponibilidade em tempo real do Google Calendar. Escolha dia e horário para sua chamada de 30 min:'
+                            : 'Aquí tienes la disponibilidad en tiempo real de Google Calendar. Elige día y hora para tu sesión de 30 min:';
                         setMessages((prev) => [
                           ...prev,
                           {
@@ -556,7 +574,7 @@ export function RexChatWidget({ locale = 'es' }: RexChatWidgetProps) {
                           {
                             id: `rex-${Date.now() + 1}`,
                             role: 'rex',
-                            text: '¡Excelente! Aquí tienes la disponibilidad en tiempo real de Google Calendar. Elige tu día y hora para bloquear tu sesión de 30 min:',
+                            text: calPrompt,
                             time: formatTime(),
                           },
                         ]);

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Gauge, ArrowRight, Sparkles } from 'lucide-react';
+import { Gauge, ArrowRight } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
 
 interface Props {
@@ -28,39 +28,33 @@ export function SpeedAuditTeaser({ locale = 'es', t }: Props) {
   return (
     <section id="speed-audit" className="relative z-20 -mt-8 sm:-mt-12 mb-16 sm:mb-20 scroll-mt-24">
       <div className="container-page">
-        {/* Glossy Transparent Glass Container */}
-        <div className="relative overflow-hidden rounded-3xl bg-white/60 backdrop-blur-xl border border-white/80 p-6 sm:p-10 md:p-12 shadow-[0_12px_40px_rgba(30,24,16,0.06)] text-[#1E1810]">
-          {/* Top reflection line */}
-          <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none" />
+        <div className="relative overflow-hidden rounded-3xl bg-primary border border-[#E2D8CE] p-6 sm:p-10 md:p-12 shadow-[0_14px_36px_-14px_rgba(30,24,16,0.10)] text-secondary">
+          {/* Crisp editorial hairline accent */}
+          <div className="absolute inset-x-0 top-0 h-1 bg-theme-1" aria-hidden="true" />
 
-          {/* Ambient subtle warm & blue glass glows */}
-          <div className="absolute -top-16 -right-16 w-80 h-80 bg-[#f96e03]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 left-1/3 w-80 h-80 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
             {/* Left Column: Copy & Value Proposition */}
-            <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs uppercase tracking-widest text-secondary font-secondary font-bold">
+            <div className="lg:col-span-7 space-y-3.5">
+              <p className="text-xs uppercase tracking-widest text-[#c2410c] font-secondary font-bold">
                 {t.badge}
               </p>
 
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E1810] leading-tight font-heading">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-secondary leading-tight font-heading">
                 {t.teaserTitle}
               </h2>
 
-              <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-text leading-relaxed max-w-2xl">
                 {t.teaserDesc}
               </p>
             </div>
 
-            {/* Right Column: Glossy Interactive Audit Input Card */}
+            {/* Right Column: Clean Editorial Audit Form */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-white/80 border border-white/95 p-5 sm:p-6 backdrop-blur-md shadow-[0_8px_24px_rgba(30,24,16,0.04)]">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#c2410c] mb-1.5 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
+              <div className="rounded-2xl bg-[#FAF7F2] border border-[#E2D8CE] p-5 sm:p-6">
+                <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#c2410c] mb-1.5">
                   {t.inputLabel}
                 </p>
-                <p className="text-sm text-stone-800 mb-3.5 font-semibold">
+                <p className="text-sm text-secondary mb-3.5 font-semibold">
                   {t.inputPrompt}
                 </p>
 
@@ -76,14 +70,14 @@ export function SpeedAuditTeaser({ locale = 'es', t }: Props) {
                       autoCorrect="off"
                       spellCheck="false"
                       required
-                      className="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-200/90 text-stone-900 placeholder:text-stone-400 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#f96e03] focus:border-transparent shadow-inner transition-all"
+                      className="w-full px-4 py-3.5 min-h-[46px] rounded-xl bg-primary border border-[#D8CEC3] text-secondary placeholder:text-text/60 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-theme-1 focus:border-theme-1 transition-all"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting || !url.trim()}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl bg-[#f96e03] hover:bg-[#ff5100] text-[#1E1810] font-secondary font-bold text-sm transition-all shadow-md shadow-[#f96e03]/25 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl bg-theme-1 hover:bg-theme-2 text-secondary font-secondary font-bold text-sm transition-colors shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Gauge className="w-4 h-4" />
                     <span>{isSubmitting ? t.btnScanning : t.btnSubmit}</span>
@@ -91,7 +85,7 @@ export function SpeedAuditTeaser({ locale = 'es', t }: Props) {
                   </button>
                 </form>
 
-                <p className="text-[11px] text-stone-500 text-center mt-3">
+                <p className="text-[11px] text-text text-center mt-3">
                   {t.trustNote}
                 </p>
               </div>

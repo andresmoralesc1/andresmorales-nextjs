@@ -5,7 +5,7 @@ import { CALENDAR_BOOKING_URL } from '@/lib/constants';
 import { SocialRow } from '@/components/social';
 import { TrackLink } from '@/components/track';
 import { Reveal } from '@/components/reveal';
-import { Calendar, ArrowUpRight, FileText } from 'lucide-react';
+import { Calendar, ArrowUpRight, FileText, Clock } from 'lucide-react';
 
 // "Let's talk" section of the home page — server component.
 // Reads dictionary via `x-locale` header set by middleware. Renders a
@@ -70,14 +70,14 @@ export async function HomeContact() {
               </div>
 
               {/* Trust statement */}
-              <div className="pt-4 border-t border-theme-9/60 text-xs font-mono text-text">
-                <span className="text-[#c2410c] font-bold">⚡ </span>
+              <div className="pt-4 border-t border-theme-9/60 text-xs font-mono text-text flex items-start gap-2">
+                <Clock className="w-3.5 h-3.5 text-[#c2410c] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
                   {locale === 'en'
-                    ? '30 min · Technical scoping with our engineering team · No sales pressure'
+                    ? '30 min · Direct technical scoping · No sales pressure'
                     : locale === 'pt'
-                    ? '30 min · Diagnóstico técnico direto com nossa equipe · Sem vendas forçadas'
-                    : '30 min · Diagnóstico técnico directo con nuestro equipo · Sin presión de venta'}
+                    ? '30 min · Diagnóstico técnico direto · Sem vendas forçadas'
+                    : '30 min · Diagnóstico técnico directo · Sin presión comercial'}
                 </span>
               </div>
             </div>

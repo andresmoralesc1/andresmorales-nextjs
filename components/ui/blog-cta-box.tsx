@@ -37,15 +37,13 @@ export function BlogCtaBox({ lang }: BlogCtaBoxProps) {
   const briefHref = lang === 'en' ? '/brief-web' : `/${lang}/brief-web`;
 
   return (
-    <section className="my-14 relative overflow-hidden rounded-2xl border border-[#2d261f] bg-gradient-to-br from-[#1E1810] via-[#1a1510] to-[#120f0c] p-6 sm:p-8 md:p-10 shadow-xl">
-      {/* Subtle warm radial glow */}
-      <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#f96e03]/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+    <section className="my-14 relative overflow-hidden rounded-2xl border border-[#2d261f] bg-[#1E1810] p-6 sm:p-8 md:p-10 shadow-lg">
+      {/* Crisp left brand accent */}
+      <div className="absolute inset-y-0 left-0 w-1.5 bg-theme-1" aria-hidden="true" />
 
       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-7">
         <div className="max-w-xl space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase bg-[#f96e03]/15 text-[#ff9340] border border-[#f96e03]/30">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#f96e03] animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold tracking-wider uppercase bg-white/10 text-[#ff9340] border border-white/10">
             {content.badge}
           </span>
           <h2 className="font-heading text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug">
