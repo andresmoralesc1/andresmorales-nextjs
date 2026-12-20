@@ -490,7 +490,7 @@ const PORTFOLIO_FAQS: Record<
     {
       question: '¿Qué tipo de proyectos y automatizaciones desarrollas?',
       answer:
-        'Diseño y construyo soluciones digitales de alto impacto: desde plataformas web y aplicaciones SaaS en Next.js 16 y PostgreSQL, hasta arquitecturas de automatización con n8n, Make y agentes de IA autónomos que eliminan tareas operativas manuales en e-commerce, logística y servicios.',
+        'Construyo plataformas web y aplicaciones SaaS en Next.js 16 y PostgreSQL, además de agentes de IA autónomos con Claude, Antigravity y código propio (apoyados en n8n o Make cuando conviene) para eliminar trabajo manual en e-commerce, logística y servicios.',
     },
     {
       question: '¿Cuánto tiempo toma implementar un flujo de automatización o una web app?',
@@ -517,7 +517,7 @@ const PORTFOLIO_FAQS: Record<
     {
       question: 'What kind of systems and automations do you build?',
       answer:
-        'I build full-stack web platforms and SaaS on Next.js 16 + PostgreSQL, alongside autonomous automation architectures using n8n, Make, and custom AI agents that eliminate operational bottlenecks in e-commerce, logistics, and private business workflows.',
+        'I build full-stack web platforms and SaaS on Next.js 16 + PostgreSQL, alongside custom AI agents powered by Claude, Antigravity, and production TypeScript/Python pipelines (with n8n or Make where a visual flow makes sense).',
     },
     {
       question: 'How long does implementation take?',
@@ -544,7 +544,7 @@ const PORTFOLIO_FAQS: Record<
     {
       question: 'Que tipos de projetos e automações você desenvolve?',
       answer:
-        'Desenvolvo plataformas web completas e SaaS em Next.js 16 e PostgreSQL, além de arquiteturas de automação com n8n, Make e agentes de IA que eliminam tarefas repetitivas em e-commerce e operações empresariais.',
+        'Desenvolvo plataformas web completas e SaaS em Next.js 16 e PostgreSQL, além de agentes de IA sob medida com Claude, Antigravity e código próprio (complementados com n8n ou Make quando faz sentido).',
     },
     {
       question: 'Quanto tempo leva a implementação?',
@@ -843,7 +843,7 @@ export default async function PortfolioPage() {
                       {lang === 'en' ? 'Automate with AI' : lang === 'pt' ? 'Automatizar com IA' : 'Automatizar con IA'}
                     </div>
                     <p className="text-[11px] text-text mt-0.5 leading-snug">
-                      {lang === 'en' ? 'n8n workflows, agents & zero manual tasks.' : lang === 'pt' ? 'Workflows n8n, agentes e zero tarefas manuais.' : 'Workflows n8n, agentes y cero tareas manuales.'}
+                      {lang === 'en' ? 'Claude & Antigravity agents, APIs & zero manual tasks.' : lang === 'pt' ? 'Agentes com Claude, Antigravity e zero tarefas manuais.' : 'Agentes con Claude, Antigravity y código propio.'}
                     </p>
                   </div>
                 </div>
@@ -1476,16 +1476,16 @@ export default async function PortfolioPage() {
                 href: lang === 'en' ? '/services/ai-automation' : `/${lang}/services/ai-automation`,
                 title:
                   lang === 'en'
-                    ? 'AI Automation & n8n Workflows'
+                    ? 'AI Agents & Automation'
                     : lang === 'pt'
-                    ? 'Automação com IA e Workflows n8n'
-                    : 'Automatización con IA y n8n',
+                    ? 'Agentes de IA e Automação'
+                    : 'Agentes de IA y Automatización',
                 sub:
                   lang === 'en'
-                    ? 'WhatsApp bots, CRM/ERP sync & AI agents'
+                    ? 'Claude, Antigravity, WhatsApp & CRM/ERP sync'
                     : lang === 'pt'
-                    ? 'Bots WhatsApp, sync CRM/ERP e agentes IA'
-                    : 'Bots WhatsApp, sync CRM/ERP y agentes IA',
+                    ? 'Claude, Antigravity, WhatsApp e sync CRM/ERP'
+                    : 'Claude, Antigravity, WhatsApp y sync CRM/ERP',
               },
               {
                 href: lang === 'en' ? '/services/web-development' : `/${lang}/services/web-development`,

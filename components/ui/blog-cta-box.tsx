@@ -10,7 +10,7 @@ export function BlogCtaBox({ lang }: BlogCtaBoxProps) {
     es: {
       badge: 'CONSULTORÍA & ARQUITECTURA',
       title: '¿Quieres automatizar tu operación o acelerar tu producto digital?',
-      desc: 'Diseñamos pipelines con IA y n8n, apps full-stack en Next.js y servidores blindados en producción. Hablemos de números y arquitectura.',
+      desc: 'Diseñamos agentes de IA con Claude y Antigravity, apps full-stack en Next.js y servidores Linux en producción. Hablemos de números y arquitectura.',
       cta: 'Agendar llamada técnica de 30 min gratis',
       portfolioBtn: 'Explorar 32+ proyectos en vivo',
       briefBtn: 'Enviar brief rápido',
@@ -18,7 +18,7 @@ export function BlogCtaBox({ lang }: BlogCtaBoxProps) {
     en: {
       badge: 'CONSULTING & ARCHITECTURE',
       title: 'Need to automate operations or ship a production web platform?',
-      desc: 'We architect n8n & AI pipelines, full-stack Next.js platforms, and hardened Linux infrastructure. Let’s talk architecture and measurable ROI.',
+      desc: 'We build custom AI agents with Claude and Antigravity, full-stack Next.js platforms, and hardened Linux infrastructure. Let’s talk architecture and real ROI.',
       cta: 'Book a free 30-min architecture call',
       portfolioBtn: 'Explore 32+ live projects',
       briefBtn: 'Send a quick brief',
@@ -26,7 +26,7 @@ export function BlogCtaBox({ lang }: BlogCtaBoxProps) {
     pt: {
       badge: 'CONSULTORIA & ARQUITETURA',
       title: 'Quer automatizar sua operação ou acelerar sua plataforma digital?',
-      desc: 'Construímos pipelines com IA e n8n, apps full-stack em Next.js e infraestrutura Linux segura com foco em ROI real.',
+      desc: 'Construímos agentes de IA com Claude e Antigravity, apps full-stack em Next.js e infraestrutura Linux segura com foco em ROI real.',
       cta: 'Agendar reunião técnica de 30 min grátis',
       portfolioBtn: 'Explorar 32+ projetos no ar',
       briefBtn: 'Enviar briefing rápido',

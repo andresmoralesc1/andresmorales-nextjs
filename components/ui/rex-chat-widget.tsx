@@ -46,7 +46,7 @@ const I18N = {
     subtitle: 'Andrés Morales · Web & AI Architect',
     bubbleGreeting: '¡Hola! Soy autoRex. ¿Hablamos de automatizar tu negocio o auditar tu página web?',
     welcome:
-      '¡Hola! Soy autoRex, el asistente virtual de Andrés Morales. Diseñamos sitios web de alto rendimiento y automatizamos flujos de trabajo inteligentes con n8n e IA.\n\n¿En qué tipo de proyecto digital te gustaría enfocarte hoy?',
+      '¡Hola! Soy autoRex, el asistente virtual de Andrés Morales. Desarrollamos apps web en Next.js y agentes de IA a medida con Claude y Antigravity.\n\n¿En qué tipo de proyecto te gustaría enfocarte hoy?',
     inputPlaceholder: 'Pregúntale a autoRex sobre tu proyecto...',
     send: 'Enviar',
     whatsappButton: 'Continuar en WhatsApp',
@@ -55,7 +55,7 @@ const I18N = {
     quickPromptTitle: 'Acciones rápidas:',
     chips: [
       { label: 'Auditoría Web 360°', text: 'Quiero una auditoría gratuita de velocidad y UX para mi página web' },
-      { label: 'Automatizar con n8n', text: '¿Cómo me ayuda Andrés a automatizar procesos con n8n e IA?' },
+      { label: 'Agentes de IA', text: '¿Cómo me ayuda Andrés a automatizar procesos con Claude y agentes de IA?' },
       { label: 'Agendar llamada 30 min', text: 'Quiero agendar una llamada directa de 30 min con Andrés Morales' },
       { label: 'Hablar con Andrés', text: 'Quiero hablar con un humano o directamente con Andrés Morales' },
     ],
@@ -69,7 +69,7 @@ const I18N = {
     subtitle: 'Andrés Morales · Web & AI Architect',
     bubbleGreeting: "Hi! I'm autoRex. Want to automate your business workflows or audit your website?",
     welcome:
-      "Hi! I'm autoRex, Andrés Morales' AI assistant. We build high-performance websites and automate business workflows with n8n and AI.\n\nWhat kind of digital project are you looking to build?",
+      "Hi! I'm autoRex, Andrés Morales' AI assistant. We build Next.js web software and custom AI agents with Claude and Antigravity.\n\nWhat kind of project are you looking to build?",
     inputPlaceholder: 'Ask autoRex about your project...',
     send: 'Send',
     whatsappButton: 'Continue on WhatsApp',
@@ -78,7 +78,7 @@ const I18N = {
     quickPromptTitle: 'Quick actions:',
     chips: [
       { label: '360° Web Audit', text: 'I want a free speed, UX, and AI audit for my website' },
-      { label: 'Automate with n8n', text: 'How can Andrés help us automate workflows with n8n and AI?' },
+      { label: 'Custom AI Agents', text: 'How can Andrés help us automate workflows with Claude and custom AI agents?' },
       { label: 'Book 30-min Call', text: 'I would like to book a 30-minute discovery call with Andrés' },
       { label: 'Talk to Andrés', text: 'I would like to speak directly with Andrés Morales or a human' },
     ],
@@ -92,7 +92,7 @@ const I18N = {
     subtitle: 'Andrés Morales · Web & AI Architect',
     bubbleGreeting: 'Olá! Sou o autoRex. Quer automatizar seu negócio ou auditar seu site?',
     welcome:
-      'Olá! Sou o autoRex, assistente virtual do Andrés Morales. Desenvolvemos sites de alta performance e automatizamos fluxos inteligentes com n8n e IA.\n\nEm qual projeto digital você gostaria de focar hoje?',
+      'Olá! Sou o autoRex, assistente virtual do Andrés Morales. Desenvolvemos apps web em Next.js e agentes de IA sob medida com Claude e Antigravity.\n\nEm qual projeto você gostaria de focar hoje?',
     inputPlaceholder: 'Pergunte ao autoRex sobre seu projeto...',
     send: 'Enviar',
     whatsappButton: 'Continuar no WhatsApp',
@@ -101,7 +101,7 @@ const I18N = {
     quickPromptTitle: 'Ações rápidas:',
     chips: [
       { label: 'Auditoria Web 360°', text: 'Quero uma auditoria gratuita de velocidade e UX para meu site' },
-      { label: 'Automatizar com n8n', text: 'Como o Andrés pode me ajudar a automatizar fluxos com n8n e WhatsApp?' },
+      { label: 'Agentes de IA', text: 'Como o Andrés pode me ajudar a automatizar processos com Claude e agentes de IA?' },
       { label: 'Agendar chamada 30 min', text: 'Gostaria de agendar uma reunião de 30 minutos com o Andrés' },
       { label: 'Falar com o Andrés', text: 'Quero falar diretamente com o Andrés Morales ou um atendente humano' },
     ],

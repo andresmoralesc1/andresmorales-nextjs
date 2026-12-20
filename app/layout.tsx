@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: '%s — Andrés Morales',
   },
   description:
-    'I help companies automate their operations with AI. I design and ship n8n workflows, AI agents, and internal tools that replace manual work — so your team can focus on growth, not busywork.',
+    'We build custom Next.js web software and autonomous AI agents powered by Claude and Antigravity, plus targeted n8n integrations when visual workflows fit.',
   // Google Search Console verification. After verifying your domain at
   // https://search.google.com/search-console/, GSC gives you a meta tag
   // value like "abc123xyz...". Paste it into NEXT_PUBLIC_GSC_VERIFICATION
@@ -165,9 +165,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       businessDesc:
         'AI automation and systems engineering studio led by Andrés Morales alongside a multidisciplinary technical team. Engagements typically run $2,000 – $50,000+ USD.',
       catalogName: 'Services',
-      aiName: 'AI Automation & n8n Agents',
+      aiName: 'AI Agents & Automation (Claude & Antigravity)',
       aiDesc:
-        'End-to-end workflow automation with n8n, Make, and custom code. Lead nurturing, CRM sync, ERP integrations, and production AI agents.',
+        'Custom AI agents built with Claude, Antigravity, and production TypeScript/Python, wired into WhatsApp, CRMs, ERPs, and n8n when needed.',
       uiuxName: 'UI/UX Design',
       uiuxDesc:
         'Product design for SaaS dashboards, e-commerce storefronts, and internal tools. Wireframes, prototypes, and design systems in Figma.',
@@ -180,9 +180,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       businessDesc:
         'Estudio de automatización con IA e ingeniería de software liderado por Andrés Morales en Colombia para empresas en LATAM y EE. UU.',
       catalogName: 'Servicios',
-      aiName: 'Automatización con IA y Agentes n8n',
+      aiName: 'Agentes de IA y Automatización (Claude y Antigravity)',
       aiDesc:
-        'Flujos de automatización de punta a punta con n8n, Make, agentes de IA, WhatsApp Business API y sincronización de CRM/ERP.',
+        'Agentes de IA a medida con Claude, Antigravity y código propio conectados a WhatsApp, CRM y ERP, apoyados con n8n cuando aplica.',
       uiuxName: 'Diseño UI/UX para SaaS y E-commerce',
       uiuxDesc:
         'Diseño de producto digital, dashboards SaaS, tiendas e-commerce y sistemas de diseño en Figma enfocados en conversión.',
@@ -195,9 +195,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       businessDesc:
         'Estúdio de automação com IA e engenharia de software liderado por Andrés Morales para empresas no Brasil, LATAM e EUA.',
       catalogName: 'Serviços',
-      aiName: 'Automação com IA e Agentes n8n',
+      aiName: 'Agentes de IA e Automação (Claude e Antigravity)',
       aiDesc:
-        'Fluxos de automação ponta a ponta com n8n, Make, agentes de IA, WhatsApp API e integração de CRM/ERP.',
+        'Agentes de IA sob medida com Claude, Antigravity e código próprio integrados a WhatsApp, CRM e ERP, com n8n quando necessário.',
       uiuxName: 'Design UI/UX para SaaS e E-commerce',
       uiuxDesc:
         'Design de produto digital, dashboards SaaS, lojas e-commerce e design systems no Figma focados em conversão.',
@@ -231,12 +231,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           'https://www.facebook.com/andresmoralesautomation/',
         ],
         knowsAbout: [
-          'AI Automation',
-          'n8n',
+          'Claude',
+          'Antigravity',
           'AI Agents',
+          'AI Automation',
           'Next.js',
           'Web Development',
           'UI/UX Design',
+          'n8n',
         ],
         knowsLanguage: ['es', 'en', 'pt-BR'],
       },

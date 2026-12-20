@@ -333,8 +333,8 @@ export async function About({
                     {locale === 'en'
                       ? 'All code, workflows, Docker configs and documentation live inside your repositories. Complete autonomy without vendor dependency.'
                       : locale === 'pt'
-                      ? 'Todo o código, automações em n8n e documentação técnica são seus. Total autonomia e independência tecnológica.'
-                      : 'Todo el código vive en tu GitHub, tus servidores y JSONs portables. Cero retención forzosa: independencia total para tu equipo.'}
+                      ? 'Todo o código, agentes de IA e documentação técnica são seus. Total autonomia e independência tecnológica.'
+                      : 'Todo el código vive en tu GitHub, tus servidores y repositorios portables. Independencia total para tu equipo.'}
                   </p>
                 </div>
               </div>

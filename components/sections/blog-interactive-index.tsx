@@ -78,13 +78,13 @@ export function BlogInteractiveIndex({
     lang === 'en'
       ? {
           all: 'All',
-          ai: 'AI & n8n',
+          ai: 'AI & Agents',
           web: 'Next.js & UI/UX',
           devops: 'DevOps & Security',
           devlog: 'DevLogs',
           featuredBadge: 'Latest Article',
           readMore: 'Read article',
-          searchPlaceholder: 'Search articles, n8n, Next.js, DevOps...',
+          searchPlaceholder: 'Search articles, Claude, Next.js, DevOps...',
           searchAria: 'Search blog articles',
           clearSearch: 'Clear search',
           showing: (n: number, total: number) => `Showing ${n} of ${total} notes`,
@@ -96,13 +96,13 @@ export function BlogInteractiveIndex({
       : lang === 'pt'
       ? {
           all: 'Todos',
-          ai: 'IA & n8n',
+          ai: 'IA & Agentes',
           web: 'Next.js & UI/UX',
           devops: 'DevOps & Segurança',
           devlog: 'DevLogs',
           featuredBadge: 'Artigo Recente',
           readMore: 'Ler artigo',
-          searchPlaceholder: 'Buscar artigos, n8n, Next.js, DevOps...',
+          searchPlaceholder: 'Buscar artigos, Claude, Next.js, DevOps...',
           searchAria: 'Buscar artigos do blog',
           clearSearch: 'Limpar busca',
           showing: (n: number, total: number) => `Mostrando ${n} de ${total} notas`,
@@ -113,13 +113,13 @@ export function BlogInteractiveIndex({
         }
       : {
           all: 'Todos',
-          ai: 'IA & n8n',
+          ai: 'IA & Agentes',
           web: 'Next.js & UI/UX',
           devops: 'DevOps & Seguridad',
           devlog: 'DevLogs',
           featuredBadge: 'Artículo Destacado',
           readMore: 'Leer artículo',
-          searchPlaceholder: 'Buscar artículos, n8n, Next.js, DevOps...',
+          searchPlaceholder: 'Buscar artículos, Claude, Next.js, DevOps...',
           searchAria: 'Buscar artículos del blog',
           clearSearch: 'Limpiar búsqueda',
           showing: (n: number, total: number) => `Mostrando ${n} de ${total} notas`,

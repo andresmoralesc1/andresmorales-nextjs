@@ -24,16 +24,16 @@ export function SkillsBars({
   dict: SkillsDict;
 }) {
   const SKILLS: Array<{ key: keyof SkillsDict; percent: number }> = [
-    { key: 'n8n', percent: 95 },
-    { key: 'aiAgents', percent: 92 },
-    { key: 'llmApis', percent: 90 },
-    { key: 'make', percent: 85 },
-    { key: 'nextReact', percent: 88 },
-    { key: 'typescript', percent: 86 },
-    { key: 'vercelCloudflare', percent: 82 },
-    { key: 'postgresPrisma', percent: 80 },
-    { key: 'python', percent: 78 },
-    { key: 'dockerInfra', percent: 76 },
+    { key: 'llmApis', percent: 96 },
+    { key: 'aiAgents', percent: 94 },
+    { key: 'nextReact', percent: 92 },
+    { key: 'typescript', percent: 90 },
+    { key: 'postgresPrisma', percent: 86 },
+    { key: 'vercelCloudflare', percent: 84 },
+    { key: 'dockerInfra', percent: 82 },
+    { key: 'python', percent: 80 },
+    { key: 'n8n', percent: 78 },
+    { key: 'make', percent: 72 },
   ];
 
   const [inView, setInView] = useState(false);

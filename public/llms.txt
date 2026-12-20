@@ -1,6 +1,6 @@
 # Andrés Morales — AI Automation & Next.js Systems Studio
 
-> AI automation consultant and full-stack engineering studio helping B2B companies across LATAM, the US, and Brazil automate operations with n8n workflows, production AI agents, and custom Next.js + PostgreSQL platforms.
+> AI engineering and full-stack software studio helping B2B companies across LATAM, the US, and Brazil ship custom Next.js + PostgreSQL platforms and autonomous AI agents powered by Claude and Antigravity (plus n8n/Make where visual orchestration fits).
 >
 > Site: [andresmorales.com.co](https://andresmorales.com.co)
 > Portfolio: [andresmorales.com.co/portfolio](https://andresmorales.com.co/portfolio)
@@ -20,9 +20,9 @@ Andrés Morales leads an AI automation and systems engineering studio in Colombi
 
 ## Core Services
 
-### 1. AI Automation & n8n Agents
+### 1. AI Agents & Custom Automation (Claude & Antigravity)
 - URL: [andresmorales.com.co/services/ai-automation](https://andresmorales.com.co/services/ai-automation) (ES: `/es/services/ai-automation`, PT: `/pt/services/ai-automation`)
-- Production n8n and Make workflows, WhatsApp Business API AI agents, ERP/CRM two-way sync, voice/photo extraction via OpenAI & Anthropic, automated reporting, and omnichannel publishing.
+- Custom AI agents built with Claude, Antigravity, OpenAI, and production TypeScript/Python, wired into WhatsApp Business API, CRMs, ERPs, and databases (complemented by n8n/Make when a visual workflow makes sense).
 - Typical delivery: 1–2 weeks. Average impact: +70% reduction in repetitive operational hours ($1,000–$3,500 USD/month saved).
 
 ### 2. Full-Stack Web Development (Next.js & PostgreSQL)

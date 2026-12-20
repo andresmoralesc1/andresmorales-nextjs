@@ -24,23 +24,23 @@ export async function Hero() {
       ? [
           { title: 'E-commerce & Stores', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
           { title: 'Web Development & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
-          { title: 'Artificial Intelligence', apps: ['Claude', 'OpenAI', 'Gemini'] },
-          { title: 'Automation & Workflows', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+          { title: 'Artificial Intelligence', apps: ['Claude', 'Antigravity', 'OpenAI', 'Gemini'] },
+          { title: 'Agents & Integrations', apps: ['WhatsApp', 'APIs', 'n8n', 'Instagram'] },
           { title: 'Data & Outcomes', apps: ['Excel', 'Google', 'Notion'] },
         ]
       : locale === 'pt'
       ? [
           { title: 'E-commerce & Lojas', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
           { title: 'Desenvolvimento Web & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
-          { title: 'Inteligência Artificial', apps: ['Claude', 'OpenAI', 'Gemini'] },
-          { title: 'Automação & Fluxos', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+          { title: 'Inteligência Artificial', apps: ['Claude', 'Antigravity', 'OpenAI', 'Gemini'] },
+          { title: 'Agentes & Integrações', apps: ['WhatsApp', 'APIs', 'n8n', 'Instagram'] },
           { title: 'Dados & Resultados', apps: ['Excel', 'Google', 'Notion'] },
         ]
       : [
           { title: 'E-commerce & Tiendas', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
           { title: 'Desarrollo Web & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
-          { title: 'Inteligencia Artificial', apps: ['Claude', 'OpenAI', 'Gemini'] },
-          { title: 'Automatización & Flujos', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+          { title: 'Inteligencia Artificial', apps: ['Claude', 'Antigravity', 'OpenAI', 'Gemini'] },
+          { title: 'Agentes & Integraciones', apps: ['WhatsApp', 'APIs', 'n8n', 'Instagram'] },
           { title: 'Datos & Resultados', apps: ['Excel', 'Google', 'Notion'] },
         ];
 
