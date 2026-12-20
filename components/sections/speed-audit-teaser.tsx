@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Gauge, ArrowRight, Zap, ShieldCheck, Sparkles, Smartphone, Layout, Bot } from 'lucide-react';
+import { Gauge, ArrowRight, Sparkles } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
 
 interface Props {
@@ -21,7 +21,7 @@ export function SpeedAuditTeaser({ locale = 'es', t }: Props) {
     if (!clean) return;
 
     setIsSubmitting(true);
-    const targetPath = `/${locale}/audit`;
+    const targetPath = locale === 'en' ? '/audit' : `/${locale}/audit`;
     router.push(`${targetPath}?url=${encodeURIComponent(clean)}`);
   };
 
@@ -40,15 +40,9 @@ export function SpeedAuditTeaser({ locale = 'es', t }: Props) {
           <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
             {/* Left Column: Copy & Value Proposition */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-stone-200/80 shadow-sm text-xs font-semibold text-stone-700">
-                <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#4285F4]" />
-                  <span className="w-2 h-2 rounded-full bg-[#EA4335]" />
-                  <span className="w-2 h-2 rounded-full bg-[#FBBC05]" />
-                  <span className="w-2 h-2 rounded-full bg-[#34A853]" />
-                </span>
-                <span>{t.badge}</span>
-              </div>
+              <p className="text-xs uppercase tracking-widest text-secondary font-secondary font-bold">
+                {t.badge}
+              </p>
 
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1E1810] leading-tight font-heading">
                 {t.teaserTitle}
@@ -57,27 +51,12 @@ export function SpeedAuditTeaser({ locale = 'es', t }: Props) {
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
                 {t.teaserDesc}
               </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-stone-700 font-medium">
-                <span className="inline-flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-xl border border-stone-200/60 shadow-xs">
-                  <Gauge className="w-4 h-4 text-[#f96e03]" />
-                  {t.badge4G}
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-xl border border-stone-200/60 shadow-xs">
-                  <Layout className="w-4 h-4 text-[#f96e03]" />
-                  {t.badgeVitals}
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-xl border border-stone-200/60 shadow-xs">
-                  <Bot className="w-4 h-4 text-blue-600" />
-                  {t.badgeConfidential}
-                </span>
-              </div>
             </div>
 
             {/* Right Column: Glossy Interactive Audit Input Card */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl bg-white/80 border border-white/95 p-5 sm:p-6 backdrop-blur-md shadow-[0_8px_24px_rgba(30,24,16,0.04)]">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#f96e03] mb-1.5 flex items-center gap-1.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#c2410c] mb-1.5 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   {t.inputLabel}
                 </p>
@@ -104,7 +83,7 @@ export function SpeedAuditTeaser({ locale = 'es', t }: Props) {
                   <button
                     type="submit"
                     disabled={isSubmitting || !url.trim()}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#f96e03] hover:bg-[#e05f00] text-white font-bold text-sm transition-all shadow-md shadow-[#f96e03]/25 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[46px] rounded-xl bg-[#f96e03] hover:bg-[#ff5100] text-[#1E1810] font-secondary font-bold text-sm transition-all shadow-md shadow-[#f96e03]/25 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Gauge className="w-4 h-4" />
                     <span>{isSubmitting ? t.btnScanning : t.btnSubmit}</span>

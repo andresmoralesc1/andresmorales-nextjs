@@ -20,7 +20,7 @@ export function MobileMenu({
   dict,
   locale,
 }: {
-  dict: Dictionary;
+  dict: Pick<Dictionary, 'nav' | 'locale'>;
   locale: Locale;
 }) {
   const [open, setOpen] = useState(false);

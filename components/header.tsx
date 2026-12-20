@@ -24,7 +24,10 @@ export async function Header() {
       >
         {dict.nav.skipToContent}
       </a>
-      <HeaderClient dict={dict} locale={locale} />
+      <HeaderClient
+        dict={{ nav: dict.nav, locale: dict.locale }}
+        locale={locale}
+      />
     </>
   );
 }

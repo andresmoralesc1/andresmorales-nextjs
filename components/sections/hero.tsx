@@ -14,34 +14,34 @@ export async function Hero() {
 
   const availableText =
     locale === 'en'
-      ? 'Available for projects · Q1 2026'
+      ? 'Available for new projects'
       : locale === 'pt'
-      ? 'Disponível para projetos · Q1 2026'
-      : 'Disponible para proyectos · Q1 2026';
+      ? 'Disponível para novos projetos'
+      : 'Disponible para nuevos proyectos';
 
   const stages =
     locale === 'en'
       ? [
-          { title: 'E-commerce & Stores', apps: ['Shopify', 'Next.js', 'Google'] },
-          { title: 'Web Development & Edge', apps: ['Next.js', 'GitHub', 'Google'] },
+          { title: 'E-commerce & Stores', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
+          { title: 'Web Development & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
           { title: 'Artificial Intelligence', apps: ['Claude', 'OpenAI', 'Gemini'] },
-          { title: 'Automation & Workflows', apps: ['n8n', 'Zapier', 'WhatsApp'] },
-          { title: 'Data & Outcomes', apps: ['Excel', 'Google', 'Shopify'] },
+          { title: 'Automation & Workflows', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+          { title: 'Data & Outcomes', apps: ['Excel', 'Google', 'Notion'] },
         ]
       : locale === 'pt'
       ? [
-          { title: 'E-commerce & Lojas', apps: ['Shopify', 'Next.js', 'Google'] },
-          { title: 'Desenvolvimento Web & Edge', apps: ['Next.js', 'GitHub', 'Google'] },
+          { title: 'E-commerce & Lojas', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
+          { title: 'Desenvolvimento Web & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
           { title: 'Inteligência Artificial', apps: ['Claude', 'OpenAI', 'Gemini'] },
-          { title: 'Automação & Fluxos', apps: ['n8n', 'Zapier', 'WhatsApp'] },
-          { title: 'Dados & Resultados', apps: ['Excel', 'Google', 'Shopify'] },
+          { title: 'Automação & Fluxos', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+          { title: 'Dados & Resultados', apps: ['Excel', 'Google', 'Notion'] },
         ]
       : [
-          { title: 'E-commerce & Tiendas', apps: ['Shopify', 'Next.js', 'Google'] },
-          { title: 'Desarrollo Web & Edge', apps: ['Next.js', 'GitHub', 'Google'] },
+          { title: 'E-commerce & Tiendas', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
+          { title: 'Desarrollo Web & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
           { title: 'Inteligencia Artificial', apps: ['Claude', 'OpenAI', 'Gemini'] },
-          { title: 'Automatización & Flujos', apps: ['n8n', 'Zapier', 'WhatsApp'] },
-          { title: 'Datos & Resultados', apps: ['Excel', 'Google', 'Shopify'] },
+          { title: 'Automatización & Flujos', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+          { title: 'Datos & Resultados', apps: ['Excel', 'Google', 'Notion'] },
         ];
 
   const metrics = [
@@ -55,7 +55,7 @@ export async function Hero() {
           : 'Ahorro en tareas',
     },
     {
-      value: '17 Apps',
+      value: '32+ Apps',
       label:
         locale === 'en'
           ? 'Live in production'
@@ -99,8 +99,6 @@ export async function Hero() {
         : locale === 'pt'
         ? 'Toque para selecionar um nível'
         : 'Toca para seleccionar un nivel',
-    activeBadge: locale === 'en' ? 'Active' : locale === 'pt' ? 'Ativo' : 'Activo',
-    coreBadge: locale === 'en' ? 'AI Core' : 'Core IA',
     stages,
     metrics,
   };

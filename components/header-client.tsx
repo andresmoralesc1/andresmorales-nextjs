@@ -28,11 +28,13 @@ import { TrackCta } from '@/components/track';
  * from h-16 (64px) to h-14 (56px) and gains a backdrop-blur + a subtle
  * shadow. One scroll listener, one state.
  */
+export type HeaderDict = Pick<Dictionary, 'nav' | 'locale'>;
+
 export function HeaderClient({
   dict,
   locale,
 }: {
-  dict: Dictionary;
+  dict: HeaderDict;
   locale: Locale;
 }) {
   const [condensed, setCondensed] = useState(false);

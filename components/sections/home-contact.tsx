@@ -54,8 +54,8 @@ export async function HomeContact() {
                   </a>
 
                   <Link
-                    href={getLocalizedPath('/brief', locale)}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-theme-5 hover:bg-white text-secondary font-secondary font-semibold text-xs border border-theme-9 hover:border-theme-1 transition-all min-h-[42px]"
+                    href={getLocalizedPath('/brief-web', locale)}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-theme-5 hover:bg-white text-secondary font-secondary font-semibold text-xs border border-theme-9 hover:border-theme-1 transition-all min-h-[44px]"
                   >
                     <FileText className="w-3.5 h-3.5 text-secondary/70" />
                     <span>
@@ -71,13 +71,13 @@ export async function HomeContact() {
 
               {/* Trust statement */}
               <div className="pt-4 border-t border-theme-9/60 text-xs font-mono text-text">
-                <span className="text-accent font-bold">⚡ </span>
+                <span className="text-[#c2410c] font-bold">⚡ </span>
                 <span>
                   {locale === 'en'
-                    ? '30 min · Technical scoping directly with Andrés · No sales pressure'
+                    ? '30 min · Technical scoping with our engineering team · No sales pressure'
                     : locale === 'pt'
-                    ? '30 min · Diagnóstico técnico direto com o Andrés · Sem vendas forçadas'
-                    : '30 min · Diagnóstico técnico directo con Andrés · Sin presión de venta'}
+                    ? '30 min · Diagnóstico técnico direto com nossa equipe · Sem vendas forçadas'
+                    : '30 min · Diagnóstico técnico directo con nuestro equipo · Sin presión de venta'}
                 </span>
               </div>
             </div>
@@ -118,7 +118,7 @@ export async function HomeContact() {
 
               <div>
                 <p className="text-xs uppercase tracking-widest text-primary/60 font-secondary font-bold mb-3">
-                  {dict.homeContact.socialKicker ?? 'Find me on'}
+                  {dict.homeContact.socialKicker ?? 'Connect with us'}
                 </p>
                 <SocialRow inverted />
               </div>

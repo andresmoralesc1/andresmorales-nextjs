@@ -3,7 +3,7 @@ import { wpImage } from '@/lib/theme';
 import { LazyParticles } from '@/components/lazy-particles';
 import { getCurrentDictionary, getCurrentLocale } from '@/lib/dictionary';
 import { Reveal } from '@/components/reveal';
-import { ShieldCheck, Zap, TrendingUp, CheckCircle2, Mail, Phone, LockKeyhole, Server, KeyRound, Cpu } from 'lucide-react';
+import { ShieldCheck, Zap, TrendingUp, CheckCircle2, Mail, Phone, LockKeyhole, Server, KeyRound } from 'lucide-react';
 import { SkillsBars } from '@/components/sections/skills.client';
 import { SocialIcon } from '@/components/social-icon';
 
@@ -63,25 +63,10 @@ export async function About({
                 />
               </div>
 
-              {/* Availability Status Pill */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-theme-1/10 border border-theme-1/30 text-[11px] font-mono text-secondary mb-3 shadow-2xs">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-theme-1 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-theme-1" />
-                </span>
-                <span className="font-semibold">
-                  {locale === 'en'
-                    ? 'Available · Q1 2026'
-                    : locale === 'pt'
-                    ? 'Disponível · Q1 2026'
-                    : 'Disponible · Q1 2026'}
-                </span>
-              </div>
-
               <h3 className="font-heading text-xl font-bold text-secondary mb-1">
                 {dict.homeHero.name}
               </h3>
-              <p className="text-xs font-mono text-accent mb-4">
+              <p className="text-xs font-mono font-semibold text-[#c2410c] mb-4">
                 {dict.homeHero.role2}
               </p>
             </div>
@@ -140,17 +125,6 @@ export async function About({
           {/* Col 2: Main Story Card (4 cols) */}
           <div className="lg:col-span-4 bg-primary rounded-3xl p-6 sm:p-7 border border-theme-9 shadow-sm flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-theme-1/15 border border-theme-1/30 text-xs font-mono font-bold text-secondary">
-                <Zap className="w-3.5 h-3.5 text-accent" />
-                <span>
-                  {locale === 'en'
-                    ? 'Code in production, not slide decks'
-                    : locale === 'pt'
-                    ? 'Código em produção, não apresentações'
-                    : 'Código en producción, no diapositivas'}
-                </span>
-              </div>
-
               <blockquote className="text-base sm:text-lg font-heading text-secondary font-bold leading-snug">
                 "{dict.homeAbout.p2}"
               </blockquote>
@@ -246,20 +220,15 @@ export async function About({
           <div className="bg-primary/95 rounded-2xl p-6 sm:p-8 border border-theme-9 shadow-xs">
             <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-theme-1/10 border border-theme-1/25 text-[11px] font-mono text-accent mb-2.5">
-                  <Cpu className="w-3.5 h-3.5" />
-                  <span>{dict.homeSkills.eyebrow}</span>
-                </div>
+                <p className="text-xs uppercase tracking-widest text-secondary mb-2 font-secondary font-bold">
+                  {dict.homeSkills.eyebrow}
+                </p>
                 <h3 className="font-heading text-2xl sm:text-3xl font-bold text-secondary mb-3">
                   {dict.homeSkills.title}
                 </h3>
-                <p className="text-text text-sm sm:text-base leading-relaxed mb-6 font-sans">
+                <p className="text-text text-sm sm:text-base leading-relaxed font-sans">
                   {dict.homeSkills.subtitle}
                 </p>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-theme-5 border border-theme-9/80 text-xs font-mono text-text">
-                  <span className="w-2.5 h-2.5 rounded-full bg-theme-1 animate-pulse" />
-                  <span>{dict.homeSkills.liveBadge}</span>
-                </div>
               </div>
 
               <div>
@@ -287,16 +256,13 @@ export async function About({
           <div className="bg-primary/95 rounded-2xl p-6 sm:p-8 border border-theme-9 shadow-xs">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-theme-1/10 border border-theme-1/25 text-[11px] font-mono text-accent mb-2">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>
-                    {locale === 'en'
-                      ? 'Enterprise Data Protection Protocol'
-                      : locale === 'pt'
-                      ? 'Protocolo de Proteção de Dados Empresariais'
-                      : 'Protocolo de Seguridad y Protección de Datos'}
-                  </span>
-                </div>
+                <p className="text-xs uppercase tracking-widest text-secondary mb-1.5 font-secondary font-bold">
+                  {locale === 'en'
+                    ? 'Enterprise Data Protection Protocol'
+                    : locale === 'pt'
+                    ? 'Protocolo de Proteção de Dados Empresariais'
+                    : 'Protocolo de Seguridad y Protección de Datos'}
+                </p>
                 <h4 className="font-heading text-lg sm:text-xl font-bold text-secondary">
                   {locale === 'en'
                     ? 'Security, Zero Public Model Training & 100% IP Ownership'

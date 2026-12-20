@@ -4,14 +4,12 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import type { CSSProperties, MouseEvent, PointerEvent as ReactPointerEvent, ReactElement, ReactNode, SVGProps } from 'react'
 import { AnimatePresence, LazyMotion, animate, domAnimation, m, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionValue } from 'motion/react'
-import { ArrowRight, Cable, Calendar, ChartNoAxesColumnIncreasing, FilePen, Mail, Menu, MousePointer2, Play, ShieldCheck, Sparkles, Star, Users, Workflow, X } from 'lucide-react'
+import { ArrowRight, Cable, Calendar, ChartNoAxesColumnIncreasing, FilePen, Gauge, Mail, Menu, MousePointer2, Play, ShieldCheck, Star, Users, Workflow, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Block stylesheet (was components/motionuikit/sections/syntra/index.css). Inlined because a published component is a single file.
 const BLOCK_CSS = `
 /* components/motionuikit/sections/syntra/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap');
-
 :root {
   --color-n3-page: #f8f7f3;
   --color-n3-ink: #171717;
@@ -19,8 +17,8 @@ const BLOCK_CSS = `
   --color-n3-line: #d9d6d0;
   --color-n3-accent: #ff7a2f;
 
-  /* Onest, loaded from Google Fonts in index.tsx. */
-  --font-n3-sans: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  /* Onest loaded self-hosted via next/font/google (--font-onest) with zero render-blocking @import. */
+  --font-n3-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Tokens are named for their role, so the markup survives a palette change. */
@@ -819,7 +817,7 @@ const SyntraCoreObject = (props: SVGProps<SVGSVGElement>) => {
   const [logoX, logoY] = [CX, CAP.top]
 
   return (
-    <svg viewBox='0 0 1000 1000' role='img' aria-label='The syntra core' {...props}>
+    <svg viewBox='0 0 1000 1000' role='img' aria-label='Andrés Morales AI and Systems Architecture Core' {...props}>
       <CoreDefs />
 
       {/* Base slab, a tray the others sit in. */}
@@ -953,8 +951,6 @@ export type HeroLocaleData = {
   closeText: string
   hintHover: string
   hintTap: string
-  activeBadge: string
-  coreBadge: string
   stages: Array<{
     title: string
     apps: string[]
@@ -981,14 +977,12 @@ const DEFAULT_HERO_DATA: Record<string, HeroLocaleData> = {
     closeText: 'Cerrar',
     hintHover: 'Pasa el cursor o selecciona un nivel',
     hintTap: 'Toca para seleccionar un nivel',
-    activeBadge: 'Activo',
-    coreBadge: 'Core IA',
     stages: [
-      { title: 'E-commerce & Tiendas', apps: ['Shopify', 'Next.js', 'Google'] },
-      { title: 'Desarrollo Web & Edge', apps: ['Next.js', 'GitHub', 'Google'] },
+      { title: 'E-commerce & Tiendas', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
+      { title: 'Desarrollo Web & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
       { title: 'Inteligencia Artificial', apps: ['Claude', 'OpenAI', 'Gemini'] },
-      { title: 'Automatización & Flujos', apps: ['n8n', 'Zapier', 'WhatsApp'] },
-      { title: 'Datos & Resultados', apps: ['Excel', 'Google', 'Shopify'] }
+      { title: 'Automatización & Flujos', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+      { title: 'Datos & Resultados', apps: ['Excel', 'Google', 'Notion'] }
     ],
     metrics: [
       { value: '+500 hrs/m', label: 'Ahorro en tareas manuales' },
@@ -1011,14 +1005,12 @@ const DEFAULT_HERO_DATA: Record<string, HeroLocaleData> = {
     closeText: 'Close',
     hintHover: 'Hover or select an architectural level',
     hintTap: 'Tap to select an architectural level',
-    activeBadge: 'Active',
-    coreBadge: 'AI Core',
     stages: [
-      { title: 'E-commerce & Stores', apps: ['Shopify', 'Next.js', 'Google'] },
-      { title: 'Web Development & Edge', apps: ['Next.js', 'GitHub', 'Google'] },
+      { title: 'E-commerce & Stores', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
+      { title: 'Web Development & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
       { title: 'Artificial Intelligence', apps: ['Claude', 'OpenAI', 'Gemini'] },
-      { title: 'Automation & Workflows', apps: ['n8n', 'Zapier', 'WhatsApp'] },
-      { title: 'Data & Outcomes', apps: ['Excel', 'Google', 'Shopify'] }
+      { title: 'Automation & Workflows', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+      { title: 'Data & Outcomes', apps: ['Excel', 'Google', 'Notion'] }
     ],
     metrics: [
       { value: '+500 hrs/m', label: 'Saved in manual tasks' },
@@ -1041,14 +1033,12 @@ const DEFAULT_HERO_DATA: Record<string, HeroLocaleData> = {
     closeText: 'Fechar',
     hintHover: 'Passe o cursor ou selecione um nível',
     hintTap: 'Toque para selecionar um nível',
-    activeBadge: 'Ativo',
-    coreBadge: 'Core IA',
     stages: [
-      { title: 'E-commerce & Lojas', apps: ['Shopify', 'Next.js', 'Google'] },
-      { title: 'Desenvolvimento Web & Edge', apps: ['Next.js', 'GitHub', 'Google'] },
+      { title: 'E-commerce & Lojas', apps: ['Shopify', 'WooCommerce', 'Airbnb'] },
+      { title: 'Desenvolvimento Web & Edge', apps: ['Next.js', 'GitHub', 'PostgreSQL'] },
       { title: 'Inteligência Artificial', apps: ['Claude', 'OpenAI', 'Gemini'] },
-      { title: 'Automação & Fluxos', apps: ['n8n', 'Zapier', 'WhatsApp'] },
-      { title: 'Dados & Resultados', apps: ['Excel', 'Google', 'Shopify'] }
+      { title: 'Automação & Fluxos', apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'] },
+      { title: 'Dados & Resultados', apps: ['Excel', 'Google', 'Notion'] }
     ],
     metrics: [
       { value: '+500 hrs/m', label: 'Economizadas em tarefas' },
@@ -1106,15 +1096,15 @@ const ARTBOARD = 1000
 const STAGES = [
   {
     title: 'E-commerce & Tiendas',
-    items: ['Shopify', 'Next.js', 'Google'],
-    apps: ['Shopify', 'Next.js', 'Google'],
+    items: ['Shopify', 'WooCommerce', 'Airbnb'],
+    apps: ['Shopify', 'WooCommerce', 'Airbnb'],
     icon: 'sources',
     side: 'right'
   },
   {
     title: 'Desarrollo Web & Edge',
-    items: ['Next.js', 'GitHub', 'Google'],
-    apps: ['Next.js', 'GitHub', 'Google'],
+    items: ['Next.js', 'GitHub', 'PostgreSQL'],
+    apps: ['Next.js', 'GitHub', 'PostgreSQL'],
     icon: 'context',
     side: 'left'
   },
@@ -1127,15 +1117,15 @@ const STAGES = [
   },
   {
     title: 'Automatización & Flujos',
-    items: ['n8n', 'Zapier', 'WhatsApp'],
-    apps: ['n8n', 'Zapier', 'WhatsApp'],
+    items: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'],
+    apps: ['n8n', 'Zapier', 'WhatsApp', 'Instagram', 'Facebook'],
     icon: 'automation',
     side: 'left'
   },
   {
     title: 'Datos & Resultados',
-    items: ['Excel', 'Google', 'Shopify'],
-    apps: ['Excel', 'Google', 'Shopify'],
+    items: ['Excel', 'Google', 'Notion'],
+    apps: ['Excel', 'Google', 'Notion'],
     icon: 'outcomes',
     side: 'right'
   }
@@ -1254,11 +1244,25 @@ type PlateProps = {
   index: number
   progress: MotionValue<number>
   selected?: boolean
+  lit?: boolean
+  dimmed?: boolean
+  interactive?: boolean
   onSelectLevel?: (index: number) => void
+  onHoverLevel?: (index: number | null) => void
   children: ReactNode
 }
 
-const Plate = ({ index, progress, selected = false, onSelectLevel, children }: PlateProps) => {
+const Plate = ({
+  index,
+  progress,
+  selected = false,
+  lit = false,
+  dimmed = false,
+  interactive = false,
+  onSelectLevel,
+  onHoverLevel,
+  children
+}: PlateProps) => {
   // Hooks
   const y = useTransform(progress, v => plateY(index, v))
   const scale = useTransform(progress, v => plateScale(index, v))
@@ -1271,9 +1275,25 @@ const Plate = ({ index, progress, selected = false, onSelectLevel, children }: P
 
   return (
     <m.g
-      style={{ y, scale }}
-      onClick={onSelectLevel ? () => onSelectLevel(index) : undefined}
-      className={onSelectLevel ? 'cursor-pointer transition-opacity' : undefined}
+      style={{ y, scale, opacity: dimmed ? 0.72 : 1 }}
+      pointerEvents={interactive ? 'visiblePainted' : 'none'}
+      onPointerEnter={
+        interactive && onHoverLevel
+          ? e => {
+              if (e.pointerType === 'mouse') onHoverLevel(index)
+            }
+          : undefined
+      }
+      onPointerLeave={interactive && onHoverLevel ? () => onHoverLevel(null) : undefined}
+      onClick={
+        interactive && onSelectLevel
+          ? e => {
+              e.stopPropagation()
+              onSelectLevel(index)
+            }
+          : undefined
+      }
+      className={interactive ? 'cursor-pointer transition-opacity duration-200' : 'pointer-events-none'}
     >
       {/* A soft shadow the plate casts on the one below it as they part. */}
       {index > 0 && (
@@ -1281,6 +1301,7 @@ const Plate = ({ index, progress, selected = false, onSelectLevel, children }: P
           d={topPath(slab, -6, CX, slab.depth + 34)}
           fill='#6E6556'
           filter='url(#n3-blur-spill)'
+          pointerEvents='none'
           style={{ opacity: shadow }}
         />
       )}
@@ -1289,17 +1310,24 @@ const Plate = ({ index, progress, selected = false, onSelectLevel, children }: P
           <SlabBody slab={{ ...slab, top: slab.top + slab.depth - 1, depth: skirt + 1 }} />
         </m.g>
       )}
-      {selected && (
-        <path
-          d={topPath(slab, 2)}
-          fill='none'
-          stroke='#FF7A2F'
-          strokeWidth='2.2'
-          opacity='0.95'
-          filter='url(#n3-blur-sm)'
-        />
-      )}
       {children}
+      {/* Selection / hover rim drawn on top of the plate surface so every level highlights clearly */}
+      {(selected || lit) && (
+        <g pointerEvents='none'>
+          <path
+            d={topPath(slab, 2)}
+            fill='#FF7A2F'
+            opacity={selected ? '0.1' : '0.05'}
+          />
+          <path
+            d={topPath(slab, 1.5)}
+            fill='none'
+            stroke='#FF7A2F'
+            strokeWidth={selected ? '2.8' : '2'}
+            opacity={selected ? '0.95' : '0.65'}
+          />
+        </g>
+      )}
     </m.g>
   )
 }
@@ -1358,14 +1386,25 @@ const AiEmphasis = ({ progress }: { progress: MotionValue<number> }) => {
 type SyntraExplodedCoreProps = Omit<SVGProps<SVGSVGElement>, 'onSelect'> & {
   progress: MotionValue<number>
   selectedLevel?: number | null
+  hoveredLevel?: number | null
+  interactive?: boolean
   onSelectLevel?: (index: number) => void
+  onHoverLevel?: (index: number | null) => void
 }
 
 /**
  * The core taken apart into its five stage plates, driven by `progress`. The AI plate's underglow
  * strengthens as the stack opens, on top of the resting glow.
  */
-const SyntraExplodedCore = ({ progress, selectedLevel, onSelectLevel, ...props }: SyntraExplodedCoreProps) => {
+const SyntraExplodedCore = ({
+  progress,
+  selectedLevel,
+  hoveredLevel,
+  interactive = false,
+  onSelectLevel,
+  onHoverLevel,
+  ...props
+}: SyntraExplodedCoreProps) => {
   // Hooks
   const strongGlow = useTransform(progress, v => clamp2((v - 0.4) / 0.5) * 0.6)
 
@@ -1379,11 +1418,22 @@ const SyntraExplodedCore = ({ progress, selectedLevel, onSelectLevel, ...props }
     </>
   )
 
+  const plateProps = (idx: number) => ({
+    index: idx,
+    progress,
+    selected: selectedLevel === idx,
+    lit: hoveredLevel === idx,
+    dimmed: selectedLevel !== null && selectedLevel !== idx && hoveredLevel !== idx,
+    interactive,
+    onSelectLevel,
+    onHoverLevel
+  })
+
   return (
     <svg viewBox='0 0 1000 1000' aria-hidden {...props}>
       <CoreDefs />
 
-      <Plate index={0} progress={progress} selected={selectedLevel === 0} onSelectLevel={onSelectLevel}>
+      <Plate {...plateProps(0)}>
         <SlabBody slab={PLATE_SLABS[0]} />
         <SlabTop slab={PLATE_SLABS[0]} groove={10} />
         <PlateNumber slab={PLATE_SLABS[0]} n={1} />
@@ -1394,7 +1444,7 @@ const SyntraExplodedCore = ({ progress, selectedLevel, onSelectLevel, ...props }
         <FaceMark slab={BASE} side='left' u={0.4} v={0.62} w={4.5} h={4.5} fill='url(#n3-slot)' />
       </Plate>
 
-      <Plate index={1} progress={progress} selected={selectedLevel === 1} onSelectLevel={onSelectLevel}>
+      <Plate {...plateProps(1)}>
         <SlabBody slab={PLATE_SLABS[1]} />
         <SlabTop slab={PLATE_SLABS[1]} groove={10} />
         <PlateNumber slab={PLATE_SLABS[1]} n={2} />
@@ -1402,13 +1452,13 @@ const SyntraExplodedCore = ({ progress, selectedLevel, onSelectLevel, ...props }
         <PanelLine slab={BASE} side='right' v={0.3} />
       </Plate>
 
-      <Plate index={AI_PLATE} progress={progress} selected={selectedLevel === 2} onSelectLevel={onSelectLevel}>
-        <g className='n3-seam-pulse'>
+      <Plate {...plateProps(AI_PLATE)}>
+        <g className='n3-seam-pulse' pointerEvents='none'>
           <path d={topPath(MID, 4, CX, BASE.top - MID.top)} fill={ORANGE3} opacity='0.24' filter='url(#n3-blur-spill)' />
           <path d={bodyPath(seam)} fill={ORANGE3} opacity='0.6' filter='url(#n3-blur-glow)' />
         </g>
-        <m.path d={bodyPath(seam)} fill={ORANGE3} filter='url(#n3-blur-glow)' style={{ opacity: strongGlow }} />
-        <path d={bodyPath(seam)} fill='url(#n3-seam)' />
+        <m.path d={bodyPath(seam)} fill={ORANGE3} filter='url(#n3-blur-glow)' pointerEvents='none' style={{ opacity: strongGlow }} />
+        <path d={bodyPath(seam)} fill='url(#n3-seam)' pointerEvents='none' />
         <SlabBody slab={MID} />
         <SlabTop slab={MID} groove={11} />
         <PlateNumber slab={MID} n={3} main />
@@ -1427,17 +1477,19 @@ const SyntraExplodedCore = ({ progress, selectedLevel, onSelectLevel, ...props }
         <Fastener slab={MID} x={-MID.half + 28} y={0} />
         <Fastener slab={MID} x={MID.half - 28} y={0} />
         <Fastener slab={MID} x={0} y={MID.half - 28} />
-        <AiEmphasis progress={progress} />
+        <g pointerEvents='none'>
+          <AiEmphasis progress={progress} />
+        </g>
       </Plate>
 
-      <Plate index={3} progress={progress} selected={selectedLevel === 3} onSelectLevel={onSelectLevel}>
+      <Plate {...plateProps(3)}>
         <SlabBody slab={PLATE_SLABS[3]} />
         <SlabTop slab={PLATE_SLABS[3]} />
         {inlay(PLATE_SLABS[3])}
         <PlateNumber slab={PLATE_SLABS[3]} n={4} />
       </Plate>
 
-      <Plate index={4} progress={progress} selected={selectedLevel === 4} onSelectLevel={onSelectLevel}>
+      <Plate {...plateProps(4)}>
         <SlabBody slab={PLATE_SLABS[4]} />
         <SlabTop slab={PLATE_SLABS[4]} />
         {inlay(CAP)}
@@ -2127,6 +2179,60 @@ const SyntraWhatsappLogo = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
+const SyntraWoocommerceLogo = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox='0 0 24 24' aria-hidden {...props}>
+    <path
+      fill='#96588A'
+      d='M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z'
+    />
+  </svg>
+)
+
+const SyntraAirbnbLogo = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox='0 0 24 24' aria-hidden {...props}>
+    <path
+      fill='#FF5A5F'
+      d='M12.001 18.275c-1.353-1.697-2.148-3.184-2.413-4.457-.263-1.027-.16-1.848.291-2.465.477-.71 1.188-1.056 2.121-1.056s1.643.345 2.12 1.063c.446.61.558 1.432.286 2.465-.291 1.298-1.085 2.785-2.412 4.458zm9.601 1.14c-.185 1.246-1.034 2.28-2.2 2.783-2.253.98-4.483-.583-6.392-2.704 3.157-3.951 3.74-7.028 2.385-9.018-.795-1.14-1.933-1.695-3.394-1.695-2.944 0-4.563 2.49-3.927 5.382.37 1.565 1.352 3.343 2.917 5.332-.98 1.085-1.91 1.856-2.732 2.333-.636.344-1.245.558-1.828.609-2.679.399-4.778-2.2-3.825-4.88.132-.345.395-.98.845-1.961l.025-.053c1.464-3.178 3.242-6.79 5.285-10.795l.053-.132.58-1.116c.45-.822.635-1.19 1.351-1.643.346-.21.77-.315 1.246-.315.954 0 1.698.558 2.016 1.007.158.239.345.557.582.953l.558 1.089.08.159c2.041 4.004 3.821 7.608 5.279 10.794l.026.025.533 1.22.318.764c.243.613.294 1.222.213 1.858zm1.22-2.39c-.186-.583-.505-1.271-.9-2.094v-.03c-1.889-4.006-3.642-7.608-5.307-10.844l-.111-.163C15.317 1.461 14.468 0 12.001 0c-2.44 0-3.476 1.695-4.535 3.898l-.081.16c-1.669 3.236-3.421 6.843-5.303 10.847v.053l-.559 1.22c-.21.504-.317.768-.345.847C-.172 20.74 2.611 24 5.98 24c.027 0 .132 0 .265-.027h.372c1.75-.213 3.554-1.325 5.384-3.317 1.829 1.989 3.635 3.104 5.382 3.317h.372c.133.027.239.027.265.027 3.37.003 6.152-3.261 4.802-6.975z'
+    />
+  </svg>
+)
+
+const SyntraInstagramLogo = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox='0 0 24 24' aria-hidden {...props}>
+    <defs>
+      <radialGradient id='n3-ig-grad' cx='30%' cy='107%' r='150%'>
+        <stop offset='0%' stopColor='#fdf497' />
+        <stop offset='5%' stopColor='#fdf497' />
+        <stop offset='45%' stopColor='#fd5949' />
+        <stop offset='60%' stopColor='#d6249f' />
+        <stop offset='90%' stopColor='#285AEB' />
+      </radialGradient>
+    </defs>
+    <path
+      fill='url(#n3-ig-grad)'
+      d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 0 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 0 0 0 2.881 1.44 1.44 0 0 0 0-2.881z'
+    />
+  </svg>
+)
+
+const SyntraFacebookLogo = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox='0 0 24 24' aria-hidden {...props}>
+    <path
+      fill='#1877F2'
+      d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'
+    />
+  </svg>
+)
+
+const SyntraPostgresqlLogo = (props: SVGProps<SVGSVGElement>) => (
+  <svg viewBox='0 0 24 24' aria-hidden {...props}>
+    <path
+      fill='#4169E1'
+      d='M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z'
+    />
+  </svg>
+)
+
 // ───── components/motionuikit/sections/syntra/stage-card-body.tsx ─────
 // Third-party Imports
 
@@ -2134,12 +2240,17 @@ type AppName = Stage['apps'][number]
 
 const APP_LOGOS: Record<string, (props: SVGProps<SVGSVGElement>) => ReactElement> = {
   Shopify: SyntraShopifyLogo,
+  WooCommerce: SyntraWoocommerceLogo,
+  Airbnb: SyntraAirbnbLogo,
   'Next.js': SyntraNextjsLogo,
+  PostgreSQL: SyntraPostgresqlLogo,
   Google: SyntraGoogleLogo,
   Claude: SyntraClaudeLogo,
   n8n: SyntraN8nLogo,
   Excel: SyntraExcelLogo,
   WhatsApp: SyntraWhatsappLogo,
+  Instagram: SyntraInstagramLogo,
+  Facebook: SyntraFacebookLogo,
   OpenAI: SyntraOpenaiLogo,
   Gemini: SyntraGeminiLogo,
   Zapier: SyntraZapierLogo,
@@ -2172,46 +2283,31 @@ const StageCardBody = ({
 }) => {
   // Vars
   const stage = STAGES[index]
-  const main = isMain(stage)
   const currentTitle = heroData?.stages[index]?.title || stage.title
-  const activeLabel = heroData?.activeBadge || 'Activo'
-  const coreLabel = heroData?.coreBadge || 'Core IA'
+  const apps = heroData?.stages[index]?.apps || stage.apps
 
   return (
     <div className='flex flex-col gap-1.5 text-left'>
       {/* Title & Stage Number */}
-      <div className='flex items-center justify-between gap-1.5'>
-        <div className='flex items-center gap-1.5 min-w-0'>
-          <span
-            className={cn(
-              'flex size-5 shrink-0 items-center justify-center rounded-full text-[0.72em] font-bold tabular-nums transition-colors',
-              selected
-                ? 'bg-[#FF7A2F] text-white shadow-sm shadow-[#FF7A2F]/40'
-                : 'bg-stone-200/80 text-stone-700'
-            )}
-          >
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <p className='text-stone-900 text-[0.92em] leading-snug font-semibold tracking-[-0.01em] whitespace-normal line-clamp-1'>
-            {currentTitle}
-          </p>
-        </div>
-
-        {selected ? (
-          <span className='shrink-0 rounded-full bg-[#FF7A2F]/15 px-1.5 py-0.5 text-[0.62em] font-semibold text-[#FF7A2F] uppercase tracking-wider flex items-center gap-1'>
-            <span className='size-1.5 rounded-full bg-[#FF7A2F] animate-pulse' />
-            {activeLabel}
-          </span>
-        ) : main ? (
-          <span className='text-[#FF7A2F] shrink-0 text-[0.65em] font-bold tracking-[0.06em] uppercase'>
-            {coreLabel}
-          </span>
-        ) : null}
+      <div className='flex items-center gap-1.5 min-w-0'>
+        <span
+          className={cn(
+            'flex size-5 shrink-0 items-center justify-center rounded-full text-[0.72em] font-bold tabular-nums transition-colors',
+            selected
+              ? 'bg-[#FF7A2F] text-white shadow-sm shadow-[#FF7A2F]/40'
+              : 'bg-stone-200/80 text-stone-700'
+          )}
+        >
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <p className='text-stone-900 text-[0.92em] leading-snug font-semibold tracking-[-0.01em] whitespace-normal line-clamp-1'>
+          {currentTitle}
+        </p>
       </div>
 
       {/* ONLY Tool Icons: Clean, elegant, spacious, zero text crowding */}
-      <div className='flex items-center gap-2 pl-6 pt-0.5'>
-        {stage.apps.map(app => {
+      <div className='flex flex-wrap items-center gap-1.5 pl-6 pt-0.5'>
+        {apps.map(app => {
           const Logo = APP_LOGOS[app]
           if (!Logo) return null
 
@@ -2219,9 +2315,9 @@ const StageCardBody = ({
             <div
               key={app}
               title={app}
-              className='group/tool relative flex size-7 shrink-0 items-center justify-center rounded-lg border border-stone-200/90 bg-white/95 p-1 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-200 hover:scale-110 hover:border-[#FF7A2F]/60 hover:shadow-md'
+              className='group/tool relative flex size-[26px] shrink-0 items-center justify-center rounded-lg border border-stone-200/90 bg-white/95 p-1 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-200 hover:scale-110 hover:border-[#FF7A2F]/60 hover:shadow-md'
             >
-              <Logo className='size-4.5' />
+              <Logo className='size-4' />
               {/* Tooltip on hover */}
               <span className='pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-stone-900 px-1.5 py-0.5 text-[10px] font-medium text-white opacity-0 shadow-sm transition-opacity group-hover/tool:opacity-100 z-50'>
                 {app}
@@ -2280,18 +2376,22 @@ const StageCard = ({ index, progress, open, lit, selected, heroData, onHover, on
   return (
     <li
       style={{ top: pct(cornerY(index)), left: `${left}%`, width: `${width}%` }}
-      className='pointer-events-auto absolute -translate-y-1/2'
+      className={cn('absolute -translate-y-1/2', open ? 'pointer-events-auto' : 'pointer-events-none')}
     >
       <m.div
         style={{ opacity, x }}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
-        onClick={() => onSelect(index)}
+        onClick={e => {
+          e.stopPropagation()
+          onSelect(index)
+        }}
         role='button'
-        tabIndex={0}
+        tabIndex={open ? 0 : -1}
         aria-pressed={selected}
         className={cn(
-          'n3-stage-card px-[0.95em] py-[0.85em] cursor-pointer transition-all duration-300 pointer-events-auto',
+          'n3-stage-card px-[0.95em] py-[0.85em] cursor-pointer transition-all duration-300',
+          open ? 'pointer-events-auto' : 'pointer-events-none',
           'hover:border-[#FF7A2F]/50 hover:shadow-lg hover:scale-[1.02]',
           selected
             ? 'n3-stage-card-lit border-[#FF7A2F] ring-2 ring-[#FF7A2F]/40 shadow-[0_12px_32px_-8px_rgba(255,122,47,0.35)] scale-[1.03] bg-white'
@@ -2690,6 +2790,12 @@ const CoreVisual = ({ heroData }: { heroData?: HeroLocaleData }) => {
           ref={visualRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
+          onClick={() => {
+            if (selectedLevel !== null) {
+              setSelectedLevel(null)
+              if (pointerType.current !== 'mouse') setOpen(false)
+            }
+          }}
           className='n3-enter @container relative -my-[6%] -ml-[12.5%] aspect-square w-[125%] max-w-none md:mx-auto md:my-0 md:w-full md:max-w-[840px] lg:mx-0 lg:w-[104%] lg:max-w-none'
         >
           <div className='absolute inset-0'>
@@ -2718,20 +2824,23 @@ const CoreVisual = ({ heroData }: { heroData?: HeroLocaleData }) => {
               </m.div>
             </ParallaxLayer>
 
-            <m.div style={{ opacity: shadowOpacity }} className='absolute inset-0'>
+            <m.div style={{ opacity: shadowOpacity }} className='absolute inset-0 pointer-events-none'>
               <SyntraCoreShadow className='pointer-events-none absolute inset-0 size-full overflow-visible' />
             </m.div>
 
             <Tilted rotateX={rotateX} rotateY={rotateY}>
-              <m.div style={{ opacity: restOpacity }} className='absolute inset-0'>
-                <SyntraCoreObject className='absolute inset-0 size-full overflow-visible' />
+              <m.div style={{ opacity: restOpacity }} className='pointer-events-none absolute inset-0'>
+                <SyntraCoreObject className='pointer-events-none absolute inset-0 size-full overflow-visible' />
               </m.div>
-              <m.div style={{ opacity: explodedOpacity }} className='absolute inset-0'>
+              <m.div style={{ opacity: explodedOpacity }} className='pointer-events-none absolute inset-0'>
                 <SyntraExplodedCore
                   progress={progress}
                   selectedLevel={selectedLevel}
+                  hoveredLevel={hovered}
+                  interactive={isExploded}
                   onSelectLevel={handleSelectLevel}
-                  className='absolute inset-0 size-full overflow-visible'
+                  onHoverLevel={handleCardHover}
+                  className='pointer-events-none absolute inset-0 size-full overflow-visible'
                 />
               </m.div>
               <StageConnectors progress={progress} active={isExploded && !reduce} hovered={activeHovered} />
@@ -2781,52 +2890,11 @@ const CoreVisual = ({ heroData }: { heroData?: HeroLocaleData }) => {
             onPointerEnter={handleCorePointerEnter}
             onClick={handleCoreClick}
             onBlur={handleCoreBlur}
-            className='focus-visible:outline-(color:--color-n3-accent) absolute top-[30%] left-[22%] h-[44%] w-[56%] cursor-pointer rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4'
+            className={cn(
+              'focus-visible:outline-(color:--color-n3-accent) absolute top-[30%] left-[22%] h-[44%] w-[56%] cursor-pointer rounded-[3rem] focus-visible:outline-2 focus-visible:outline-offset-4',
+              isExploded ? 'pointer-events-none' : 'pointer-events-auto'
+            )}
           />
-        </div>
-
-        {/* Interactive Level Selector Controller: allows instant direct selection of levels */}
-        <div className='relative z-30 mx-auto mt-4 mb-2 flex max-w-2xl flex-wrap items-center justify-center gap-1.5 px-3'>
-          <span className='mr-1 hidden text-[11px] font-semibold uppercase tracking-wider text-stone-400 sm:inline'>
-            {heroData?.levelsText || 'Niveles:'}
-          </span>
-          {STAGES.map((s, idx) => {
-            const isSel = selectedLevel === idx
-            const title = heroData?.stages[idx]?.title || s.title
-            return (
-              <button
-                key={s.title}
-                type='button'
-                onClick={() => handleSelectLevel(idx)}
-                className={cn(
-                  'inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200 shadow-sm',
-                  isSel
-                    ? 'bg-[#FF7A2F] text-white border border-[#FF7A2F] shadow-[#FF7A2F]/30 shadow-md scale-105'
-                    : 'bg-white/90 text-stone-700 border border-stone-200/90 hover:border-[#FF7A2F]/50 hover:bg-orange-50/40'
-                )}
-              >
-                <span
-                  className={cn(
-                    'size-4 rounded-full flex items-center justify-center text-[10px] font-bold',
-                    isSel ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-600'
-                  )}
-                >
-                  {idx + 1}
-                </span>
-                <span>{title}</span>
-              </button>
-            )
-          })}
-          {selectedLevel !== null && (
-            <button
-              type='button'
-              onClick={() => setSelectedLevel(null)}
-              className='inline-flex cursor-pointer items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1.5 text-xs font-medium text-stone-500 transition-colors hover:bg-stone-200 hover:text-stone-800'
-            >
-              <X className='size-3.5' />
-              <span>{heroData?.closeText || 'Cerrar'}</span>
-            </button>
-          )}
         </div>
 
         <StageList reduce={reduce} selectedLevel={selectedLevel} heroData={heroData} onSelect={handleSelectLevel} />
@@ -2869,17 +2937,6 @@ const HeroCopy = ({ heroData }: { heroData?: HeroLocaleData }) => {
 
   return (
     <div className='flex flex-col justify-center'>
-      {/* Live Availability Status Pill */}
-      <div {...rise(0.1)} className='n3-rise mb-3 flex items-center'>
-        <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-stone-200/90 text-[11px] font-mono text-stone-700 shadow-2xs backdrop-blur-sm'>
-          <span className='relative flex h-2 w-2'>
-            <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF7A2F] opacity-75' />
-            <span className='relative inline-flex rounded-full h-2 w-2 bg-[#FF7A2F]' />
-          </span>
-          <span className='font-semibold'>{d.availableText}</span>
-        </div>
-      </div>
-
       {/* Brand Author Name & Subtitle */}
       <p {...rise(0.14)} className='n3-rise font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 tracking-tight'>
         {d.name}
@@ -2896,21 +2953,22 @@ const HeroCopy = ({ heroData }: { heroData?: HeroLocaleData }) => {
       </p>
 
       {/* Quick Direct Contacts */}
-      <div {...rise(0.32)} className='n3-rise mt-4 sm:mt-5 flex flex-wrap items-center gap-2'>
+      <div {...rise(0.32)} className='n3-rise mt-4 sm:mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-stone-600'>
         <a
           href={`mailto:${d.email}`}
-          className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 border border-stone-200/90 hover:bg-white text-stone-700 hover:text-[#FF7A2F] text-xs font-medium transition-all shadow-2xs hover:shadow-sm'
+          className='group inline-flex items-center gap-1.5 hover:text-[#FF7A2F] underline-offset-4 hover:underline transition-colors'
         >
-          <Mail className='w-3.5 h-3.5 text-stone-500' />
+          <Mail className='w-3.5 h-3.5 text-[#FF7A2F] shrink-0 transition-transform duration-200 group-hover:scale-110' strokeWidth={1.9} />
           <span>{d.email}</span>
         </a>
+        <span aria-hidden className='text-stone-300'>·</span>
         <a
           href={d.whatsapp}
           target='_blank'
           rel='noreferrer'
-          className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 border border-stone-200/90 hover:bg-white text-stone-700 hover:text-[#25D366] text-xs font-medium transition-all shadow-2xs hover:shadow-sm'
+          className='group inline-flex items-center gap-1.5 hover:text-[#25D366] underline-offset-4 hover:underline transition-colors'
         >
-          <svg viewBox='0 0 24 24' fill='currentColor' className='w-3.5 h-3.5 text-[#25D366] shrink-0' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' fill='currentColor' className='w-3.5 h-3.5 text-[#25D366] shrink-0 transition-transform duration-200 group-hover:scale-110' aria-hidden='true'>
             <path d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.886-9.888 9.886m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z' />
           </svg>
           <span>WhatsApp</span>
@@ -2918,7 +2976,7 @@ const HeroCopy = ({ heroData }: { heroData?: HeroLocaleData }) => {
       </div>
 
       {/* Main CTAs: Restored from previous hero and fully integrated with 3D aesthetic */}
-      <div {...rise(0.4)} className='n3-rise mt-6 sm:mt-7 flex flex-wrap items-center gap-3'>
+      <div {...rise(0.4)} className='n3-rise mt-6 sm:mt-7 flex flex-wrap items-center gap-4'>
         <a
           href={d.calendarUrl}
           target='_blank'
@@ -2932,11 +2990,10 @@ const HeroCopy = ({ heroData }: { heroData?: HeroLocaleData }) => {
 
         <a
           href='#speed-audit'
-          className='group inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-full bg-white/90 hover:bg-white text-stone-800 font-medium text-sm sm:text-[15px] border border-stone-200/90 hover:border-[#FF7A2F]/50 shadow-2xs hover:shadow-sm backdrop-blur-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer'
+          className='group inline-flex items-center gap-1.5 min-h-[44px] px-1 text-sm sm:text-[15px] font-medium text-stone-700 hover:text-[#FF7A2F] underline-offset-4 hover:underline transition-colors cursor-pointer'
         >
-          <Sparkles className='w-4 h-4 text-[#FF7A2F] shrink-0' />
+          <Gauge className='w-4 h-4 text-[#FF7A2F] shrink-0 transition-transform duration-200 group-hover:-rotate-12' strokeWidth={1.9} />
           <span>{d.auditCta}</span>
-          <span className='text-xs text-stone-400 group-hover:text-[#FF7A2F] group-hover:translate-y-0.5 transition-all'>↓</span>
         </a>
       </div>
 

@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from 'next';
+import { Onest } from 'next/font/google';
 import Script from 'next/script';
 import { headers } from 'next/headers';
 import { LOCALE_HTML_LANG, type Locale } from '@/lib/i18n';
 import { WebMcpRegistrar } from '@/components/WebMcpRegistrar';
 import { ConsentScripts } from '@/components/cookie-banner';
 import './globals.css';
+
+const onest = Onest({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-onest',
+});
 
 export const metadata: Metadata = {
   // Title parent — each page uses `title: 'Home'` and the layout converts it to
@@ -296,7 +304,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang={htmlLang}>
+    <html lang={htmlLang} className={onest.variable}>
       <head>
         {/* Raw OG/Twitter meta. Next's typed metadata API can't emit
             `property="og:profile"` without changing `type` to 'profile',

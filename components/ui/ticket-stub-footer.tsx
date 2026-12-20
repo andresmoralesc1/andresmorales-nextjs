@@ -1169,13 +1169,13 @@ export default function TicketStubFooter({
 
         <div className="tsf-hero">
           <Eyebrow phrases={eyebrow} reduced={reduced} visible={visible} />
-          <h2 className="tsf-h">
+          <p className="tsf-h">
             {headline.map((line, i) => (
               <span key={i}>
                 <span style={{ transitionDelay: 0.12 + i * 0.1 + "s" }}>{line}</span>
               </span>
             ))}
-          </h2>
+          </p>
           <p className="tsf-p">{text}</p>
           <a
             href={cta.href ?? "#"}
@@ -1263,7 +1263,7 @@ export default function TicketStubFooter({
           </div>
         </div>
 
-        <footer className="tsf-foot">
+        <footer className="tsf-foot" data-site-footer="true">
           <span className="tsf-copy">
             &copy; {company ?? brand + " AI"}, {year}
           </span>
